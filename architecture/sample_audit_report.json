@@ -1,0 +1,2305 @@
+{
+  "audit_timestamp": "2026-02-02T08:35:53.059510",
+  "data_scope": {
+    "total_records": 120,
+    "states": 20,
+    "years": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "indicators": [
+      "gdp_growth_rate",
+      "unemployment_rate",
+      "labor_force_participation",
+      "median_household_income",
+      "poverty_rate",
+      "industry_concentration_index"
+    ]
+  },
+  "completeness_checks": {
+    "geographic": {
+      "expected_count": 51,
+      "actual_count": 20,
+      "missing_states": [
+        "NM",
+        "ND",
+        "AR",
+        "NV",
+        "ID",
+        "AK",
+        "WY",
+        "MS",
+        "SC",
+        "NE",
+        "DE",
+        "LA",
+        "HI",
+        "NH",
+        "CT",
+        "KS",
+        "UT",
+        "OK",
+        "CO",
+        "MN",
+        "RI",
+        "VT",
+        "ME",
+        "AL",
+        "MT",
+        "OR",
+        "KY",
+        "IA",
+        "WV",
+        "SD",
+        "DC"
+      ],
+      "extra_states": [],
+      "is_complete": false,
+      "completeness_pct": 39.21568627450981
+    },
+    "indicator": {
+      "by_indicator": {
+        "gdp_growth_rate": {
+          "expected": 120,
+          "actual": "120",
+          "missing": "0",
+          "completeness_pct": 100.0
+        },
+        "unemployment_rate": {
+          "expected": 120,
+          "actual": "120",
+          "missing": "0",
+          "completeness_pct": 100.0
+        },
+        "labor_force_participation": {
+          "expected": 120,
+          "actual": "120",
+          "missing": "0",
+          "completeness_pct": 100.0
+        },
+        "median_household_income": {
+          "expected": 120,
+          "actual": "120",
+          "missing": "0",
+          "completeness_pct": 100.0
+        },
+        "poverty_rate": {
+          "expected": 120,
+          "actual": "120",
+          "missing": "0",
+          "completeness_pct": 100.0
+        },
+        "industry_concentration_index": {
+          "expected": 120,
+          "actual": "120",
+          "missing": "0",
+          "completeness_pct": 100.0
+        }
+      },
+      "overall_completeness_pct": 100.0
+    },
+    "temporal": {
+      "expected_years": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "actual_years": [
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "missing_years": [],
+      "state_gaps": {},
+      "is_complete": true
+    },
+    "source_attribution": {
+      "by_field": {
+        "source": {
+          "completeness_pct": 100.0,
+          "missing_count": "0"
+        },
+        "source_url": {
+          "completeness_pct": 100.0,
+          "missing_count": "0"
+        },
+        "last_updated": {
+          "completeness_pct": 100.0,
+          "missing_count": "0"
+        }
+      },
+      "overall_completeness_pct": 100.0
+    }
+  },
+  "anomaly_detection": {
+    "total_anomalies": 0,
+    "by_type": {}
+  },
+  "quality_metrics": {
+    "overall_score": {
+      "overall_score": 74.49,
+      "rating": "acceptable",
+      "component_scores": {
+        "completeness": 84.8,
+        "accuracy": 100.0,
+        "consistency": 0,
+        "timeliness": 95.0,
+        "validity": 98.0
+      },
+      "thresholds": {
+        "excellent": 90,
+        "good": 75,
+        "acceptable": 60,
+        "poor": 40,
+        "critical": 0
+      }
+    },
+    "confidence_distribution": {
+      "distribution": {
+        "High": 57,
+        "Very High": 44,
+        "Medium": 19,
+        "Very Low": 0,
+        "Low": 0
+      },
+      "mean_confidence": 85.78698411776044,
+      "median_confidence": 86.46596295444672,
+      "min_confidence": 70.43633997003646,
+      "max_confidence": 99.60660809801553
+    },
+    "flag_summary": {
+      "total_flags": 143,
+      "by_severity": {
+        "critical": 92,
+        "warning": 45,
+        "info": 6
+      },
+      "by_category": {
+        "statistical_anomaly": 15,
+        "time_series_anomaly": 91,
+        "geographic_completeness": 31,
+        "border_similarity": 6
+      },
+      "by_state": {
+        "CA": 7,
+        "TX": 9,
+        "NY": 5,
+        "IL": 3,
+        "PA": 4,
+        "OH": 6,
+        "GA": 4,
+        "NC": 5,
+        "MI": 6,
+        "AZ": 8,
+        "MA": 7,
+        "TN": 7,
+        "IN": 4,
+        "MD": 5,
+        "WI": 7,
+        "WA": 6,
+        "MO": 3,
+        "FL": 4,
+        "NJ": 3,
+        "VA": 3,
+        "NM": 1,
+        "ND": 1,
+        "AR": 1,
+        "NV": 1,
+        "ID": 1,
+        "AK": 1,
+        "WY": 1,
+        "MS": 1,
+        "SC": 1,
+        "NE": 1,
+        "DE": 1,
+        "LA": 1,
+        "HI": 1,
+        "NH": 1,
+        "CT": 1,
+        "KS": 1,
+        "UT": 1,
+        "OK": 1,
+        "CO": 1,
+        "MN": 1,
+        "RI": 1,
+        "VT": 1,
+        "ME": 1,
+        "AL": 1,
+        "MT": 1,
+        "OR": 1,
+        "KY": 1,
+        "IA": 1,
+        "WV": 1,
+        "SD": 1,
+        "DC": 1
+      },
+      "by_indicator": {
+        "gdp_growth_rate": 24,
+        "unemployment_rate": 17,
+        "labor_force_participation": 18,
+        "median_household_income": 15,
+        "poverty_rate": 21,
+        "industry_concentration_index": 17
+      }
+    }
+  },
+  "flags": [
+    {
+      "flag_id": "zscore_CA_gdp_growth_rate_2020",
+      "severity": "warning",
+      "category": "statistical_anomaly",
+      "message": "Z-score outlier detected: 3.55",
+      "state_code": "CA",
+      "indicator": "gdp_growth_rate",
+      "year": "2020",
+      "value": -15.0,
+      "expected_range": [
+        -12.464335835520806,
+        15.399014793234482
+      ],
+      "timestamp": "2026-02-02T08:35:52.738318"
+    },
+    {
+      "flag_id": "iqr_CA_gdp_growth_rate_2020",
+      "severity": "warning",
+      "category": "statistical_anomaly",
+      "message": "IQR outlier detected",
+      "state_code": "CA",
+      "indicator": "gdp_growth_rate",
+      "year": "2020",
+      "value": -15.0,
+      "expected_range": [
+        -3.7462366982198287,
+        7.748177970852721
+      ],
+      "timestamp": "2026-02-02T08:35:52.751008"
+    },
+    {
+      "flag_id": "ts_CA_gdp_growth_rate_2024",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "CA",
+      "indicator": "gdp_growth_rate",
+      "year": "2024",
+      "value": -0.9529807322669086,
+      "expected_range": [
+        1.3624549788346043,
+        4.2816903155896515
+      ],
+      "timestamp": "2026-02-02T08:35:52.766205"
+    },
+    {
+      "flag_id": "ts_CA_gdp_growth_rate_2025",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "CA",
+      "indicator": "gdp_growth_rate",
+      "year": "2025",
+      "value": 8.056834553526812,
+      "expected_range": [
+        -2.1407607659121624,
+        5.951192819390172
+      ],
+      "timestamp": "2026-02-02T08:35:52.766324"
+    },
+    {
+      "flag_id": "ts_TX_gdp_growth_rate_2024",
+      "severity": "warning",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "TX",
+      "indicator": "gdp_growth_rate",
+      "year": "2024",
+      "value": 2.2839696352589987,
+      "expected_range": [
+        -0.3117293444646049,
+        1.899772175360841
+      ],
+      "timestamp": "2026-02-02T08:35:52.767187"
+    },
+    {
+      "flag_id": "ts_TX_gdp_growth_rate_2025",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "TX",
+      "indicator": "gdp_growth_rate",
+      "year": "2025",
+      "value": 7.114109699397908,
+      "expected_range": [
+        -0.05132052000842746,
+        2.9350315245334127
+      ],
+      "timestamp": "2026-02-02T08:35:52.767358"
+    },
+    {
+      "flag_id": "ts_NY_gdp_growth_rate_2023",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "NY",
+      "indicator": "gdp_growth_rate",
+      "year": "2023",
+      "value": 3.283165816539668,
+      "expected_range": [
+        -0.1107177572350202,
+        2.2637537066362183
+      ],
+      "timestamp": "2026-02-02T08:35:52.768131"
+    },
+    {
+      "flag_id": "ts_NY_gdp_growth_rate_2024",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "NY",
+      "indicator": "gdp_growth_rate",
+      "year": "2024",
+      "value": 8.15855770363159,
+      "expected_range": [
+        -0.9323964954081019,
+        4.0468867648441025
+      ],
+      "timestamp": "2026-02-02T08:35:52.768277"
+    },
+    {
+      "flag_id": "ts_IL_gdp_growth_rate_2024",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "IL",
+      "indicator": "gdp_growth_rate",
+      "year": "2024",
+      "value": -0.7126774941833371,
+      "expected_range": [
+        1.0099915826630212,
+        5.494643352232184
+      ],
+      "timestamp": "2026-02-02T08:35:52.770117"
+    },
+    {
+      "flag_id": "ts_PA_gdp_growth_rate_2025",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "PA",
+      "indicator": "gdp_growth_rate",
+      "year": "2025",
+      "value": -0.7332343337879186,
+      "expected_range": [
+        3.909442397961814,
+        4.795955858010905
+      ],
+      "timestamp": "2026-02-02T08:35:52.771159"
+    },
+    {
+      "flag_id": "ts_OH_gdp_growth_rate_2024",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "OH",
+      "indicator": "gdp_growth_rate",
+      "year": "2024",
+      "value": -7.223802020207218,
+      "expected_range": [
+        0.5405710405765038,
+        9.825795078154185
+      ],
+      "timestamp": "2026-02-02T08:35:52.772076"
+    },
+    {
+      "flag_id": "ts_GA_gdp_growth_rate_2023",
+      "severity": "warning",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "GA",
+      "indicator": "gdp_growth_rate",
+      "year": "2023",
+      "value": 5.048806291063074,
+      "expected_range": [
+        2.4315387685672807,
+        4.852825707091818
+      ],
+      "timestamp": "2026-02-02T08:35:52.772932"
+    },
+    {
+      "flag_id": "ts_GA_gdp_growth_rate_2025",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "GA",
+      "indicator": "gdp_growth_rate",
+      "year": "2025",
+      "value": 0.7252858334925101,
+      "expected_range": [
+        2.8930011356300946,
+        5.862774004128544
+      ],
+      "timestamp": "2026-02-02T08:35:52.773126"
+    },
+    {
+      "flag_id": "ts_NC_gdp_growth_rate_2023",
+      "severity": "warning",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "NC",
+      "indicator": "gdp_growth_rate",
+      "year": "2023",
+      "value": 0.46851486546366505,
+      "expected_range": [
+        0.7814034486356536,
+        7.8175076910419445
+      ],
+      "timestamp": "2026-02-02T08:35:52.773906"
+    },
+    {
+      "flag_id": "ts_NC_gdp_growth_rate_2025",
+      "severity": "warning",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "NC",
+      "indicator": "gdp_growth_rate",
+      "year": "2025",
+      "value": -1.7223913231296653,
+      "expected_range": [
+        -0.5867405213250954,
+        5.970589874622627
+      ],
+      "timestamp": "2026-02-02T08:35:52.774105"
+    },
+    {
+      "flag_id": "ts_MI_gdp_growth_rate_2024",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "MI",
+      "indicator": "gdp_growth_rate",
+      "year": "2024",
+      "value": 9.069408799653017,
+      "expected_range": [
+        -1.0324060556716321,
+        5.8221257146787195
+      ],
+      "timestamp": "2026-02-02T08:35:52.775021"
+    },
+    {
+      "flag_id": "ts_AZ_gdp_growth_rate_2024",
+      "severity": "warning",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "AZ",
+      "indicator": "gdp_growth_rate",
+      "year": "2024",
+      "value": 0.5444916765935224,
+      "expected_range": [
+        -4.251607994646111,
+        0.4879059069911347
+      ],
+      "timestamp": "2026-02-02T08:35:52.778766"
+    },
+    {
+      "flag_id": "ts_MA_gdp_growth_rate_2023",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "MA",
+      "indicator": "gdp_growth_rate",
+      "year": "2023",
+      "value": -0.524258932752212,
+      "expected_range": [
+        2.3917899100379447,
+        5.601592930170484
+      ],
+      "timestamp": "2026-02-02T08:35:52.779624"
+    },
+    {
+      "flag_id": "ts_TN_gdp_growth_rate_2023",
+      "severity": "warning",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "TN",
+      "indicator": "gdp_growth_rate",
+      "year": "2023",
+      "value": -1.2339641099342513,
+      "expected_range": [
+        -0.4620512443621778,
+        6.32436276130279
+      ],
+      "timestamp": "2026-02-02T08:35:52.780569"
+    },
+    {
+      "flag_id": "ts_TN_gdp_growth_rate_2024",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "TN",
+      "indicator": "gdp_growth_rate",
+      "year": "2024",
+      "value": 9.837255938850479,
+      "expected_range": [
+        -3.6436388156918262,
+        6.873508451570819
+      ],
+      "timestamp": "2026-02-02T08:35:52.780680"
+    },
+    {
+      "flag_id": "ts_IN_gdp_growth_rate_2025",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "IN",
+      "indicator": "gdp_growth_rate",
+      "year": "2025",
+      "value": 2.4276247386699903,
+      "expected_range": [
+        1.4385759951959962,
+        1.8066300856187454
+      ],
+      "timestamp": "2026-02-02T08:35:52.781705"
+    },
+    {
+      "flag_id": "ts_MD_gdp_growth_rate_2024",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "MD",
+      "indicator": "gdp_growth_rate",
+      "year": "2024",
+      "value": 5.5874669119769305,
+      "expected_range": [
+        1.2416466934389587,
+        3.812563947899016
+      ],
+      "timestamp": "2026-02-02T08:35:52.783489"
+    },
+    {
+      "flag_id": "ts_WI_gdp_growth_rate_2024",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "WI",
+      "indicator": "gdp_growth_rate",
+      "year": "2024",
+      "value": 4.397223217166562,
+      "expected_range": [
+        -2.1692019331077645,
+        1.9082042191477744
+      ],
+      "timestamp": "2026-02-02T08:35:52.784440"
+    },
+    {
+      "flag_id": "zscore_TX_unemployment_rate_2021",
+      "severity": "warning",
+      "category": "statistical_anomaly",
+      "message": "Z-score outlier detected: 3.86",
+      "state_code": "TX",
+      "indicator": "unemployment_rate",
+      "year": "2021",
+      "value": 25.0,
+      "expected_range": [
+        -8.264905786791033,
+        20.826204939673698
+      ],
+      "timestamp": "2026-02-02T08:35:52.787628"
+    },
+    {
+      "flag_id": "iqr_TX_unemployment_rate_2021",
+      "severity": "warning",
+      "category": "statistical_anomaly",
+      "message": "IQR outlier detected",
+      "state_code": "TX",
+      "indicator": "unemployment_rate",
+      "year": "2021",
+      "value": 25.0,
+      "expected_range": [
+        -1.4914803250730144,
+        12.421087641870397
+      ],
+      "timestamp": "2026-02-02T08:35:52.800457"
+    },
+    {
+      "flag_id": "iqr_CA_unemployment_rate_2022",
+      "severity": "warning",
+      "category": "statistical_anomaly",
+      "message": "IQR outlier detected",
+      "state_code": "CA",
+      "indicator": "unemployment_rate",
+      "year": "2022",
+      "value": 1.1734395106844042,
+      "expected_range": [
+        1.5203032892832224,
+        9.058517527059575
+      ],
+      "timestamp": "2026-02-02T08:35:52.803026"
+    },
+    {
+      "flag_id": "iqr_PA_unemployment_rate_2022",
+      "severity": "warning",
+      "category": "statistical_anomaly",
+      "message": "IQR outlier detected",
+      "state_code": "PA",
+      "indicator": "unemployment_rate",
+      "year": "2022",
+      "value": 12.705462981309442,
+      "expected_range": [
+        1.5203032892832224,
+        9.058517527059575
+      ],
+      "timestamp": "2026-02-02T08:35:52.803304"
+    },
+    {
+      "flag_id": "iqr_TX_unemployment_rate_2025",
+      "severity": "warning",
+      "category": "statistical_anomaly",
+      "message": "IQR outlier detected",
+      "state_code": "TX",
+      "indicator": "unemployment_rate",
+      "year": "2025",
+      "value": -0.23949020817948874,
+      "expected_range": [
+        0.2265718017218732,
+        9.108114603164285
+      ],
+      "timestamp": "2026-02-02T08:35:52.811056"
+    },
+    {
+      "flag_id": "ts_TX_unemployment_rate_2025",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "TX",
+      "indicator": "unemployment_rate",
+      "year": "2025",
+      "value": -0.23949020817948874,
+      "expected_range": [
+        3.2480222634828833,
+        8.266691001700586
+      ],
+      "timestamp": "2026-02-02T08:35:52.813766"
+    },
+    {
+      "flag_id": "ts_NY_unemployment_rate_2023",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "NY",
+      "indicator": "unemployment_rate",
+      "year": "2023",
+      "value": 2.1692585158991715,
+      "expected_range": [
+        3.596486441153107,
+        7.663316949001629
+      ],
+      "timestamp": "2026-02-02T08:35:52.814517"
+    },
+    {
+      "flag_id": "ts_OH_unemployment_rate_2023",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "OH",
+      "indicator": "unemployment_rate",
+      "year": "2023",
+      "value": 7.533822298373245,
+      "expected_range": [
+        5.19891948747707,
+        6.262978252137385
+      ],
+      "timestamp": "2026-02-02T08:35:52.818301"
+    },
+    {
+      "flag_id": "ts_OH_unemployment_rate_2024",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "OH",
+      "indicator": "unemployment_rate",
+      "year": "2024",
+      "value": 2.9512247173314203,
+      "expected_range": [
+        4.9115845126974556,
+        7.99092233947326
+      ],
+      "timestamp": "2026-02-02T08:35:52.818427"
+    },
+    {
+      "flag_id": "ts_MI_unemployment_rate_2023",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "MI",
+      "indicator": "unemployment_rate",
+      "year": "2023",
+      "value": 9.306364915023114,
+      "expected_range": [
+        2.456938278145646,
+        6.078132238770525
+      ],
+      "timestamp": "2026-02-02T08:35:52.821085"
+    },
+    {
+      "flag_id": "ts_WA_unemployment_rate_2023",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "WA",
+      "indicator": "unemployment_rate",
+      "year": "2023",
+      "value": 8.37428327014513,
+      "expected_range": [
+        3.215742591916177,
+        7.056527219121568
+      ],
+      "timestamp": "2026-02-02T08:35:52.823903"
+    },
+    {
+      "flag_id": "ts_WA_unemployment_rate_2025",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "WA",
+      "indicator": "unemployment_rate",
+      "year": "2025",
+      "value": 2.2028648523617176,
+      "expected_range": [
+        4.078544850354844,
+        9.16080890247775
+      ],
+      "timestamp": "2026-02-02T08:35:52.824101"
+    },
+    {
+      "flag_id": "ts_MA_unemployment_rate_2023",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "MA",
+      "indicator": "unemployment_rate",
+      "year": "2023",
+      "value": 5.036836758379104,
+      "expected_range": [
+        3.599017512331428,
+        4.510829230393699
+      ],
+      "timestamp": "2026-02-02T08:35:52.825789"
+    },
+    {
+      "flag_id": "ts_MA_unemployment_rate_2024",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "MA",
+      "indicator": "unemployment_rate",
+      "year": "2024",
+      "value": 6.541730387773933,
+      "expected_range": [
+        3.62573155528765,
+        5.313986608644639
+      ],
+      "timestamp": "2026-02-02T08:35:52.825901"
+    },
+    {
+      "flag_id": "ts_TN_unemployment_rate_2023",
+      "severity": "warning",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "TN",
+      "indicator": "unemployment_rate",
+      "year": "2023",
+      "value": 1.4425595021914428,
+      "expected_range": [
+        2.1268031114282633,
+        8.684004190900355
+      ],
+      "timestamp": "2026-02-02T08:35:52.826794"
+    },
+    {
+      "flag_id": "ts_WI_unemployment_rate_2024",
+      "severity": "warning",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "WI",
+      "indicator": "unemployment_rate",
+      "year": "2024",
+      "value": 6.9451088992534595,
+      "expected_range": [
+        2.5353613835616198,
+        6.31480186352699
+      ],
+      "timestamp": "2026-02-02T08:35:52.830614"
+    },
+    {
+      "flag_id": "iqr_MO_labor_force_participation_2020",
+      "severity": "warning",
+      "category": "statistical_anomaly",
+      "message": "IQR outlier detected",
+      "state_code": "MO",
+      "indicator": "labor_force_participation",
+      "year": "2020",
+      "value": 48.74515095803494,
+      "expected_range": [
+        49.27702804655485,
+        74.88382034326116
+      ],
+      "timestamp": "2026-02-02T08:35:52.845153"
+    },
+    {
+      "flag_id": "iqr_WI_labor_force_participation_2022",
+      "severity": "warning",
+      "category": "statistical_anomaly",
+      "message": "IQR outlier detected",
+      "state_code": "WI",
+      "indicator": "labor_force_participation",
+      "year": "2022",
+      "value": 74.80042269134397,
+      "expected_range": [
+        46.945112078683636,
+        74.65532319351836
+      ],
+      "timestamp": "2026-02-02T08:35:52.851014"
+    },
+    {
+      "flag_id": "iqr_IN_labor_force_participation_2024",
+      "severity": "warning",
+      "category": "statistical_anomaly",
+      "message": "IQR outlier detected",
+      "state_code": "IN",
+      "indicator": "labor_force_participation",
+      "year": "2024",
+      "value": 74.8667990162493,
+      "expected_range": [
+        53.55873458761611,
+        69.34732806301614
+      ],
+      "timestamp": "2026-02-02T08:35:52.856215"
+    },
+    {
+      "flag_id": "ts_NY_labor_force_participation_2025",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "NY",
+      "indicator": "labor_force_participation",
+      "year": "2025",
+      "value": 74.31621056242643,
+      "expected_range": [
+        57.94271144094298,
+        64.2066116084745
+      ],
+      "timestamp": "2026-02-02T08:35:52.861820"
+    },
+    {
+      "flag_id": "ts_FL_labor_force_participation_2024",
+      "severity": "warning",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "FL",
+      "indicator": "labor_force_participation",
+      "year": "2024",
+      "value": 63.29941397124212,
+      "expected_range": [
+        55.66915522415373,
+        61.8286349107311
+      ],
+      "timestamp": "2026-02-02T08:35:52.862680"
+    },
+    {
+      "flag_id": "ts_GA_labor_force_participation_2025",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "GA",
+      "indicator": "labor_force_participation",
+      "year": "2025",
+      "value": 67.49388425993595,
+      "expected_range": [
+        60.00018261865324,
+        64.26073630319739
+      ],
+      "timestamp": "2026-02-02T08:35:52.866471"
+    },
+    {
+      "flag_id": "ts_MI_labor_force_participation_2023",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "MI",
+      "indicator": "labor_force_participation",
+      "year": "2023",
+      "value": 58.16326218555975,
+      "expected_range": [
+        61.029683649939074,
+        64.57323196557887
+      ],
+      "timestamp": "2026-02-02T08:35:52.868563"
+    },
+    {
+      "flag_id": "ts_MI_labor_force_participation_2025",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "MI",
+      "indicator": "labor_force_participation",
+      "year": "2025",
+      "value": 71.38085419607943,
+      "expected_range": [
+        55.225733773532255,
+        63.74295520473443
+      ],
+      "timestamp": "2026-02-02T08:35:52.868761"
+    },
+    {
+      "flag_id": "ts_NJ_labor_force_participation_2023",
+      "severity": "warning",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "NJ",
+      "indicator": "labor_force_participation",
+      "year": "2023",
+      "value": 56.376789540810655,
+      "expected_range": [
+        57.4558635443138,
+        73.10143965973789
+      ],
+      "timestamp": "2026-02-02T08:35:52.869530"
+    },
+    {
+      "flag_id": "ts_VA_labor_force_participation_2023",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "VA",
+      "indicator": "labor_force_participation",
+      "year": "2023",
+      "value": 66.77571160250619,
+      "expected_range": [
+        54.74286041312508,
+        56.36437468225653
+      ],
+      "timestamp": "2026-02-02T08:35:52.870480"
+    },
+    {
+      "flag_id": "ts_WA_labor_force_participation_2023",
+      "severity": "warning",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "WA",
+      "indicator": "labor_force_participation",
+      "year": "2023",
+      "value": 66.40819878474726,
+      "expected_range": [
+        56.434262484045085,
+        65.16522988964687
+      ],
+      "timestamp": "2026-02-02T08:35:52.871456"
+    },
+    {
+      "flag_id": "ts_AZ_labor_force_participation_2025",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "AZ",
+      "indicator": "labor_force_participation",
+      "year": "2025",
+      "value": 69.2078431032895,
+      "expected_range": [
+        56.90314839234538,
+        59.00567244320727
+      ],
+      "timestamp": "2026-02-02T08:35:52.872665"
+    },
+    {
+      "flag_id": "ts_MA_labor_force_participation_2023",
+      "severity": "warning",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "MA",
+      "indicator": "labor_force_participation",
+      "year": "2023",
+      "value": 70.38218656137641,
+      "expected_range": [
+        56.609485943446494,
+        70.2413324626109
+      ],
+      "timestamp": "2026-02-02T08:35:52.873400"
+    },
+    {
+      "flag_id": "ts_MA_labor_force_participation_2024",
+      "severity": "warning",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "MA",
+      "indicator": "labor_force_participation",
+      "year": "2024",
+      "value": 54.60706877110079,
+      "expected_range": [
+        57.04255326396703,
+        75.10775689143165
+      ],
+      "timestamp": "2026-02-02T08:35:52.873562"
+    },
+    {
+      "flag_id": "ts_TN_labor_force_participation_2023",
+      "severity": "warning",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "TN",
+      "indicator": "labor_force_participation",
+      "year": "2023",
+      "value": 69.48022155744592,
+      "expected_range": [
+        55.13337941213329,
+        68.57879063182601
+      ],
+      "timestamp": "2026-02-02T08:35:52.874372"
+    },
+    {
+      "flag_id": "ts_IN_labor_force_participation_2024",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "IN",
+      "indicator": "labor_force_participation",
+      "year": "2024",
+      "value": 74.8667990162493,
+      "expected_range": [
+        50.315690720252896,
+        69.62350375169392
+      ],
+      "timestamp": "2026-02-02T08:35:52.875811"
+    },
+    {
+      "flag_id": "ts_WI_labor_force_participation_2024",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "WI",
+      "indicator": "labor_force_participation",
+      "year": "2024",
+      "value": 65.10904981108598,
+      "expected_range": [
+        69.70314042313397,
+        77.50775037267168
+      ],
+      "timestamp": "2026-02-02T08:35:52.880678"
+    },
+    {
+      "flag_id": "iqr_WA_median_household_income_2020",
+      "severity": "warning",
+      "category": "statistical_anomaly",
+      "message": "IQR outlier detected",
+      "state_code": "WA",
+      "indicator": "median_household_income",
+      "year": "2020",
+      "value": 30471.18252896623,
+      "expected_range": [
+        34154.783439624545,
+        97150.72252141479
+      ],
+      "timestamp": "2026-02-02T08:35:52.894840"
+    },
+    {
+      "flag_id": "iqr_WA_median_household_income_2021",
+      "severity": "warning",
+      "category": "statistical_anomaly",
+      "message": "IQR outlier detected",
+      "state_code": "WA",
+      "indicator": "median_household_income",
+      "year": "2021",
+      "value": 111183.21212682856,
+      "expected_range": [
+        15151.713836326606,
+        106794.19703980631
+      ],
+      "timestamp": "2026-02-02T08:35:52.897509"
+    },
+    {
+      "flag_id": "iqr_AZ_median_household_income_2025",
+      "severity": "warning",
+      "category": "statistical_anomaly",
+      "message": "IQR outlier detected",
+      "state_code": "AZ",
+      "indicator": "median_household_income",
+      "year": "2025",
+      "value": 27925.332498090662,
+      "expected_range": [
+        36053.775194597896,
+        87992.72498691487
+      ],
+      "timestamp": "2026-02-02T08:35:52.908250"
+    },
+    {
+      "flag_id": "iqr_TN_median_household_income_2025",
+      "severity": "warning",
+      "category": "statistical_anomaly",
+      "message": "IQR outlier detected",
+      "state_code": "TN",
+      "indicator": "median_household_income",
+      "year": "2025",
+      "value": 88897.79939959096,
+      "expected_range": [
+        36053.775194597896,
+        87992.72498691487
+      ],
+      "timestamp": "2026-02-02T08:35:52.908347"
+    },
+    {
+      "flag_id": "ts_TX_median_household_income_2023",
+      "severity": "warning",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "TX",
+      "indicator": "median_household_income",
+      "year": "2023",
+      "value": 48404.97538990958,
+      "expected_range": [
+        54677.2082606699,
+        84865.39566854716
+      ],
+      "timestamp": "2026-02-02T08:35:52.910190"
+    },
+    {
+      "flag_id": "ts_FL_median_household_income_2025",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "FL",
+      "indicator": "median_household_income",
+      "year": "2025",
+      "value": 54799.62917632264,
+      "expected_range": [
+        70745.1039567617,
+        79944.22124105993
+      ],
+      "timestamp": "2026-02-02T08:35:52.912188"
+    },
+    {
+      "flag_id": "ts_GA_median_household_income_2023",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "GA",
+      "indicator": "median_household_income",
+      "year": "2023",
+      "value": 77192.9317825844,
+      "expected_range": [
+        55576.793439338755,
+        64122.210295099474
+      ],
+      "timestamp": "2026-02-02T08:35:52.916481"
+    },
+    {
+      "flag_id": "ts_NC_median_household_income_2023",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "NC",
+      "indicator": "median_household_income",
+      "year": "2023",
+      "value": 71193.97181413436,
+      "expected_range": [
+        44764.68625333299,
+        63099.92865087711
+      ],
+      "timestamp": "2026-02-02T08:35:52.917548"
+    },
+    {
+      "flag_id": "ts_AZ_median_household_income_2024",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "AZ",
+      "indicator": "median_household_income",
+      "year": "2024",
+      "value": 59231.66683655262,
+      "expected_range": [
+        71864.32852257973,
+        75236.75462736942
+      ],
+      "timestamp": "2026-02-02T08:35:52.922014"
+    },
+    {
+      "flag_id": "ts_AZ_median_household_income_2025",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "AZ",
+      "indicator": "median_household_income",
+      "year": "2025",
+      "value": 27925.332498090662,
+      "expected_range": [
+        55109.70382169413,
+        83136.65200971297
+      ],
+      "timestamp": "2026-02-02T08:35:52.922116"
+    },
+    {
+      "flag_id": "ts_MA_median_household_income_2024",
+      "severity": "warning",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "MA",
+      "indicator": "median_household_income",
+      "year": "2024",
+      "value": 82156.31064810394,
+      "expected_range": [
+        55663.13112734901,
+        77469.91030386006
+      ],
+      "timestamp": "2026-02-02T08:35:52.922952"
+    },
+    {
+      "flag_id": "ts_MD_median_household_income_2024",
+      "severity": "warning",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "MD",
+      "indicator": "median_household_income",
+      "year": "2024",
+      "value": 79740.3647591827,
+      "expected_range": [
+        61888.047459562265,
+        78645.3225182621
+      ],
+      "timestamp": "2026-02-02T08:35:52.926469"
+    },
+    {
+      "flag_id": "ts_MD_median_household_income_2025",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "MD",
+      "indicator": "median_household_income",
+      "year": "2025",
+      "value": 55627.72133456482,
+      "expected_range": [
+        64729.12908601856,
+        84488.87424464052
+      ],
+      "timestamp": "2026-02-02T08:35:52.926576"
+    },
+    {
+      "flag_id": "ts_WI_median_household_income_2024",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "WI",
+      "indicator": "median_household_income",
+      "year": "2024",
+      "value": 41446.629201643154,
+      "expected_range": [
+        50124.594220179206,
+        77578.3152135055
+      ],
+      "timestamp": "2026-02-02T08:35:52.927366"
+    },
+    {
+      "flag_id": "iqr_OH_poverty_rate_2022",
+      "severity": "warning",
+      "category": "statistical_anomaly",
+      "message": "IQR outlier detected",
+      "state_code": "OH",
+      "indicator": "poverty_rate",
+      "year": "2022",
+      "value": 20.488624788050533,
+      "expected_range": [
+        2.885462311494001,
+        18.762669159421044
+      ],
+      "timestamp": "2026-02-02T08:35:52.945991"
+    },
+    {
+      "flag_id": "ts_CA_poverty_rate_2025",
+      "severity": "warning",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "CA",
+      "indicator": "poverty_rate",
+      "year": "2025",
+      "value": 4.161319504480898,
+      "expected_range": [
+        5.259575835051115,
+        10.635661714876143
+      ],
+      "timestamp": "2026-02-02T08:35:52.954929"
+    },
+    {
+      "flag_id": "ts_TX_poverty_rate_2024",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "TX",
+      "indicator": "poverty_rate",
+      "year": "2024",
+      "value": 13.445582422033656,
+      "expected_range": [
+        6.117211383219754,
+        11.428104809527913
+      ],
+      "timestamp": "2026-02-02T08:35:52.955746"
+    },
+    {
+      "flag_id": "ts_NY_poverty_rate_2024",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "NY",
+      "indicator": "poverty_rate",
+      "year": "2024",
+      "value": 4.324915138803834,
+      "expected_range": [
+        7.402789476836919,
+        16.616171699046582
+      ],
+      "timestamp": "2026-02-02T08:35:52.956646"
+    },
+    {
+      "flag_id": "ts_FL_poverty_rate_2025",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "FL",
+      "indicator": "poverty_rate",
+      "year": "2025",
+      "value": 12.929014788644015,
+      "expected_range": [
+        6.2975236935756245,
+        8.669838275635467
+      ],
+      "timestamp": "2026-02-02T08:35:52.957626"
+    },
+    {
+      "flag_id": "ts_IL_poverty_rate_2023",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "IL",
+      "indicator": "poverty_rate",
+      "year": "2023",
+      "value": 22.880676666358475,
+      "expected_range": [
+        5.489612322634049,
+        16.22872293155194
+      ],
+      "timestamp": "2026-02-02T08:35:52.958524"
+    },
+    {
+      "flag_id": "ts_PA_poverty_rate_2025",
+      "severity": "warning",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "PA",
+      "indicator": "poverty_rate",
+      "year": "2025",
+      "value": 9.393598609576731,
+      "expected_range": [
+        10.144202622291566,
+        16.789546502975067
+      ],
+      "timestamp": "2026-02-02T08:35:52.959608"
+    },
+    {
+      "flag_id": "ts_OH_poverty_rate_2025",
+      "severity": "warning",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "OH",
+      "indicator": "poverty_rate",
+      "year": "2025",
+      "value": 12.040932244078348,
+      "expected_range": [
+        13.583568365826881,
+        22.494302445836066
+      ],
+      "timestamp": "2026-02-02T08:35:52.960500"
+    },
+    {
+      "flag_id": "ts_NC_poverty_rate_2025",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "NC",
+      "indicator": "poverty_rate",
+      "year": "2025",
+      "value": 17.90142486779821,
+      "expected_range": [
+        4.420295215743952,
+        14.417026554635854
+      ],
+      "timestamp": "2026-02-02T08:35:52.962239"
+    },
+    {
+      "flag_id": "ts_MI_poverty_rate_2024",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "MI",
+      "indicator": "poverty_rate",
+      "year": "2024",
+      "value": 3.5044171027607725,
+      "expected_range": [
+        9.767784139549558,
+        13.716567082081
+      ],
+      "timestamp": "2026-02-02T08:35:52.963034"
+    },
+    {
+      "flag_id": "ts_NJ_poverty_rate_2023",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "NJ",
+      "indicator": "poverty_rate",
+      "year": "2023",
+      "value": 17.110707287594035,
+      "expected_range": [
+        3.8403109560567423,
+        11.146009093470607
+      ],
+      "timestamp": "2026-02-02T08:35:52.963842"
+    },
+    {
+      "flag_id": "ts_NJ_poverty_rate_2024",
+      "severity": "warning",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "NJ",
+      "indicator": "poverty_rate",
+      "year": "2024",
+      "value": 20.24299169952795,
+      "expected_range": [
+        3.373629311603512,
+        19.58818767389553
+      ],
+      "timestamp": "2026-02-02T08:35:52.963952"
+    },
+    {
+      "flag_id": "ts_VA_poverty_rate_2024",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "VA",
+      "indicator": "poverty_rate",
+      "year": "2024",
+      "value": 9.785402778611271,
+      "expected_range": [
+        11.18195796659936,
+        14.99163420064884
+      ],
+      "timestamp": "2026-02-02T08:35:52.964850"
+    },
+    {
+      "flag_id": "ts_AZ_poverty_rate_2023",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "AZ",
+      "indicator": "poverty_rate",
+      "year": "2023",
+      "value": 5.3539197509241605,
+      "expected_range": [
+        6.878216483818335,
+        11.842416987628393
+      ],
+      "timestamp": "2026-02-02T08:35:52.966936"
+    },
+    {
+      "flag_id": "ts_AZ_poverty_rate_2024",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "AZ",
+      "indicator": "poverty_rate",
+      "year": "2024",
+      "value": 16.025171236857762,
+      "expected_range": [
+        4.399087197244741,
+        10.528020899795186
+      ],
+      "timestamp": "2026-02-02T08:35:52.967081"
+    },
+    {
+      "flag_id": "ts_IN_poverty_rate_2023",
+      "severity": "warning",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "IN",
+      "indicator": "poverty_rate",
+      "year": "2023",
+      "value": 16.50626011819103,
+      "expected_range": [
+        3.366948820284162,
+        15.660011908749546
+      ],
+      "timestamp": "2026-02-02T08:35:52.969777"
+    },
+    {
+      "flag_id": "ts_MO_poverty_rate_2025",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "MO",
+      "indicator": "poverty_rate",
+      "year": "2025",
+      "value": 6.366154814545761,
+      "expected_range": [
+        8.875446311288389,
+        15.780223201907301
+      ],
+      "timestamp": "2026-02-02T08:35:52.970860"
+    },
+    {
+      "flag_id": "ts_MD_poverty_rate_2023",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "MD",
+      "indicator": "poverty_rate",
+      "year": "2023",
+      "value": 8.086508889539871,
+      "expected_range": [
+        12.507872226966427,
+        12.911286884480077
+      ],
+      "timestamp": "2026-02-02T08:35:52.971577"
+    },
+    {
+      "flag_id": "ts_MD_poverty_rate_2024",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "MD",
+      "indicator": "poverty_rate",
+      "year": "2024",
+      "value": 18.661897777850307,
+      "expected_range": [
+        6.827927385084096,
+        15.41952440684867
+      ],
+      "timestamp": "2026-02-02T08:35:52.971723"
+    },
+    {
+      "flag_id": "ts_WI_poverty_rate_2024",
+      "severity": "warning",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "WI",
+      "indicator": "poverty_rate",
+      "year": "2024",
+      "value": 9.091451296700527,
+      "expected_range": [
+        10.849383954509483,
+        21.541437400097124
+      ],
+      "timestamp": "2026-02-02T08:35:52.972707"
+    },
+    {
+      "flag_id": "ts_CA_industry_concentration_index_2023",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "CA",
+      "indicator": "industry_concentration_index",
+      "year": "2023",
+      "value": 0.5962072844310212,
+      "expected_range": [
+        0.29306816740659103,
+        0.4842829085635817
+      ],
+      "timestamp": "2026-02-02T08:35:52.999216"
+    },
+    {
+      "flag_id": "ts_TX_industry_concentration_index_2025",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "TX",
+      "indicator": "industry_concentration_index",
+      "year": "2025",
+      "value": 0.4571779905381633,
+      "expected_range": [
+        0.6381475491045693,
+        0.7497447122848367
+      ],
+      "timestamp": "2026-02-02T08:35:53.000335"
+    },
+    {
+      "flag_id": "ts_FL_industry_concentration_index_2025",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "FL",
+      "indicator": "industry_concentration_index",
+      "year": "2025",
+      "value": 0.3808143570473069,
+      "expected_range": [
+        0.6270126420082318,
+        0.7996233139278313
+      ],
+      "timestamp": "2026-02-02T08:35:53.002128"
+    },
+    {
+      "flag_id": "ts_IL_industry_concentration_index_2023",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "IL",
+      "indicator": "industry_concentration_index",
+      "year": "2023",
+      "value": 0.39762149389902224,
+      "expected_range": [
+        0.5768127487549096,
+        0.7771334741867545
+      ],
+      "timestamp": "2026-02-02T08:35:53.002849"
+    },
+    {
+      "flag_id": "ts_PA_industry_concentration_index_2023",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "PA",
+      "indicator": "industry_concentration_index",
+      "year": "2023",
+      "value": 0.53279900906623,
+      "expected_range": [
+        0.6940405285040304,
+        0.7648726612373148
+      ],
+      "timestamp": "2026-02-02T08:35:53.003768"
+    },
+    {
+      "flag_id": "ts_OH_industry_concentration_index_2024",
+      "severity": "warning",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "OH",
+      "indicator": "industry_concentration_index",
+      "year": "2024",
+      "value": 0.6175468254338219,
+      "expected_range": [
+        0.3363149190833805,
+        0.6137553923120198
+      ],
+      "timestamp": "2026-02-02T08:35:53.004766"
+    },
+    {
+      "flag_id": "ts_NC_industry_concentration_index_2024",
+      "severity": "warning",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "NC",
+      "indicator": "industry_concentration_index",
+      "year": "2024",
+      "value": 0.7063997836287512,
+      "expected_range": [
+        0.4900971850831306,
+        0.6873251551724282
+      ],
+      "timestamp": "2026-02-02T08:35:53.006532"
+    },
+    {
+      "flag_id": "ts_MI_industry_concentration_index_2023",
+      "severity": "warning",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "MI",
+      "indicator": "industry_concentration_index",
+      "year": "2023",
+      "value": 0.3227231901707289,
+      "expected_range": [
+        0.342593069596323,
+        0.790420049043723
+      ],
+      "timestamp": "2026-02-02T08:35:53.007361"
+    },
+    {
+      "flag_id": "ts_VA_industry_concentration_index_2025",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "VA",
+      "indicator": "industry_concentration_index",
+      "year": "2025",
+      "value": 0.7031006398965307,
+      "expected_range": [
+        0.2970831869220054,
+        0.5954456044322186
+      ],
+      "timestamp": "2026-02-02T08:35:53.009301"
+    },
+    {
+      "flag_id": "ts_WA_industry_concentration_index_2024",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "WA",
+      "indicator": "industry_concentration_index",
+      "year": "2024",
+      "value": 0.6229586206658007,
+      "expected_range": [
+        0.338780377562427,
+        0.3658377661863899
+      ],
+      "timestamp": "2026-02-02T08:35:53.010095"
+    },
+    {
+      "flag_id": "ts_AZ_industry_concentration_index_2023",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "AZ",
+      "indicator": "industry_concentration_index",
+      "year": "2023",
+      "value": 0.37718135763710114,
+      "expected_range": [
+        0.49216134369964865,
+        0.9099909233294878
+      ],
+      "timestamp": "2026-02-02T08:35:53.010906"
+    },
+    {
+      "flag_id": "ts_MA_industry_concentration_index_2025",
+      "severity": "warning",
+      "category": "time_series_anomaly",
+      "message": "Time-series drop detected",
+      "state_code": "MA",
+      "indicator": "industry_concentration_index",
+      "year": "2025",
+      "value": 0.42424456990723286,
+      "expected_range": [
+        0.4462560491605515,
+        0.6426252051632256
+      ],
+      "timestamp": "2026-02-02T08:35:53.011975"
+    },
+    {
+      "flag_id": "ts_TN_industry_concentration_index_2024",
+      "severity": "critical",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "TN",
+      "indicator": "industry_concentration_index",
+      "year": "2024",
+      "value": 0.6536193171566993,
+      "expected_range": [
+        0.3627115487563216,
+        0.4253552896270608
+      ],
+      "timestamp": "2026-02-02T08:35:53.012783"
+    },
+    {
+      "flag_id": "ts_TN_industry_concentration_index_2025",
+      "severity": "warning",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "TN",
+      "indicator": "industry_concentration_index",
+      "year": "2025",
+      "value": 0.7671835073845075,
+      "expected_range": [
+        0.21898956514393397,
+        0.7284063529330341
+      ],
+      "timestamp": "2026-02-02T08:35:53.012885"
+    },
+    {
+      "flag_id": "ts_MO_industry_concentration_index_2023",
+      "severity": "warning",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "MO",
+      "indicator": "industry_concentration_index",
+      "year": "2023",
+      "value": 0.7151099322834957,
+      "expected_range": [
+        0.16851416233498823,
+        0.7092767408126557
+      ],
+      "timestamp": "2026-02-02T08:35:53.014468"
+    },
+    {
+      "flag_id": "ts_WI_industry_concentration_index_2024",
+      "severity": "warning",
+      "category": "time_series_anomaly",
+      "message": "Time-series spike detected",
+      "state_code": "WI",
+      "indicator": "industry_concentration_index",
+      "year": "2024",
+      "value": 0.7586567877311214,
+      "expected_range": [
+        0.21265240507911126,
+        0.749205056115265
+      ],
+      "timestamp": "2026-02-02T08:35:53.016333"
+    },
+    {
+      "flag_id": "missing_state_NM",
+      "severity": "critical",
+      "category": "geographic_completeness",
+      "message": "Missing data for state: NM",
+      "state_code": "NM",
+      "indicator": null,
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:52.726185"
+    },
+    {
+      "flag_id": "missing_state_ND",
+      "severity": "critical",
+      "category": "geographic_completeness",
+      "message": "Missing data for state: ND",
+      "state_code": "ND",
+      "indicator": null,
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:52.726192"
+    },
+    {
+      "flag_id": "missing_state_AR",
+      "severity": "critical",
+      "category": "geographic_completeness",
+      "message": "Missing data for state: AR",
+      "state_code": "AR",
+      "indicator": null,
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:52.726195"
+    },
+    {
+      "flag_id": "missing_state_NV",
+      "severity": "critical",
+      "category": "geographic_completeness",
+      "message": "Missing data for state: NV",
+      "state_code": "NV",
+      "indicator": null,
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:52.726198"
+    },
+    {
+      "flag_id": "missing_state_ID",
+      "severity": "critical",
+      "category": "geographic_completeness",
+      "message": "Missing data for state: ID",
+      "state_code": "ID",
+      "indicator": null,
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:52.726200"
+    },
+    {
+      "flag_id": "missing_state_AK",
+      "severity": "critical",
+      "category": "geographic_completeness",
+      "message": "Missing data for state: AK",
+      "state_code": "AK",
+      "indicator": null,
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:52.726203"
+    },
+    {
+      "flag_id": "missing_state_WY",
+      "severity": "critical",
+      "category": "geographic_completeness",
+      "message": "Missing data for state: WY",
+      "state_code": "WY",
+      "indicator": null,
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:52.726205"
+    },
+    {
+      "flag_id": "missing_state_MS",
+      "severity": "critical",
+      "category": "geographic_completeness",
+      "message": "Missing data for state: MS",
+      "state_code": "MS",
+      "indicator": null,
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:52.726207"
+    },
+    {
+      "flag_id": "missing_state_SC",
+      "severity": "critical",
+      "category": "geographic_completeness",
+      "message": "Missing data for state: SC",
+      "state_code": "SC",
+      "indicator": null,
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:52.726210"
+    },
+    {
+      "flag_id": "missing_state_NE",
+      "severity": "critical",
+      "category": "geographic_completeness",
+      "message": "Missing data for state: NE",
+      "state_code": "NE",
+      "indicator": null,
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:52.726212"
+    },
+    {
+      "flag_id": "missing_state_DE",
+      "severity": "critical",
+      "category": "geographic_completeness",
+      "message": "Missing data for state: DE",
+      "state_code": "DE",
+      "indicator": null,
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:52.726214"
+    },
+    {
+      "flag_id": "missing_state_LA",
+      "severity": "critical",
+      "category": "geographic_completeness",
+      "message": "Missing data for state: LA",
+      "state_code": "LA",
+      "indicator": null,
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:52.726217"
+    },
+    {
+      "flag_id": "missing_state_HI",
+      "severity": "critical",
+      "category": "geographic_completeness",
+      "message": "Missing data for state: HI",
+      "state_code": "HI",
+      "indicator": null,
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:52.726219"
+    },
+    {
+      "flag_id": "missing_state_NH",
+      "severity": "critical",
+      "category": "geographic_completeness",
+      "message": "Missing data for state: NH",
+      "state_code": "NH",
+      "indicator": null,
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:52.726233"
+    },
+    {
+      "flag_id": "missing_state_CT",
+      "severity": "critical",
+      "category": "geographic_completeness",
+      "message": "Missing data for state: CT",
+      "state_code": "CT",
+      "indicator": null,
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:52.726238"
+    },
+    {
+      "flag_id": "missing_state_KS",
+      "severity": "critical",
+      "category": "geographic_completeness",
+      "message": "Missing data for state: KS",
+      "state_code": "KS",
+      "indicator": null,
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:52.726241"
+    },
+    {
+      "flag_id": "missing_state_UT",
+      "severity": "critical",
+      "category": "geographic_completeness",
+      "message": "Missing data for state: UT",
+      "state_code": "UT",
+      "indicator": null,
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:52.726243"
+    },
+    {
+      "flag_id": "missing_state_OK",
+      "severity": "critical",
+      "category": "geographic_completeness",
+      "message": "Missing data for state: OK",
+      "state_code": "OK",
+      "indicator": null,
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:52.726246"
+    },
+    {
+      "flag_id": "missing_state_CO",
+      "severity": "critical",
+      "category": "geographic_completeness",
+      "message": "Missing data for state: CO",
+      "state_code": "CO",
+      "indicator": null,
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:52.726248"
+    },
+    {
+      "flag_id": "missing_state_MN",
+      "severity": "critical",
+      "category": "geographic_completeness",
+      "message": "Missing data for state: MN",
+      "state_code": "MN",
+      "indicator": null,
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:52.726250"
+    },
+    {
+      "flag_id": "missing_state_RI",
+      "severity": "critical",
+      "category": "geographic_completeness",
+      "message": "Missing data for state: RI",
+      "state_code": "RI",
+      "indicator": null,
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:52.726253"
+    },
+    {
+      "flag_id": "missing_state_VT",
+      "severity": "critical",
+      "category": "geographic_completeness",
+      "message": "Missing data for state: VT",
+      "state_code": "VT",
+      "indicator": null,
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:52.726255"
+    },
+    {
+      "flag_id": "missing_state_ME",
+      "severity": "critical",
+      "category": "geographic_completeness",
+      "message": "Missing data for state: ME",
+      "state_code": "ME",
+      "indicator": null,
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:52.726257"
+    },
+    {
+      "flag_id": "missing_state_AL",
+      "severity": "critical",
+      "category": "geographic_completeness",
+      "message": "Missing data for state: AL",
+      "state_code": "AL",
+      "indicator": null,
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:52.726260"
+    },
+    {
+      "flag_id": "missing_state_MT",
+      "severity": "critical",
+      "category": "geographic_completeness",
+      "message": "Missing data for state: MT",
+      "state_code": "MT",
+      "indicator": null,
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:52.726262"
+    },
+    {
+      "flag_id": "missing_state_OR",
+      "severity": "critical",
+      "category": "geographic_completeness",
+      "message": "Missing data for state: OR",
+      "state_code": "OR",
+      "indicator": null,
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:52.726265"
+    },
+    {
+      "flag_id": "missing_state_KY",
+      "severity": "critical",
+      "category": "geographic_completeness",
+      "message": "Missing data for state: KY",
+      "state_code": "KY",
+      "indicator": null,
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:52.726267"
+    },
+    {
+      "flag_id": "missing_state_IA",
+      "severity": "critical",
+      "category": "geographic_completeness",
+      "message": "Missing data for state: IA",
+      "state_code": "IA",
+      "indicator": null,
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:52.726269"
+    },
+    {
+      "flag_id": "missing_state_WV",
+      "severity": "critical",
+      "category": "geographic_completeness",
+      "message": "Missing data for state: WV",
+      "state_code": "WV",
+      "indicator": null,
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:52.726271"
+    },
+    {
+      "flag_id": "missing_state_SD",
+      "severity": "critical",
+      "category": "geographic_completeness",
+      "message": "Missing data for state: SD",
+      "state_code": "SD",
+      "indicator": null,
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:52.726273"
+    },
+    {
+      "flag_id": "missing_state_DC",
+      "severity": "critical",
+      "category": "geographic_completeness",
+      "message": "Missing data for state: DC",
+      "state_code": "DC",
+      "indicator": null,
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:52.726276"
+    },
+    {
+      "flag_id": "border_dissimilar_NY_PA_gdp_growth_rate",
+      "severity": "info",
+      "category": "border_similarity",
+      "message": "Border states NY-PA show low correlation (0.42) for gdp_growth_rate",
+      "state_code": null,
+      "indicator": "gdp_growth_rate",
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:53.019178"
+    },
+    {
+      "flag_id": "border_dissimilar_NY_PA_unemployment_rate",
+      "severity": "info",
+      "category": "border_similarity",
+      "message": "Border states NY-PA show low correlation (0.09) for unemployment_rate",
+      "state_code": null,
+      "indicator": "unemployment_rate",
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:53.025965"
+    },
+    {
+      "flag_id": "border_dissimilar_NY_PA_labor_force_participation",
+      "severity": "info",
+      "category": "border_similarity",
+      "message": "Border states NY-PA show low correlation (-0.20) for labor_force_participation",
+      "state_code": null,
+      "indicator": "labor_force_participation",
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:53.032718"
+    },
+    {
+      "flag_id": "border_dissimilar_NY_PA_median_household_income",
+      "severity": "info",
+      "category": "border_similarity",
+      "message": "Border states NY-PA show low correlation (-0.27) for median_household_income",
+      "state_code": null,
+      "indicator": "median_household_income",
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:53.039536"
+    },
+    {
+      "flag_id": "border_dissimilar_NY_PA_poverty_rate",
+      "severity": "info",
+      "category": "border_similarity",
+      "message": "Border states NY-PA show low correlation (-0.26) for poverty_rate",
+      "state_code": null,
+      "indicator": "poverty_rate",
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:53.046293"
+    },
+    {
+      "flag_id": "border_dissimilar_NY_PA_industry_concentration_index",
+      "severity": "info",
+      "category": "border_similarity",
+      "message": "Border states NY-PA show low correlation (-0.11) for industry_concentration_index",
+      "state_code": null,
+      "indicator": "industry_concentration_index",
+      "year": null,
+      "value": null,
+      "expected_range": null,
+      "timestamp": "2026-02-02T08:35:53.053004"
+    }
+  ],
+  "anomalies": [],
+  "recommendations": [
+    {
+      "priority": "high",
+      "category": "missing_data",
+      "description": "92 critical issues requiring immediate attention",
+      "actions": [
+        "Check data source availability",
+        "Verify ETL pipeline status",
+        "Contact data provider if persistent"
+      ]
+    }
+  ]
+}

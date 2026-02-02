@@ -1,0 +1,419 @@
+{
+  "audit_metadata": {
+    "version": "1.0.0",
+    "created_by": "Agent Beta-15 (Data Quality Auditor)",
+    "timestamp": "2025-01-15T00:00:00Z",
+    "description": "Comprehensive data quality audit specification for US States Economic Resilience Dashboard",
+    "last_updated": "2025-01-15T00:00:00Z"
+  },
+  "data_scope": {
+    "geographic_coverage": {
+      "expected_states": 51,
+      "state_list": [
+        "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL",
+        "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME",
+        "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH",
+        "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI",
+        "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY"
+      ],
+      "special_jurisdictions": ["DC"],
+      "isolated_states": ["AK", "HI"]
+    },
+    "temporal_coverage": {
+      "start_year": 2020,
+      "end_year": 2025,
+      "expected_years": 6,
+      "continuity_required": true
+    },
+    "indicators": {
+      "count": 6,
+      "list": [
+        "gdp_growth_rate",
+        "unemployment_rate",
+        "labor_force_participation",
+        "median_household_income",
+        "poverty_rate",
+        "industry_concentration_index"
+      ],
+      "required_sources": true
+    }
+  },
+  "statistical_anomaly_detection": {
+    "z_score_method": {
+      "enabled": true,
+      "threshold": 3.0,
+      "description": "Flag values with |z-score| > 3 as potential outliers",
+      "calculation": "z = (x - μ) / σ",
+      "flags": {
+        "warning": 2.5,
+        "critical": 3.0,
+        "extreme": 4.0
+      },
+      "applies_to": ["gdp_growth_rate", "unemployment_rate", "median_household_income", "poverty_rate"],
+      "exclusions": ["industry_concentration_index"]
+    },
+    "iqr_method": {
+      "enabled": true,
+      "multiplier": 1.5,
+      "description": "Robust outlier detection using Interquartile Range",
+      "calculation": {
+        "lower_bound": "Q1 - 1.5 * IQR",
+        "upper_bound": "Q3 + 1.5 * IQR"
+      },
+      "flags": {
+        "mild_outlier": 1.5,
+        "extreme_outlier": 3.0
+      },
+      "applies_to": ["all_indicators"]
+    },
+    "time_series_anomaly": {
+      "enabled": true,
+      "methods": {
+        "sudden_spike": {
+          "description": "Detect sudden increases > 2 standard deviations from rolling mean",
+          "window_size": 3,
+          "threshold": 2.0
+        },
+        "sudden_drop": {
+          "description": "Detect sudden decreases > 2 standard deviations from rolling mean",
+          "window_size": 3,
+          "threshold": 2.0
+        },
+        "trend_break": {
+          "description": "Detect breaks in established trends",
+          "method": "CUSUM",
+          "threshold": 4.0
+        },
+        "seasonal_anomaly": {
+          "description": "Detect anomalies relative to seasonal patterns",
+          "enabled": false,
+          "reason": "Annual data - insufficient for seasonal analysis"
+        }
+      },
+      "applies_to": ["all_time_series"]
+    },
+    "geographic_outlier_detection": {
+      "enabled": true,
+      "description": "Detect geographic outliers using spatial analysis",
+      "methods": {
+        "spatial_autocorrelation": {
+          "enabled": true,
+          "method": "Moran's I",
+          "threshold": 0.1
+        },
+        "neighbor_deviation": {
+          "enabled": true,
+          "description": "Flag states that deviate significantly from neighbors",
+          "threshold": 2.0,
+          "exclusions": ["AK", "HI"]
+        }
+      }
+    }
+  },
+  "data_completeness_checks": {
+    "geographic_completeness": {
+      "enabled": true,
+      "description": "Verify all 50 states + DC are present",
+      "check_type": "exact_match",
+      "expected_count": 51,
+      "weight": 0.2
+    },
+    "indicator_completeness": {
+      "enabled": true,
+      "description": "Verify all 6 indicators populated for each state",
+      "check_type": "non_null_count",
+      "expected_indicators": 6,
+      "weight": 0.25
+    },
+    "temporal_completeness": {
+      "enabled": true,
+      "description": "Verify time-series continuity (2020-2025)",
+      "check_type": "no_gaps",
+      "expected_years": [2020, 2021, 2022, 2023, 2024, 2025],
+      "weight": 0.25
+    },
+    "source_attribution": {
+      "enabled": true,
+      "description": "Verify all data points have source attribution",
+      "check_type": "non_empty",
+      "required_fields": ["source", "source_url", "last_updated"],
+      "weight": 0.15
+    },
+    "metadata_completeness": {
+      "enabled": true,
+      "description": "Verify metadata fields are populated",
+      "check_type": "non_empty",
+      "required_fields": ["unit", "frequency", "methodology"],
+      "weight": 0.15
+    }
+  },
+  "geographic_sanity_checks": {
+    "isolated_states_handling": {
+      "enabled": true,
+      "description": "Special handling for Alaska and Hawaii",
+      "states": ["AK", "HI"],
+      "rules": {
+        "exclude_from_neighbor_analysis": true,
+        "exclude_from_regional_outlier_detection": true,
+        "use_separate_baseline": true,
+        "flag_for_manual_review": false
+      }
+    },
+    "border_state_similarity": {
+      "enabled": true,
+      "description": "Validate border states show expected similarities",
+      "border_pairs": [
+        ["CA", "OR"], ["CA", "NV"], ["CA", "AZ"],
+        ["TX", "NM"], ["TX", "OK"], ["TX", "AR"], ["TX", "LA"],
+        ["NY", "PA"], ["NY", "NJ"], ["NY", "CT"], ["NY", "MA"], ["NY", "VT"],
+        ["FL", "GA"], ["FL", "AL"],
+        ["IL", "IN"], ["IL", "KY"], ["IL", "MO"], ["IL", "IA"], ["IL", "WI"],
+        ["OH", "IN"], ["OH", "KY"], ["OH", "WV"], ["OH", "PA"], ["OH", "MI"]
+      ],
+      "similarity_threshold": 0.7,
+      "metrics": ["correlation", "absolute_difference"]
+    },
+    "regional_clustering": {
+      "enabled": true,
+      "description": "Validate regional economic clustering makes sense",
+      "regions": {
+        "northeast": ["ME", "NH", "VT", "MA", "RI", "CT", "NY", "NJ", "PA"],
+        "southeast": ["DE", "MD", "DC", "VA", "WV", "KY", "TN", "NC", "SC", "GA", "FL", "AL", "MS", "AR", "LA"],
+        "midwest": ["OH", "MI", "IN", "WI", "IL", "MN", "IA", "MO", "ND", "SD", "NE", "KS"],
+        "southwest": ["TX", "OK", "NM", "AZ"],
+        "west": ["MT", "WY", "CO", "UT", "ID", "WA", "OR", "NV", "CA"],
+        "pacific": ["AK", "HI"]
+      },
+      "validation_rules": {
+        "within_region_correlation": {
+          "expected": "high",
+          "threshold": 0.5
+        },
+        "cross_region_variance": {
+          "expected": "higher_than_within",
+          "tolerance": 0.2
+        }
+      }
+    }
+  },
+  "automated_checks": {
+    "value_range_validation": {
+      "enabled": true,
+      "description": "Validate values fall within expected ranges",
+      "indicators": {
+        "gdp_growth_rate": {
+          "min": -20.0,
+          "max": 20.0,
+          "unit": "percent"
+        },
+        "unemployment_rate": {
+          "min": 0.0,
+          "max": 30.0,
+          "unit": "percent"
+        },
+        "labor_force_participation": {
+          "min": 40.0,
+          "max": 90.0,
+          "unit": "percent"
+        },
+        "median_household_income": {
+          "min": 20000,
+          "max": 150000,
+          "unit": "USD"
+        },
+        "poverty_rate": {
+          "min": 0.0,
+          "max": 40.0,
+          "unit": "percent"
+        },
+        "industry_concentration_index": {
+          "min": 0.0,
+          "max": 1.0,
+          "unit": "index"
+        }
+      }
+    },
+    "data_type_validation": {
+      "enabled": true,
+      "description": "Validate data types match expected schema",
+      "schema": {
+        "state_code": "string",
+        "year": "integer",
+        "gdp_growth_rate": "float",
+        "unemployment_rate": "float",
+        "labor_force_participation": "float",
+        "median_household_income": "integer",
+        "poverty_rate": "float",
+        "industry_concentration_index": "float",
+        "source": "string",
+        "last_updated": "datetime"
+      }
+    },
+    "referential_integrity": {
+      "enabled": true,
+      "description": "Validate referential integrity across datasets",
+      "checks": {
+        "state_code_valid": {
+          "description": "All state codes exist in reference table",
+          "reference": "us_states_reference"
+        },
+        "year_valid": {
+          "description": "All years within valid range",
+          "min": 2020,
+          "max": 2025
+        },
+        "indicator_valid": {
+          "description": "All indicator names valid",
+          "reference": "indicators_reference"
+        }
+      }
+    },
+    "temporal_consistency": {
+      "enabled": true,
+      "description": "Validate temporal consistency of data",
+      "checks": {
+        "no_future_dates": {
+          "description": "No data points from future dates"
+        },
+        "chronological_order": {
+          "description": "Data points in chronological order"
+        },
+        "reasonable_update_frequency": {
+          "description": "Updates occur at expected frequency",
+          "expected_frequency": "annual"
+        }
+      }
+    }
+  },
+  "quality_metrics_dashboard": {
+    "overall_quality_score": {
+      "enabled": true,
+      "description": "Overall data quality score (0-100)",
+      "calculation": "weighted_average_of_all_checks",
+      "weights": {
+        "completeness": 0.3,
+        "accuracy": 0.25,
+        "consistency": 0.2,
+        "timeliness": 0.15,
+        "validity": 0.1
+      },
+      "thresholds": {
+        "excellent": 90,
+        "good": 75,
+        "acceptable": 60,
+        "poor": 40,
+        "critical": 0
+      }
+    },
+    "completeness_by_indicator": {
+      "enabled": true,
+      "description": "Completeness percentage by indicator",
+      "calculation": "(non_null_count / total_expected) * 100",
+      "display": "percentage"
+    },
+    "confidence_score_distribution": {
+      "enabled": true,
+      "description": "Distribution of confidence scores across data points",
+      "bins": [0, 25, 50, 75, 90, 100],
+      "labels": ["Very Low", "Low", "Medium", "High", "Very High"]
+    },
+    "flagged_items_count": {
+      "enabled": true,
+      "description": "Count of items flagged for review",
+      "categories": {
+        "critical": "Immediate attention required",
+        "warning": "Review recommended",
+        "info": "Informational flag"
+      }
+    },
+    "anomaly_summary": {
+      "enabled": true,
+      "description": "Summary of detected anomalies",
+      "metrics": {
+        "total_anomalies": "count",
+        "by_type": "breakdown",
+        "by_indicator": "breakdown",
+        "by_state": "breakdown"
+      }
+    }
+  },
+  "flagging_rules": {
+    "critical_flags": {
+      "description": "Issues requiring immediate attention",
+      "conditions": [
+        "Missing data for entire state",
+        "Missing data for entire indicator",
+        "Values outside valid range",
+        "Data type mismatches",
+        "Temporal gaps > 1 year"
+      ],
+      "action": "block_pipeline"
+    },
+    "warning_flags": {
+      "description": "Issues requiring review",
+      "conditions": [
+        "|z-score| > 3",
+        "IQR outlier detected",
+        "Border state dissimilarity",
+        "Source attribution missing",
+        "Single year gap in time series"
+      ],
+      "action": "notify_reviewer"
+    },
+    "info_flags": {
+      "description": "Informational items for awareness",
+      "conditions": [
+        "|z-score| > 2.5 but < 3",
+        "AK/HI deviation from mainland",
+        "Minor data quality issues"
+      ],
+      "action": "log_only"
+    }
+  },
+  "remediation_recommendations": {
+    "missing_data": {
+      "priority": "high",
+      "actions": [
+        "Check data source availability",
+        "Verify ETL pipeline status",
+        "Contact data provider if persistent",
+        "Use interpolation for single gaps"
+      ]
+    },
+    "outlier_values": {
+      "priority": "medium",
+      "actions": [
+        "Verify with alternative sources",
+        "Check for data entry errors",
+        "Validate calculation methodology",
+        "Document legitimate outliers"
+      ]
+    },
+    "source_issues": {
+      "priority": "medium",
+      "actions": [
+        "Update source URLs",
+        "Verify API endpoints",
+        "Check authentication status",
+        "Document source changes"
+      ]
+    },
+    "temporal_gaps": {
+      "priority": "high",
+      "actions": [
+        "Investigate collection interruption",
+        "Check for delayed publications",
+        "Use forward/backward fill for short gaps",
+        "Flag extended gaps for manual review"
+      ]
+    }
+  },
+  "audit_execution": {
+    "frequency": "daily",
+    "scheduled_time": "02:00 UTC",
+    "notification_channels": ["email", "slack", "dashboard"],
+    "retention_period_days": 90,
+    "report_format": "json",
+    "archive_location": "/mnt/okcomputer/output/audit_reports/"
+  }
+}

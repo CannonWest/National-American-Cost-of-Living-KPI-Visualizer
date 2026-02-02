@@ -1,0 +1,175 @@
+# =============================================================================
+# GCP IAM Configuration for Cloud Run Deployment
+# =============================================================================
+# This file contains the IAM policies and service accounts needed for
+# the BLS Data App deployment on Google Cloud Run.
+# =============================================================================
+
+# Service Account for Staging Cloud Run Service
+apiVersion: iam.cnrm.cloud.google.com/v1beta1
+kind: IAMServiceAccount
+metadata:
+  name: bls-data-app-staging
+  namespace: PROJECT_ID
+spec:
+  displayName: "BLS Data App Staging Service Account"
+---
+# Service Account for Production Cloud Run Service
+apiVersion: iam.cnrm.cloud.google.com/v1beta1
+kind: IAMServiceAccount
+metadata:
+  name: bls-data-app-production
+  namespace: PROJECT_ID
+spec:
+  displayName: "BLS Data App Production Service Account"
+---
+# Service Account for Cloud Build
+apiVersion: iam.cnrm.cloud.google.com/v1beta1
+kind: IAMServiceAccount
+metadata:
+  name: bls-data-app-cloudbuild
+  namespace: PROJECT_ID
+spec:
+  displayName: "BLS Data App Cloud Build Service Account"
+---
+# IAM Policy for Staging Service Account
+apiVersion: iam.cnrm.cloud.google.com/v1beta1
+kind: IAMPolicyMember
+metadata:
+  name: staging-secret-accessor
+  namespace: PROJECT_ID
+spec:
+  member: serviceAccount:bls-data-app-staging@PROJECT_ID.iam.gserviceaccount.com
+  role: roles/secretmanager.secretAccessor
+  resourceRef:
+    apiVersion: secretmanager.cnrm.cloud.google.com/v1beta1
+    kind: SecretManagerSecret
+    name: staging-database-url
+---
+apiVersion: iam.cnrm.cloud.google.com/v1beta1
+kind: IAMPolicyMember
+metadata:
+  name: staging-cloudsql-client
+  namespace: PROJECT_ID
+spec:
+  member: serviceAccount:bls-data-app-staging@PROJECT_ID.iam.gserviceaccount.com
+  role: roles/cloudsql.client
+---
+apiVersion: iam.cnrm.cloud.google.com/v1beta1
+kind: IAMPolicyMember
+metadata:
+  name: staging-cloudtrace-agent
+  namespace: PROJECT_ID
+spec:
+  member: serviceAccount:bls-data-app-staging@PROJECT_ID.iam.gserviceaccount.com
+  role: roles/cloudtrace.agent
+---
+# IAM Policy for Production Service Account
+apiVersion: iam.cnrm.cloud.google.com/v1beta1
+kind: IAMPolicyMember
+metadata:
+  name: production-secret-accessor
+  namespace: PROJECT_ID
+spec:
+  member: serviceAccount:bls-data-app-production@PROJECT_ID.iam.gserviceaccount.com
+  role: roles/secretmanager.secretAccessor
+---
+apiVersion: iam.cnrm.cloud.google.com/v1beta1
+kind: IAMPolicyMember
+metadata:
+  name: production-cloudsql-client
+  namespace: PROJECT_ID
+spec:
+  member: serviceAccount:bls-data-app-production@PROJECT_ID.iam.gserviceaccount.com
+  role: roles/cloudsql.client
+---
+apiVersion: iam.cnrm.cloud.google.com/v1beta1
+kind: IAMPolicyMember
+metadata:
+  name: production-cloudtrace-agent
+  namespace: PROJECT_ID
+spec:
+  member: serviceAccount:bls-data-app-production@PROJECT_ID.iam.gserviceaccount.com
+  role: roles/cloudtrace.agent
+---
+apiVersion: iam.cnrm.cloud.google.com/v1beta1
+kind: IAMPolicyMember
+metadata:
+  name: production-monitoring-metric-writer
+  namespace: PROJECT_ID
+spec:
+  member: serviceAccount:bls-data-app-production@PROJECT_ID.iam.gserviceaccount.com
+  role: roles/monitoring.metricWriter
+---
+apiVersion: iam.cnrm.cloud.google.com/v1beta1
+kind: IAMPolicyMember
+metadata:
+  name: production-log-writer
+  namespace: PROJECT_ID
+spec:
+  member: serviceAccount:bls-data-app-production@PROJECT_ID.iam.gserviceaccount.com
+  role: roles/logging.logWriter
+---
+# Cloud Build Service Account Permissions
+apiVersion: iam.cnrm.cloud.google.com/v1beta1
+kind: IAMPolicyMember
+metadata:
+  name: cloudbuild-run-admin
+  namespace: PROJECT_ID
+spec:
+  member: serviceAccount:bls-data-app-cloudbuild@PROJECT_ID.iam.gserviceaccount.com
+  role: roles/run.admin
+---
+apiVersion: iam.cnrm.cloud.google.com/v1beta1
+kind: IAMPolicyMember
+metadata:
+  name: cloudbuild-artifact-registry-writer
+  namespace: PROJECT_ID
+spec:
+  member: serviceAccount:bls-data-app-cloudbuild@PROJECT_ID.iam.gserviceaccount.com
+  role: roles/artifactregistry.writer
+---
+apiVersion: iam.cnrm.cloud.google.com/v1beta1
+kind: IAMPolicyMember
+metadata:
+  name: cloudbuild-secret-accessor
+  namespace: PROJECT_ID
+spec:
+  member: serviceAccount:bls-data-app-cloudbuild@PROJECT_ID.iam.gserviceaccount.com
+  role: roles/secretmanager.secretAccessor
+---
+apiVersion: iam.cnrm.cloud.google.com/v1beta1
+kind: IAMPolicyMember
+metadata:
+  name: cloudbuild-cloudsql-admin
+  namespace: PROJECT_ID
+spec:
+  member: serviceAccount:bls-data-app-cloudbuild@PROJECT_ID.iam.gserviceaccount.com
+  role: roles/cloudsql.admin
+---
+# Allow Cloud Build to act as Cloud Run service accounts
+apiVersion: iam.cnrm.cloud.google.com/v1beta1
+kind: IAMPolicyMember
+metadata:
+  name: cloudbuild-staging-impersonation
+  namespace: PROJECT_ID
+spec:
+  member: serviceAccount:bls-data-app-cloudbuild@PROJECT_ID.iam.gserviceaccount.com
+  role: roles/iam.serviceAccountUser
+  resourceRef:
+    apiVersion: iam.cnrm.cloud.google.com/v1beta1
+    kind: IAMServiceAccount
+    name: bls-data-app-staging
+---
+apiVersion: iam.cnrm.cloud.google.com/v1beta1
+kind: IAMPolicyMember
+metadata:
+  name: cloudbuild-production-impersonation
+  namespace: PROJECT_ID
+spec:
+  member: serviceAccount:bls-data-app-cloudbuild@PROJECT_ID.iam.gserviceaccount.com
+  role: roles/iam.serviceAccountUser
+  resourceRef:
+    apiVersion: iam.cnrm.cloud.google.com/v1beta1
+    kind: IAMServiceAccount
+    name: bls-data-app-production

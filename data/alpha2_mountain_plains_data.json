@@ -1,0 +1,926 @@
+{
+  "metadata": {
+    "collection_date": "2025-01-20",
+    "collector": "Agent Alpha-2 (Mountain and Plains States)",
+    "states_covered": [
+      "WY",
+      "CO",
+      "NM",
+      "TX",
+      "OK",
+      "KS",
+      "NE",
+      "SD",
+      "ND",
+      "MN"
+    ],
+    "data_sources": [
+      "HUD Fair Market Rents 2025 (rentdata.org)",
+      "MERIC Cost of Living Index Q2 2025 (meric.mo.gov)",
+      "BLS Consumer Price Index 2024-2025 (bls.gov)",
+      "AAA Your Driving Costs 2025 (aaa.com)",
+      "Insure.com Homeowners Insurance Rates 2025 (insure.com)",
+      "Tax Foundation State Tax Competitiveness Index 2025 (taxfoundation.org)",
+      "Zillow Rental Data 2025 (zillow.com)"
+    ]
+  },
+  "states": {
+    "WY": {
+      "state_name": "Wyoming",
+      "housing": {
+        "fmr_2br_apartment": {
+          "value": 1010,
+          "unit": "USD/month",
+          "source": "HUD FMR 2025",
+          "date_collected": "2025-01"
+        },
+        "fmr_3br_apartment": {
+          "value": 1352,
+          "unit": "USD/month",
+          "source": "HUD FMR 2025",
+          "date_collected": "2025-01"
+        },
+        "median_2br_rent": {
+          "value": 1100,
+          "unit": "USD/month",
+          "source": "Zillow/RubyHome 2025",
+          "date_collected": "2025-01"
+        },
+        "single_family_rent_estimate": {
+          "value": 1400,
+          "unit": "USD/month",
+          "source": "Estimated from FMR 4BR",
+          "date_collected": "2025-01"
+        }
+      },
+      "homeowners_insurance": {
+        "value": 1897,
+        "unit": "USD/year",
+        "source": "Insure.com 2025 (300k dwelling)",
+        "date_collected": "2025-01"
+      },
+      "vehicle_ownership_costs": {
+        "value": 11577,
+        "unit": "USD/year",
+        "source": "AAA Your Driving Costs 2025 (national average)",
+        "date_collected": "2025-09"
+      },
+      "cpi_data": {
+        "major_metro": "No major BLS metro CPI data available",
+        "regional_cpi_change": {
+          "value": 1.9,
+          "unit": "% (Mountain region)",
+          "source": "BLS CPI 2025",
+          "date_collected": "2025-11"
+        }
+      },
+      "cost_of_living_indices": {
+        "overall_index": {
+          "value": 93.7,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "grocery_index": {
+          "value": 99.6,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "housing_index": {
+          "value": 84.6,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "utilities_index": {
+          "value": 93.5,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "healthcare_index": {
+          "value": 101.1,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "transportation_index": {
+          "value": 91.5,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        }
+      },
+      "tax_burden_pct": {
+        "value": 5.8,
+        "unit": "% of income",
+        "source": "Tax Foundation/Visual Capitalist 2024",
+        "date_collected": "2025-01"
+      },
+      "notes": "No state income tax. Low overall tax burden."
+    },
+    "CO": {
+      "state_name": "Colorado",
+      "housing": {
+        "fmr_2br_apartment": {
+          "value": 1408,
+          "unit": "USD/month",
+          "source": "HUD FMR 2025",
+          "date_collected": "2025-01"
+        },
+        "fmr_3br_apartment": {
+          "value": 1835,
+          "unit": "USD/month",
+          "source": "HUD FMR 2025",
+          "date_collected": "2025-01"
+        },
+        "median_2br_rent": {
+          "value": 1650,
+          "unit": "USD/month",
+          "source": "Zillow/RubyHome 2025",
+          "date_collected": "2025-01"
+        },
+        "single_family_rent_estimate": {
+          "value": 2000,
+          "unit": "USD/month",
+          "source": "Estimated from FMR 4BR",
+          "date_collected": "2025-01"
+        }
+      },
+      "homeowners_insurance": {
+        "value": 4099,
+        "unit": "USD/year",
+        "source": "Insure.com 2025 (300k dwelling)",
+        "date_collected": "2025-01"
+      },
+      "vehicle_ownership_costs": {
+        "value": 11577,
+        "unit": "USD/year",
+        "source": "AAA Your Driving Costs 2025 (national average)",
+        "date_collected": "2025-09"
+      },
+      "cpi_data": {
+        "major_metro": "Denver-Aurora-Lakewood",
+        "metro_cpi_change": {
+          "value": 2.2,
+          "unit": "% YoY",
+          "source": "BLS CPI November 2025",
+          "date_collected": "2025-11"
+        }
+      },
+      "cost_of_living_indices": {
+        "overall_index": {
+          "value": 105.3,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "grocery_index": {
+          "value": 102.7,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "housing_index": {
+          "value": 116.7,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "utilities_index": {
+          "value": 95.2,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "healthcare_index": {
+          "value": 103.5,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "transportation_index": {
+          "value": 104.1,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        }
+      },
+      "tax_burden_pct": {
+        "value": 8.4,
+        "unit": "% of income",
+        "source": "Tax Foundation 2024",
+        "date_collected": "2025-01"
+      },
+      "notes": "Flat 4.4% income tax rate. High homeowners insurance due to wildfire risk."
+    },
+    "NM": {
+      "state_name": "New Mexico",
+      "housing": {
+        "fmr_2br_apartment": {
+          "value": 1039,
+          "unit": "USD/month",
+          "source": "HUD FMR 2025",
+          "date_collected": "2025-01"
+        },
+        "fmr_3br_apartment": {
+          "value": 1389,
+          "unit": "USD/month",
+          "source": "HUD FMR 2025",
+          "date_collected": "2025-01"
+        },
+        "median_2br_rent": {
+          "value": 1200,
+          "unit": "USD/month",
+          "source": "Zillow/RubyHome 2025",
+          "date_collected": "2025-01"
+        },
+        "single_family_rent_estimate": {
+          "value": 1450,
+          "unit": "USD/month",
+          "source": "Estimated from FMR 4BR",
+          "date_collected": "2025-01"
+        }
+      },
+      "homeowners_insurance": {
+        "value": 2647,
+        "unit": "USD/year",
+        "source": "Insure.com 2025 (300k dwelling)",
+        "date_collected": "2025-01"
+      },
+      "vehicle_ownership_costs": {
+        "value": 11577,
+        "unit": "USD/year",
+        "source": "AAA Your Driving Costs 2025 (national average)",
+        "date_collected": "2025-09"
+      },
+      "cpi_data": {
+        "major_metro": "Albuquerque (limited data)",
+        "regional_cpi_change": {
+          "value": 2.3,
+          "unit": "% (Southwest region)",
+          "source": "BLS CPI 2025",
+          "date_collected": "2025-11"
+        }
+      },
+      "cost_of_living_indices": {
+        "overall_index": {
+          "value": 93.7,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "grocery_index": {
+          "value": 97.0,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "housing_index": {
+          "value": 88.3,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "utilities_index": {
+          "value": 83.5,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "healthcare_index": {
+          "value": 105.3,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "transportation_index": {
+          "value": 91.4,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        }
+      },
+      "tax_burden_pct": {
+        "value": 8.3,
+        "unit": "% of income",
+        "source": "Tax Foundation 2024",
+        "date_collected": "2025-01"
+      },
+      "notes": "Graduated income tax 1.7%-5.9%. Low utilities costs."
+    },
+    "TX": {
+      "state_name": "Texas",
+      "housing": {
+        "fmr_2br_apartment": {
+          "value": 1109,
+          "unit": "USD/month",
+          "source": "HUD FMR 2025",
+          "date_collected": "2025-01"
+        },
+        "fmr_3br_apartment": {
+          "value": 1447,
+          "unit": "USD/month",
+          "source": "HUD FMR 2025",
+          "date_collected": "2025-01"
+        },
+        "median_2br_rent": {
+          "value": 1375,
+          "unit": "USD/month",
+          "source": "Zillow/RubyHome 2025",
+          "date_collected": "2025-01"
+        },
+        "single_family_rent_estimate": {
+          "value": 1650,
+          "unit": "USD/month",
+          "source": "Estimated from FMR 4BR",
+          "date_collected": "2025-01"
+        }
+      },
+      "homeowners_insurance": {
+        "value": 3851,
+        "unit": "USD/year",
+        "source": "Insure.com 2025 (300k dwelling)",
+        "date_collected": "2025-01"
+      },
+      "vehicle_ownership_costs": {
+        "value": 11577,
+        "unit": "USD/year",
+        "source": "AAA Your Driving Costs 2025 (national average)",
+        "date_collected": "2025-09"
+      },
+      "cpi_data": {
+        "major_metro": "Dallas-Fort Worth-Arlington",
+        "metro_cpi_change": {
+          "value": 1.1,
+          "unit": "% YoY",
+          "source": "BLS CPI November 2025",
+          "date_collected": "2025-11"
+        },
+        "secondary_metro": "Houston-The Woodlands-Sugar Land",
+        "secondary_cpi_change": {
+          "value": 1.3,
+          "unit": "% YoY",
+          "source": "BLS CPI 2025",
+          "date_collected": "2025-11"
+        }
+      },
+      "cost_of_living_indices": {
+        "overall_index": {
+          "value": 92.1,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "grocery_index": {
+          "value": 95.9,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "housing_index": {
+          "value": 80.8,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "utilities_index": {
+          "value": 104.1,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "healthcare_index": {
+          "value": 96.1,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "transportation_index": {
+          "value": 92.8,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        }
+      },
+      "tax_burden_pct": {
+        "value": 8.0,
+        "unit": "% of income",
+        "source": "Tax Foundation 2024",
+        "date_collected": "2025-01"
+      },
+      "notes": "No state income tax. High property taxes. High homeowners insurance due to hail/wind."
+    },
+    "OK": {
+      "state_name": "Oklahoma",
+      "housing": {
+        "fmr_2br_apartment": {
+          "value": 962,
+          "unit": "USD/month",
+          "source": "HUD FMR 2025",
+          "date_collected": "2025-01"
+        },
+        "fmr_3br_apartment": {
+          "value": 1250,
+          "unit": "USD/month",
+          "source": "HUD FMR 2025",
+          "date_collected": "2025-01"
+        },
+        "median_2br_rent": {
+          "value": 1023,
+          "unit": "USD/month",
+          "source": "Zillow/RubyHome 2025",
+          "date_collected": "2025-01"
+        },
+        "single_family_rent_estimate": {
+          "value": 1350,
+          "unit": "USD/month",
+          "source": "Estimated from FMR 4BR",
+          "date_collected": "2025-01"
+        }
+      },
+      "homeowners_insurance": {
+        "value": 5858,
+        "unit": "USD/year",
+        "source": "Insure.com 2025 (300k dwelling)",
+        "date_collected": "2025-01"
+      },
+      "vehicle_ownership_costs": {
+        "value": 11577,
+        "unit": "USD/year",
+        "source": "AAA Your Driving Costs 2025 (national average)",
+        "date_collected": "2025-09"
+      },
+      "cpi_data": {
+        "major_metro": "Oklahoma City (limited data)",
+        "regional_cpi_change": {
+          "value": 2.3,
+          "unit": "% (Southwest region)",
+          "source": "BLS CPI 2025",
+          "date_collected": "2025-11"
+        }
+      },
+      "cost_of_living_indices": {
+        "overall_index": {
+          "value": 86.0,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "grocery_index": {
+          "value": 95.3,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "housing_index": {
+          "value": 70.7,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "utilities_index": {
+          "value": 95.4,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "healthcare_index": {
+          "value": 94.0,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "transportation_index": {
+          "value": 89.6,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        }
+      },
+      "tax_burden_pct": {
+        "value": 7.0,
+        "unit": "% of income",
+        "source": "Tax Foundation 2024",
+        "date_collected": "2025-01"
+      },
+      "notes": "Lowest cost of living in the US. Highest homeowners insurance due to tornado risk."
+    },
+    "KS": {
+      "state_name": "Kansas",
+      "housing": {
+        "fmr_2br_apartment": {
+          "value": 928,
+          "unit": "USD/month",
+          "source": "HUD FMR 2025",
+          "date_collected": "2025-01"
+        },
+        "fmr_3br_apartment": {
+          "value": 1200,
+          "unit": "USD/month",
+          "source": "HUD FMR 2025",
+          "date_collected": "2025-01"
+        },
+        "median_2br_rent": {
+          "value": 950,
+          "unit": "USD/month",
+          "source": "Zillow/RubyHome 2025",
+          "date_collected": "2025-01"
+        },
+        "single_family_rent_estimate": {
+          "value": 1250,
+          "unit": "USD/month",
+          "source": "Estimated from FMR 4BR",
+          "date_collected": "2025-01"
+        }
+      },
+      "homeowners_insurance": {
+        "value": 4843,
+        "unit": "USD/year",
+        "source": "Insure.com 2025 (300k dwelling)",
+        "date_collected": "2025-01"
+      },
+      "vehicle_ownership_costs": {
+        "value": 11577,
+        "unit": "USD/year",
+        "source": "AAA Your Driving Costs 2025 (national average)",
+        "date_collected": "2025-09"
+      },
+      "cpi_data": {
+        "major_metro": "Kansas City MO-KS (partial)",
+        "regional_cpi_change": {
+          "value": 2.7,
+          "unit": "% (West North Central)",
+          "source": "BLS CPI 2025",
+          "date_collected": "2025-11"
+        }
+      },
+      "cost_of_living_indices": {
+        "overall_index": {
+          "value": 88.8,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "grocery_index": {
+          "value": 95.5,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "housing_index": {
+          "value": 76.1,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "utilities_index": {
+          "value": 98.9,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "healthcare_index": {
+          "value": 96.3,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "transportation_index": {
+          "value": 91.3,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        }
+      },
+      "tax_burden_pct": {
+        "value": 8.2,
+        "unit": "% of income",
+        "source": "Tax Foundation 2024",
+        "date_collected": "2025-01"
+      },
+      "notes": "Graduated income tax 3.1%-5.7%. High homeowners insurance due to tornado risk."
+    },
+    "NE": {
+      "state_name": "Nebraska",
+      "housing": {
+        "fmr_2br_apartment": {
+          "value": 938,
+          "unit": "USD/month",
+          "source": "HUD FMR 2025",
+          "date_collected": "2025-01"
+        },
+        "fmr_3br_apartment": {
+          "value": 1191,
+          "unit": "USD/month",
+          "source": "HUD FMR 2025",
+          "date_collected": "2025-01"
+        },
+        "median_2br_rent": {
+          "value": 1150,
+          "unit": "USD/month",
+          "source": "Zillow/RubyHome 2025",
+          "date_collected": "2025-01"
+        },
+        "single_family_rent_estimate": {
+          "value": 1250,
+          "unit": "USD/month",
+          "source": "Estimated from FMR 4BR",
+          "date_collected": "2025-01"
+        }
+      },
+      "homeowners_insurance": {
+        "value": 4800,
+        "unit": "USD/year",
+        "source": "Insure.com 2025 (300k dwelling)",
+        "date_collected": "2025-01"
+      },
+      "vehicle_ownership_costs": {
+        "value": 11577,
+        "unit": "USD/year",
+        "source": "AAA Your Driving Costs 2025 (national average)",
+        "date_collected": "2025-09"
+      },
+      "cpi_data": {
+        "major_metro": "Omaha (limited data)",
+        "regional_cpi_change": {
+          "value": 2.7,
+          "unit": "% (West North Central)",
+          "source": "BLS CPI 2025",
+          "date_collected": "2025-11"
+        }
+      },
+      "cost_of_living_indices": {
+        "overall_index": {
+          "value": 92.6,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "grocery_index": {
+          "value": 99.2,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "housing_index": {
+          "value": 79.4,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "utilities_index": {
+          "value": 88.7,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "healthcare_index": {
+          "value": 98.3,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "transportation_index": {
+          "value": 95.7,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        }
+      },
+      "tax_burden_pct": {
+        "value": 8.7,
+        "unit": "% of income",
+        "source": "Tax Foundation 2024",
+        "date_collected": "2025-01"
+      },
+      "notes": "Graduated income tax 2.46%-5.84%. High homeowners insurance due to hail/tornado risk."
+    },
+    "SD": {
+      "state_name": "South Dakota",
+      "housing": {
+        "fmr_2br_apartment": {
+          "value": 920,
+          "unit": "USD/month",
+          "source": "HUD FMR 2025",
+          "date_collected": "2025-01"
+        },
+        "fmr_3br_apartment": {
+          "value": 1215,
+          "unit": "USD/month",
+          "source": "HUD FMR 2025",
+          "date_collected": "2025-01"
+        },
+        "median_2br_rent": {
+          "value": 1100,
+          "unit": "USD/month",
+          "source": "Zillow/RubyHome 2025",
+          "date_collected": "2025-01"
+        },
+        "single_family_rent_estimate": {
+          "value": 1350,
+          "unit": "USD/month",
+          "source": "Estimated from FMR 4BR",
+          "date_collected": "2025-01"
+        }
+      },
+      "homeowners_insurance": {
+        "value": 3390,
+        "unit": "USD/year",
+        "source": "Insure.com 2025 (300k dwelling)",
+        "date_collected": "2025-01"
+      },
+      "vehicle_ownership_costs": {
+        "value": 11577,
+        "unit": "USD/year",
+        "source": "AAA Your Driving Costs 2025 (national average)",
+        "date_collected": "2025-09"
+      },
+      "cpi_data": {
+        "major_metro": "No major BLS metro CPI available",
+        "regional_cpi_change": {
+          "value": 2.7,
+          "unit": "% (West North Central)",
+          "source": "BLS CPI 2025",
+          "date_collected": "2025-11"
+        }
+      },
+      "cost_of_living_indices": {
+        "overall_index": {
+          "value": 91.9,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "grocery_index": {
+          "value": 98.2,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "housing_index": {
+          "value": 87.7,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "utilities_index": {
+          "value": 85.1,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "healthcare_index": {
+          "value": 101.4,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "transportation_index": {
+          "value": 94.7,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        }
+      },
+      "tax_burden_pct": {
+        "value": 6.5,
+        "unit": "% of income",
+        "source": "Tax Foundation 2024",
+        "date_collected": "2025-01"
+      },
+      "notes": "No state income tax. Low tax burden."
+    },
+    "ND": {
+      "state_name": "North Dakota",
+      "housing": {
+        "fmr_2br_apartment": {
+          "value": 967,
+          "unit": "USD/month",
+          "source": "HUD FMR 2025",
+          "date_collected": "2025-01"
+        },
+        "fmr_3br_apartment": {
+          "value": 1300,
+          "unit": "USD/month",
+          "source": "HUD FMR 2025",
+          "date_collected": "2025-01"
+        },
+        "median_2br_rent": {
+          "value": 1100,
+          "unit": "USD/month",
+          "source": "Zillow/RubyHome 2025",
+          "date_collected": "2025-01"
+        },
+        "single_family_rent_estimate": {
+          "value": 1450,
+          "unit": "USD/month",
+          "source": "Estimated from FMR 4BR",
+          "date_collected": "2025-01"
+        }
+      },
+      "homeowners_insurance": {
+        "value": 3147,
+        "unit": "USD/year",
+        "source": "Insure.com 2025 (300k dwelling)",
+        "date_collected": "2025-01"
+      },
+      "vehicle_ownership_costs": {
+        "value": 11577,
+        "unit": "USD/year",
+        "source": "AAA Your Driving Costs 2025 (national average)",
+        "date_collected": "2025-09"
+      },
+      "cpi_data": {
+        "major_metro": "No major BLS metro CPI available",
+        "regional_cpi_change": {
+          "value": 2.7,
+          "unit": "% (West North Central)",
+          "source": "BLS CPI 2025",
+          "date_collected": "2025-11"
+        }
+      },
+      "cost_of_living_indices": {
+        "overall_index": {
+          "value": 91.4,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "grocery_index": {
+          "value": 95.9,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "housing_index": {
+          "value": 78.9,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "utilities_index": {
+          "value": 82.1,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "healthcare_index": {
+          "value": 108.3,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "transportation_index": {
+          "value": 99.4,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        }
+      },
+      "tax_burden_pct": {
+        "value": 6.6,
+        "unit": "% of income",
+        "source": "Tax Foundation 2024",
+        "date_collected": "2025-01"
+      },
+      "notes": "Low income tax (1.95%-2.5%). Low overall tax burden."
+    },
+    "MN": {
+      "state_name": "Minnesota",
+      "housing": {
+        "fmr_2br_apartment": {
+          "value": 1081,
+          "unit": "USD/month",
+          "source": "HUD FMR 2025",
+          "date_collected": "2025-01"
+        },
+        "fmr_3br_apartment": {
+          "value": 1432,
+          "unit": "USD/month",
+          "source": "HUD FMR 2025",
+          "date_collected": "2025-01"
+        },
+        "median_2br_rent": {
+          "value": 1445,
+          "unit": "USD/month",
+          "source": "Zillow/RubyHome 2025",
+          "date_collected": "2025-01"
+        },
+        "single_family_rent_estimate": {
+          "value": 1550,
+          "unit": "USD/month",
+          "source": "Estimated from FMR 4BR",
+          "date_collected": "2025-01"
+        }
+      },
+      "homeowners_insurance": {
+        "value": 2332,
+        "unit": "USD/year",
+        "source": "Insure.com 2025 (300k dwelling)",
+        "date_collected": "2025-01"
+      },
+      "vehicle_ownership_costs": {
+        "value": 11577,
+        "unit": "USD/year",
+        "source": "AAA Your Driving Costs 2025 (national average)",
+        "date_collected": "2025-09"
+      },
+      "cpi_data": {
+        "major_metro": "Minneapolis-St. Paul-Bloomington",
+        "metro_cpi_change": {
+          "value": 2.5,
+          "unit": "% YoY",
+          "source": "BLS CPI November 2025",
+          "date_collected": "2025-11"
+        }
+      },
+      "cost_of_living_indices": {
+        "overall_index": {
+          "value": 94.6,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "grocery_index": {
+          "value": 101.5,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "housing_index": {
+          "value": 80.9,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "utilities_index": {
+          "value": 96.1,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "healthcare_index": {
+          "value": 103.9,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        },
+        "transportation_index": {
+          "value": 95.4,
+          "source": "MERIC Q2 2025",
+          "date_collected": "2025-06"
+        }
+      },
+      "tax_burden_pct": {
+        "value": 10.2,
+        "unit": "% of income",
+        "source": "Tax Foundation 2024",
+        "date_collected": "2025-01"
+      },
+      "notes": "High income tax (5.35%-9.85%). High tax burden relative to region."
+    }
+  }
+}

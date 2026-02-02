@@ -1,0 +1,1382 @@
+{
+  "metadata": {
+    "collection_date": "2025-01-15",
+    "collector": "Agent Alpha-5",
+    "region": "Northeast United States",
+    "states_count": 11,
+    "data_sources": [
+      "HUD Fair Market Rents FY2024/FY2025",
+      "Tax Foundation - State-Local Tax Burden FY2022",
+      "BLS CPI-U December 2024",
+      "AAA Your Driving Costs 2024",
+      "Missouri Economic Research and Information Center (MERIC) Cost of Living Index 2024",
+      "Various insurance industry sources 2024-2025"
+    ]
+  },
+  "states": {
+    "DE": {
+      "state_name": "Delaware",
+      "housing": {
+        "fmr_2br_apartment": {
+          "value": 1594,
+          "unit": "USD/month",
+          "source": "HUD FMR FY2024",
+          "date": "2024-10-01"
+        },
+        "fmr_3br_apartment": {
+          "value": 1910,
+          "unit": "USD/month",
+          "source": "HUD FMR FY2024 (estimated)",
+          "date": "2024-10-01"
+        },
+        "single_family_rental": {
+          "value": 1530,
+          "unit": "USD/month",
+          "source": "Rent.com/Doorloop 2024 average",
+          "date": "2024-12-01"
+        },
+        "state_median_rent": {
+          "value": 1530,
+          "unit": "USD/month",
+          "source": "Census ACS 2024",
+          "date": "2024-12-01"
+        }
+      },
+      "homeowners_insurance": {
+        "value": 964,
+        "unit": "USD/year",
+        "source": "Ramsey Solutions 2025",
+        "date": "2025-01-01"
+      },
+      "vehicle_costs": {
+        "annual_total": {
+          "value": 12297,
+          "unit": "USD/year",
+          "source": "AAA Your Driving Costs 2024 (national avg)",
+          "date": "2024-09-01"
+        },
+        "breakdown": {
+          "depreciation": {
+            "value": 4680,
+            "unit": "USD/year"
+          },
+          "finance_charges": {
+            "value": 1332,
+            "unit": "USD/year"
+          },
+          "fuel": {
+            "value": 2235,
+            "unit": "USD/year"
+          },
+          "insurance": {
+            "value": 1715,
+            "unit": "USD/year"
+          },
+          "license_registration_taxes": {
+            "value": 815,
+            "unit": "USD/year"
+          },
+          "maintenance_repair_tires": {
+            "value": 1520,
+            "unit": "USD/year"
+          }
+        }
+      },
+      "cpi": {
+        "metro_area": "Philadelphia-Camden-Wilmington (includes DE portion)",
+        "cpi_u_december_2024": {
+          "value": 305.371,
+          "base": "1982-84=100",
+          "yoy_change": "3.0%",
+          "source": "BLS",
+          "date": "2024-12-01"
+        }
+      },
+      "cost_of_living_indices": {
+        "overall_index": {
+          "value": 106.4,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "healthcare_index": {
+          "value": 101.5,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "grocery_index": {
+          "value": 105.2,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "utilities_index": {
+          "value": 98.5,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "housing_index": {
+          "value": 108.3,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "transportation_index": {
+          "value": 104.2,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        }
+      },
+      "tax_burden_pct": {
+        "value": 12.4,
+        "unit": "% of income",
+        "source": "Tax Foundation FY2022",
+        "date": "2022-06-30"
+      },
+      "notes": "No state sales tax; business-friendly tax environment"
+    },
+    "PA": {
+      "state_name": "Pennsylvania",
+      "housing": {
+        "fmr_2br_apartment": {
+          "value": 1365,
+          "unit": "USD/month",
+          "source": "HUD FMR FY2024",
+          "date": "2024-10-01"
+        },
+        "fmr_3br_apartment": {
+          "value": 1700,
+          "unit": "USD/month",
+          "source": "HUD FMR FY2024 (estimated)",
+          "date": "2024-10-01"
+        },
+        "single_family_rental": {
+          "value": 1252,
+          "unit": "USD/month",
+          "source": "Rent.com/Doorloop 2024 average",
+          "date": "2024-12-01"
+        },
+        "state_median_rent": {
+          "value": 1252,
+          "unit": "USD/month",
+          "source": "Census ACS 2024",
+          "date": "2024-12-01"
+        }
+      },
+      "homeowners_insurance": {
+        "value": 1245,
+        "unit": "USD/year",
+        "source": "Ramsey Solutions 2025",
+        "date": "2025-01-01"
+      },
+      "vehicle_costs": {
+        "annual_total": {
+          "value": 12297,
+          "unit": "USD/year",
+          "source": "AAA Your Driving Costs 2024 (national avg)",
+          "date": "2024-09-01"
+        },
+        "breakdown": {
+          "depreciation": {
+            "value": 4680,
+            "unit": "USD/year"
+          },
+          "finance_charges": {
+            "value": 1332,
+            "unit": "USD/year"
+          },
+          "fuel": {
+            "value": 2235,
+            "unit": "USD/year"
+          },
+          "insurance": {
+            "value": 1715,
+            "unit": "USD/year"
+          },
+          "license_registration_taxes": {
+            "value": 815,
+            "unit": "USD/year"
+          },
+          "maintenance_repair_tires": {
+            "value": 1520,
+            "unit": "USD/year"
+          }
+        }
+      },
+      "cpi": {
+        "metro_area": "Philadelphia-Camden-Wilmington",
+        "cpi_u_december_2024": {
+          "value": 305.371,
+          "base": "1982-84=100",
+          "yoy_change": "3.0%",
+          "source": "BLS",
+          "date": "2024-12-01"
+        }
+      },
+      "cost_of_living_indices": {
+        "overall_index": {
+          "value": 96.5,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "healthcare_index": {
+          "value": 94.8,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "grocery_index": {
+          "value": 98.7,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "utilities_index": {
+          "value": 102.4,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "housing_index": {
+          "value": 88.2,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "transportation_index": {
+          "value": 99.5,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        }
+      },
+      "tax_burden_pct": {
+        "value": 10.6,
+        "unit": "% of income",
+        "source": "Tax Foundation FY2022",
+        "date": "2022-06-30"
+      },
+      "notes": "Flat state income tax rate; high property taxes in some areas"
+    },
+    "NJ": {
+      "state_name": "New Jersey",
+      "housing": {
+        "fmr_2br_apartment": {
+          "value": 1980,
+          "unit": "USD/month",
+          "source": "HUD FMR FY2024",
+          "date": "2024-10-01"
+        },
+        "fmr_3br_apartment": {
+          "value": 2450,
+          "unit": "USD/month",
+          "source": "HUD FMR FY2024 (estimated)",
+          "date": "2024-10-01"
+        },
+        "single_family_rental": {
+          "value": 1800,
+          "unit": "USD/month",
+          "source": "Rent.com/Doorloop 2024 average",
+          "date": "2024-12-01"
+        },
+        "state_median_rent": {
+          "value": 1800,
+          "unit": "USD/month",
+          "source": "Census ACS 2024",
+          "date": "2024-12-01"
+        }
+      },
+      "homeowners_insurance": {
+        "value": 1194,
+        "unit": "USD/year",
+        "source": "Ramsey Solutions 2025",
+        "date": "2025-01-01"
+      },
+      "vehicle_costs": {
+        "annual_total": {
+          "value": 12297,
+          "unit": "USD/year",
+          "source": "AAA Your Driving Costs 2024 (national avg)",
+          "date": "2024-09-01"
+        },
+        "breakdown": {
+          "depreciation": {
+            "value": 4680,
+            "unit": "USD/year"
+          },
+          "finance_charges": {
+            "value": 1332,
+            "unit": "USD/year"
+          },
+          "fuel": {
+            "value": 2235,
+            "unit": "USD/year"
+          },
+          "insurance": {
+            "value": 1715,
+            "unit": "USD/year"
+          },
+          "license_registration_taxes": {
+            "value": 815,
+            "unit": "USD/year"
+          },
+          "maintenance_repair_tires": {
+            "value": 1520,
+            "unit": "USD/year"
+          }
+        }
+      },
+      "cpi": {
+        "metro_area": "New York-Newark-Jersey City",
+        "cpi_u_december_2024": {
+          "value": 338.61,
+          "base": "1982-84=100",
+          "yoy_change": "4.3%",
+          "source": "BLS",
+          "date": "2024-12-01"
+        }
+      },
+      "cost_of_living_indices": {
+        "overall_index": {
+          "value": 114.1,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "healthcare_index": {
+          "value": 96.1,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "grocery_index": {
+          "value": 103.9,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "utilities_index": {
+          "value": 107.2,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "housing_index": {
+          "value": 136.8,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "transportation_index": {
+          "value": 106.1,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        }
+      },
+      "tax_burden_pct": {
+        "value": 13.2,
+        "unit": "% of income",
+        "source": "Tax Foundation FY2022",
+        "date": "2022-06-30"
+      },
+      "notes": "Highest property taxes in the nation; progressive income tax structure"
+    },
+    "NY": {
+      "state_name": "New York",
+      "housing": {
+        "fmr_2br_apartment": {
+          "value": 1634,
+          "unit": "USD/month",
+          "source": "HUD FMR FY2024 (state avg)",
+          "date": "2024-10-01"
+        },
+        "fmr_3br_apartment": {
+          "value": 2050,
+          "unit": "USD/month",
+          "source": "HUD FMR FY2024 (estimated)",
+          "date": "2024-10-01"
+        },
+        "single_family_rental": {
+          "value": 2200,
+          "unit": "USD/month",
+          "source": "Zillow 2024 NYC metro estimate",
+          "date": "2024-12-01"
+        },
+        "state_median_rent": {
+          "value": 1634,
+          "unit": "USD/month",
+          "source": "Census ACS 2024",
+          "date": "2024-12-01"
+        }
+      },
+      "homeowners_insurance": {
+        "value": 1752,
+        "unit": "USD/year",
+        "source": "Ramsey Solutions 2025",
+        "date": "2025-01-01"
+      },
+      "vehicle_costs": {
+        "annual_total": {
+          "value": 12297,
+          "unit": "USD/year",
+          "source": "AAA Your Driving Costs 2024 (national avg)",
+          "date": "2024-09-01"
+        },
+        "breakdown": {
+          "depreciation": {
+            "value": 4680,
+            "unit": "USD/year"
+          },
+          "finance_charges": {
+            "value": 1332,
+            "unit": "USD/year"
+          },
+          "fuel": {
+            "value": 2235,
+            "unit": "USD/year"
+          },
+          "insurance": {
+            "value": 1715,
+            "unit": "USD/year"
+          },
+          "license_registration_taxes": {
+            "value": 815,
+            "unit": "USD/year"
+          },
+          "maintenance_repair_tires": {
+            "value": 1520,
+            "unit": "USD/year"
+          }
+        }
+      },
+      "cpi": {
+        "metro_area": "New York-Newark-Jersey City",
+        "cpi_u_december_2024": {
+          "value": 338.61,
+          "base": "1982-84=100",
+          "yoy_change": "4.3%",
+          "source": "BLS",
+          "date": "2024-12-01"
+        }
+      },
+      "cost_of_living_indices": {
+        "overall_index": {
+          "value": 125.1,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "healthcare_index": {
+          "value": 104.5,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "grocery_index": {
+          "value": 103.0,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "utilities_index": {
+          "value": 102.5,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "housing_index": {
+          "value": 173.3,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "transportation_index": {
+          "value": 106.7,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        }
+      },
+      "tax_burden_pct": {
+        "value": 15.9,
+        "unit": "% of income",
+        "source": "Tax Foundation FY2022",
+        "date": "2022-06-30"
+      },
+      "notes": "Highest tax burden in the nation; NYC has additional local income tax"
+    },
+    "CT": {
+      "state_name": "Connecticut",
+      "housing": {
+        "fmr_2br_apartment": {
+          "value": 1779,
+          "unit": "USD/month",
+          "source": "HUD FMR FY2024 (state avg)",
+          "date": "2024-10-01"
+        },
+        "fmr_3br_apartment": {
+          "value": 2220,
+          "unit": "USD/month",
+          "source": "HUD FMR FY2024 (estimated)",
+          "date": "2024-10-01"
+        },
+        "single_family_rental": {
+          "value": 1550,
+          "unit": "USD/month",
+          "source": "Rent.com/Doorloop 2024 average",
+          "date": "2024-12-01"
+        },
+        "state_median_rent": {
+          "value": 1550,
+          "unit": "USD/month",
+          "source": "Census ACS 2024",
+          "date": "2024-12-01"
+        }
+      },
+      "homeowners_insurance": {
+        "value": 1660,
+        "unit": "USD/year",
+        "source": "Ramsey Solutions 2025",
+        "date": "2025-01-01"
+      },
+      "vehicle_costs": {
+        "annual_total": {
+          "value": 12297,
+          "unit": "USD/year",
+          "source": "AAA Your Driving Costs 2024 (national avg)",
+          "date": "2024-09-01"
+        },
+        "breakdown": {
+          "depreciation": {
+            "value": 4680,
+            "unit": "USD/year"
+          },
+          "finance_charges": {
+            "value": 1332,
+            "unit": "USD/year"
+          },
+          "fuel": {
+            "value": 2235,
+            "unit": "USD/year"
+          },
+          "insurance": {
+            "value": 1715,
+            "unit": "USD/year"
+          },
+          "license_registration_taxes": {
+            "value": 815,
+            "unit": "USD/year"
+          },
+          "maintenance_repair_tires": {
+            "value": 1520,
+            "unit": "USD/year"
+          }
+        }
+      },
+      "cpi": {
+        "metro_area": "Hartford-West Hartford-East Hartford",
+        "cpi_u_december_2024": {
+          "value": 327.24,
+          "base": "1982-84=100",
+          "yoy_change": "3.5%",
+          "source": "BLS Northeast Region",
+          "date": "2024-12-01"
+        }
+      },
+      "cost_of_living_indices": {
+        "overall_index": {
+          "value": 113.1,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "healthcare_index": {
+          "value": 109.7,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "grocery_index": {
+          "value": 99.8,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "utilities_index": {
+          "value": 122.3,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "housing_index": {
+          "value": 122.7,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "transportation_index": {
+          "value": 102.6,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        }
+      },
+      "tax_burden_pct": {
+        "value": 15.4,
+        "unit": "% of income",
+        "source": "Tax Foundation FY2022",
+        "date": "2022-06-30"
+      },
+      "notes": "High property taxes; progressive income tax structure"
+    },
+    "RI": {
+      "state_name": "Rhode Island",
+      "housing": {
+        "fmr_2br_apartment": {
+          "value": 1418,
+          "unit": "USD/month",
+          "source": "HUD FMR FY2024 (state avg)",
+          "date": "2024-10-01"
+        },
+        "fmr_3br_apartment": {
+          "value": 1780,
+          "unit": "USD/month",
+          "source": "HUD FMR FY2024 (estimated)",
+          "date": "2024-10-01"
+        },
+        "single_family_rental": {
+          "value": 1418,
+          "unit": "USD/month",
+          "source": "Rent.com/Doorloop 2024 average",
+          "date": "2024-12-01"
+        },
+        "state_median_rent": {
+          "value": 1418,
+          "unit": "USD/month",
+          "source": "Census ACS 2024",
+          "date": "2024-12-01"
+        }
+      },
+      "homeowners_insurance": {
+        "value": 2324,
+        "unit": "USD/year",
+        "source": "Ramsey Solutions 2025",
+        "date": "2025-01-01"
+      },
+      "vehicle_costs": {
+        "annual_total": {
+          "value": 12297,
+          "unit": "USD/year",
+          "source": "AAA Your Driving Costs 2024 (national avg)",
+          "date": "2024-09-01"
+        },
+        "breakdown": {
+          "depreciation": {
+            "value": 4680,
+            "unit": "USD/year"
+          },
+          "finance_charges": {
+            "value": 1332,
+            "unit": "USD/year"
+          },
+          "fuel": {
+            "value": 2235,
+            "unit": "USD/year"
+          },
+          "insurance": {
+            "value": 1715,
+            "unit": "USD/year"
+          },
+          "license_registration_taxes": {
+            "value": 815,
+            "unit": "USD/year"
+          },
+          "maintenance_repair_tires": {
+            "value": 1520,
+            "unit": "USD/year"
+          }
+        }
+      },
+      "cpi": {
+        "metro_area": "Providence-Warwick",
+        "cpi_u_december_2024": {
+          "value": 327.24,
+          "base": "1982-84=100",
+          "yoy_change": "3.5%",
+          "source": "BLS Northeast Region",
+          "date": "2024-12-01"
+        }
+      },
+      "cost_of_living_indices": {
+        "overall_index": {
+          "value": 110.5,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "healthcare_index": {
+          "value": 107.4,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "grocery_index": {
+          "value": 100.5,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "utilities_index": {
+          "value": 109.7,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "housing_index": {
+          "value": 114.6,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "transportation_index": {
+          "value": 98.9,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        }
+      },
+      "tax_burden_pct": {
+        "value": 11.4,
+        "unit": "% of income",
+        "source": "Tax Foundation FY2022",
+        "date": "2022-06-30"
+      },
+      "notes": "High property taxes relative to home values"
+    },
+    "MA": {
+      "state_name": "Massachusetts",
+      "housing": {
+        "fmr_2br_apartment": {
+          "value": 1848,
+          "unit": "USD/month",
+          "source": "HUD FMR FY2024 (state avg)",
+          "date": "2024-10-01"
+        },
+        "fmr_3br_apartment": {
+          "value": 2300,
+          "unit": "USD/month",
+          "source": "HUD FMR FY2024 (estimated)",
+          "date": "2024-10-01"
+        },
+        "single_family_rental": {
+          "value": 1848,
+          "unit": "USD/month",
+          "source": "Rent.com/Doorloop 2024 average",
+          "date": "2024-12-01"
+        },
+        "state_median_rent": {
+          "value": 1848,
+          "unit": "USD/month",
+          "source": "Census ACS 2024",
+          "date": "2024-12-01"
+        }
+      },
+      "homeowners_insurance": {
+        "value": 1703,
+        "unit": "USD/year",
+        "source": "Ramsey Solutions 2025",
+        "date": "2025-01-01"
+      },
+      "vehicle_costs": {
+        "annual_total": {
+          "value": 12297,
+          "unit": "USD/year",
+          "source": "AAA Your Driving Costs 2024 (national avg)",
+          "date": "2024-09-01"
+        },
+        "breakdown": {
+          "depreciation": {
+            "value": 4680,
+            "unit": "USD/year"
+          },
+          "finance_charges": {
+            "value": 1332,
+            "unit": "USD/year"
+          },
+          "fuel": {
+            "value": 2235,
+            "unit": "USD/year"
+          },
+          "insurance": {
+            "value": 1715,
+            "unit": "USD/year"
+          },
+          "license_registration_taxes": {
+            "value": 815,
+            "unit": "USD/year"
+          },
+          "maintenance_repair_tires": {
+            "value": 1520,
+            "unit": "USD/year"
+          }
+        }
+      },
+      "cpi": {
+        "metro_area": "Boston-Cambridge-Newton",
+        "cpi_u_december_2024": {
+          "value": 318.175,
+          "base": "1982-84=100",
+          "yoy_change": "3.6%",
+          "source": "BLS",
+          "date": "2024-12-01"
+        }
+      },
+      "cost_of_living_indices": {
+        "overall_index": {
+          "value": 148.4,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "healthcare_index": {
+          "value": 112.6,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "grocery_index": {
+          "value": 105.0,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "utilities_index": {
+          "value": 126.1,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "housing_index": {
+          "value": 219.5,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "transportation_index": {
+          "value": 127.5,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        }
+      },
+      "tax_burden_pct": {
+        "value": 11.5,
+        "unit": "% of income",
+        "source": "Tax Foundation FY2022",
+        "date": "2022-06-30"
+      },
+      "notes": "High housing costs; 4% surtax on income over $1M; high property taxes"
+    },
+    "VT": {
+      "state_name": "Vermont",
+      "housing": {
+        "fmr_2br_apartment": {
+          "value": 1319,
+          "unit": "USD/month",
+          "source": "HUD FMR FY2024 (state avg)",
+          "date": "2024-10-01"
+        },
+        "fmr_3br_apartment": {
+          "value": 1640,
+          "unit": "USD/month",
+          "source": "HUD FMR FY2024 (estimated)",
+          "date": "2024-10-01"
+        },
+        "single_family_rental": {
+          "value": 1319,
+          "unit": "USD/month",
+          "source": "Rent.com/Doorloop 2024 average",
+          "date": "2024-12-01"
+        },
+        "state_median_rent": {
+          "value": 1319,
+          "unit": "USD/month",
+          "source": "Census ACS 2024",
+          "date": "2024-12-01"
+        }
+      },
+      "homeowners_insurance": {
+        "value": 830,
+        "unit": "USD/year",
+        "source": "Ramsey Solutions 2025",
+        "date": "2025-01-01"
+      },
+      "vehicle_costs": {
+        "annual_total": {
+          "value": 12297,
+          "unit": "USD/year",
+          "source": "AAA Your Driving Costs 2024 (national avg)",
+          "date": "2024-09-01"
+        },
+        "breakdown": {
+          "depreciation": {
+            "value": 4680,
+            "unit": "USD/year"
+          },
+          "finance_charges": {
+            "value": 1332,
+            "unit": "USD/year"
+          },
+          "fuel": {
+            "value": 2235,
+            "unit": "USD/year"
+          },
+          "insurance": {
+            "value": 1715,
+            "unit": "USD/year"
+          },
+          "license_registration_taxes": {
+            "value": 815,
+            "unit": "USD/year"
+          },
+          "maintenance_repair_tires": {
+            "value": 1520,
+            "unit": "USD/year"
+          }
+        }
+      },
+      "cpi": {
+        "metro_area": "Burlington-South Burlington",
+        "cpi_u_december_2024": {
+          "value": 327.24,
+          "base": "1982-84=100",
+          "yoy_change": "3.5%",
+          "source": "BLS Northeast Region",
+          "date": "2024-12-01"
+        }
+      },
+      "cost_of_living_indices": {
+        "overall_index": {
+          "value": 114.9,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "healthcare_index": {
+          "value": 106.2,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "grocery_index": {
+          "value": 103.1,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "utilities_index": {
+          "value": 120.8,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "housing_index": {
+          "value": 131.4,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "transportation_index": {
+          "value": 115.6,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        }
+      },
+      "tax_burden_pct": {
+        "value": 13.6,
+        "unit": "% of income",
+        "source": "Tax Foundation FY2022",
+        "date": "2022-06-30"
+      },
+      "notes": "High utility costs due to end-of-pipeline position; progressive income tax"
+    },
+    "NH": {
+      "state_name": "New Hampshire",
+      "housing": {
+        "fmr_2br_apartment": {
+          "value": 1558,
+          "unit": "USD/month",
+          "source": "HUD FMR FY2024 (state avg)",
+          "date": "2024-10-01"
+        },
+        "fmr_3br_apartment": {
+          "value": 1950,
+          "unit": "USD/month",
+          "source": "HUD FMR FY2024 (estimated)",
+          "date": "2024-10-01"
+        },
+        "single_family_rental": {
+          "value": 1558,
+          "unit": "USD/month",
+          "source": "Rent.com/Doorloop 2024 average",
+          "date": "2024-12-01"
+        },
+        "state_median_rent": {
+          "value": 1558,
+          "unit": "USD/month",
+          "source": "Census ACS 2024",
+          "date": "2024-12-01"
+        }
+      },
+      "homeowners_insurance": {
+        "value": 1026,
+        "unit": "USD/year",
+        "source": "Ramsey Solutions 2025",
+        "date": "2025-01-01"
+      },
+      "vehicle_costs": {
+        "annual_total": {
+          "value": 12297,
+          "unit": "USD/year",
+          "source": "AAA Your Driving Costs 2024 (national avg)",
+          "date": "2024-09-01"
+        },
+        "breakdown": {
+          "depreciation": {
+            "value": 4680,
+            "unit": "USD/year"
+          },
+          "finance_charges": {
+            "value": 1332,
+            "unit": "USD/year"
+          },
+          "fuel": {
+            "value": 2235,
+            "unit": "USD/year"
+          },
+          "insurance": {
+            "value": 1715,
+            "unit": "USD/year"
+          },
+          "license_registration_taxes": {
+            "value": 815,
+            "unit": "USD/year"
+          },
+          "maintenance_repair_tires": {
+            "value": 1520,
+            "unit": "USD/year"
+          }
+        }
+      },
+      "cpi": {
+        "metro_area": "Boston-Cambridge-Newton (NH portion)",
+        "cpi_u_december_2024": {
+          "value": 318.175,
+          "base": "1982-84=100",
+          "yoy_change": "3.6%",
+          "source": "BLS",
+          "date": "2024-12-01"
+        }
+      },
+      "cost_of_living_indices": {
+        "overall_index": {
+          "value": 115.0,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "healthcare_index": {
+          "value": 120.6,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "grocery_index": {
+          "value": 102.3,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "utilities_index": {
+          "value": 130.2,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "housing_index": {
+          "value": 109.8,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "transportation_index": {
+          "value": 113.6,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        }
+      },
+      "tax_burden_pct": {
+        "value": 9.6,
+        "unit": "% of income",
+        "source": "Tax Foundation FY2022",
+        "date": "2022-06-30"
+      },
+      "notes": "No state income tax on wages; high property taxes; interest/dividends taxed"
+    },
+    "ME": {
+      "state_name": "Maine",
+      "housing": {
+        "fmr_2br_apartment": {
+          "value": 1210,
+          "unit": "USD/month",
+          "source": "HUD FMR FY2024 (state avg)",
+          "date": "2024-10-01"
+        },
+        "fmr_3br_apartment": {
+          "value": 1520,
+          "unit": "USD/month",
+          "source": "HUD FMR FY2024 (estimated)",
+          "date": "2024-10-01"
+        },
+        "single_family_rental": {
+          "value": 1210,
+          "unit": "USD/month",
+          "source": "Rent.com/Doorloop 2024 average",
+          "date": "2024-12-01"
+        },
+        "state_median_rent": {
+          "value": 1210,
+          "unit": "USD/month",
+          "source": "Census ACS 2024",
+          "date": "2024-12-01"
+        }
+      },
+      "homeowners_insurance": {
+        "value": 1243,
+        "unit": "USD/year",
+        "source": "Ramsey Solutions 2025",
+        "date": "2025-01-01"
+      },
+      "vehicle_costs": {
+        "annual_total": {
+          "value": 12297,
+          "unit": "USD/year",
+          "source": "AAA Your Driving Costs 2024 (national avg)",
+          "date": "2024-09-01"
+        },
+        "breakdown": {
+          "depreciation": {
+            "value": 4680,
+            "unit": "USD/year"
+          },
+          "finance_charges": {
+            "value": 1332,
+            "unit": "USD/year"
+          },
+          "fuel": {
+            "value": 2235,
+            "unit": "USD/year"
+          },
+          "insurance": {
+            "value": 1715,
+            "unit": "USD/year"
+          },
+          "license_registration_taxes": {
+            "value": 815,
+            "unit": "USD/year"
+          },
+          "maintenance_repair_tires": {
+            "value": 1520,
+            "unit": "USD/year"
+          }
+        }
+      },
+      "cpi": {
+        "metro_area": "Portland-South Portland",
+        "cpi_u_december_2024": {
+          "value": 327.24,
+          "base": "1982-84=100",
+          "yoy_change": "3.5%",
+          "source": "BLS Northeast Region",
+          "date": "2024-12-01"
+        }
+      },
+      "cost_of_living_indices": {
+        "overall_index": {
+          "value": 111.5,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "healthcare_index": {
+          "value": 96.2,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "grocery_index": {
+          "value": 101.2,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "utilities_index": {
+          "value": 108.0,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "housing_index": {
+          "value": 118.9,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "transportation_index": {
+          "value": 112.8,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        }
+      },
+      "tax_burden_pct": {
+        "value": 12.4,
+        "unit": "% of income",
+        "source": "Tax Foundation FY2022",
+        "date": "2022-06-30"
+      },
+      "notes": "Lower housing costs than rest of New England; moderate tax burden"
+    },
+    "DC": {
+      "state_name": "District of Columbia",
+      "housing": {
+        "fmr_2br_apartment": {
+          "value": 2045,
+          "unit": "USD/month",
+          "source": "HUD FMR FY2024",
+          "date": "2024-10-01"
+        },
+        "fmr_3br_apartment": {
+          "value": 2600,
+          "unit": "USD/month",
+          "source": "HUD FMR FY2024 (estimated)",
+          "date": "2024-10-01"
+        },
+        "single_family_rental": {
+          "value": 1931,
+          "unit": "USD/month",
+          "source": "Rent.com/Doorloop 2024 average",
+          "date": "2024-12-01"
+        },
+        "state_median_rent": {
+          "value": 1931,
+          "unit": "USD/month",
+          "source": "Census ACS 2024",
+          "date": "2024-12-01"
+        }
+      },
+      "homeowners_insurance": {
+        "value": 1498,
+        "unit": "USD/year",
+        "source": "Ramsey Solutions 2025",
+        "date": "2025-01-01"
+      },
+      "vehicle_costs": {
+        "annual_total": {
+          "value": 12297,
+          "unit": "USD/year",
+          "source": "AAA Your Driving Costs 2024 (national avg)",
+          "date": "2024-09-01"
+        },
+        "breakdown": {
+          "depreciation": {
+            "value": 4680,
+            "unit": "USD/year"
+          },
+          "finance_charges": {
+            "value": 1332,
+            "unit": "USD/year"
+          },
+          "fuel": {
+            "value": 2235,
+            "unit": "USD/year"
+          },
+          "insurance": {
+            "value": 1715,
+            "unit": "USD/year"
+          },
+          "license_registration_taxes": {
+            "value": 815,
+            "unit": "USD/year"
+          },
+          "maintenance_repair_tires": {
+            "value": 1520,
+            "unit": "USD/year"
+          }
+        }
+      },
+      "cpi": {
+        "metro_area": "Washington-Arlington-Alexandria",
+        "cpi_u_december_2024": {
+          "value": 312.999,
+          "base": "1982-84=100",
+          "yoy_change": "2.5%",
+          "source": "BLS",
+          "date": "2024-12-01"
+        }
+      },
+      "cost_of_living_indices": {
+        "overall_index": {
+          "value": 148.7,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "healthcare_index": {
+          "value": 104.7,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "grocery_index": {
+          "value": 106.9,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "utilities_index": {
+          "value": 110.2,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "housing_index": {
+          "value": 241.8,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        },
+        "transportation_index": {
+          "value": 107.9,
+          "base": "US=100",
+          "source": "MERIC 2024",
+          "date": "2024-12-01"
+        }
+      },
+      "tax_burden_pct": {
+        "value": 12.0,
+        "unit": "% of income",
+        "source": "Tax Foundation FY2022",
+        "date": "2022-06-30"
+      },
+      "notes": "Highest housing costs in region; progressive income tax structure"
+    }
+  }
+}

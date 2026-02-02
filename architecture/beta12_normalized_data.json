@@ -1,0 +1,1989 @@
+{
+  "metadata": {
+    "generated_by": "Beta-12 Normalization Engine",
+    "generated_at": "2026-02-02T08:32:03.588392",
+    "base_year": 2025,
+    "currency": "USD",
+    "total_states": 50,
+    "methodology": {
+      "cpi_adjustment": "Values adjusted to 2025 USD using CPI factors",
+      "z_score": "Standardized to mean=0, std=1",
+      "index": "US Average = 100",
+      "percentile": "Rank-based percentile (0-100)",
+      "col_stress_index_weights": {
+        "housing": "40%",
+        "transportation": "20%",
+        "healthcare": "15%",
+        "groceries": "15%",
+        "utilities": "10%"
+      },
+      "confidence_weights": {
+        "housing": 0.95,
+        "transportation": 0.85,
+        "healthcare": 0.8,
+        "groceries": 0.9,
+        "utilities": 0.75
+      }
+    }
+  },
+  "national_reference_statistics": {
+    "indicators": {
+      "housing": {
+        "mean": 1224.61,
+        "median": 1147.5,
+        "std": 360.64,
+        "min": 765.0,
+        "max": 2244.0,
+        "count": 50
+      },
+      "transportation": {
+        "mean": 406.16,
+        "median": 392.7,
+        "std": 49.2,
+        "min": 336.6,
+        "max": 561.0,
+        "count": 50
+      },
+      "healthcare": {
+        "mean": 512.86,
+        "median": 489.6,
+        "std": 76.98,
+        "min": 387.6,
+        "max": 693.6,
+        "count": 50
+      },
+      "groceries": {
+        "mean": 354.76,
+        "median": 336.6,
+        "std": 56.25,
+        "min": 285.6,
+        "max": 591.6,
+        "count": 50
+      },
+      "utilities": {
+        "mean": 204.61,
+        "median": 193.8,
+        "std": 41.13,
+        "min": 163.2,
+        "max": 387.6,
+        "count": 50
+      }
+    },
+    "total_monthly_cost": {
+      "mean": 2703.0,
+      "median": 2611.2,
+      "std": 560.8,
+      "min": 1989.0,
+      "max": 4314.6,
+      "count": 50
+    },
+    "col_stress_index": {
+      "mean": 100.0,
+      "std": 19.94,
+      "min": 74.95,
+      "max": 160.04
+    }
+  },
+  "states": {
+    "Alabama": {
+      "raw_values_2025_usd": {
+        "housing": 867.0,
+        "transportation": 387.6,
+        "healthcare": 428.4,
+        "groceries": 326.4,
+        "utilities": 183.6,
+        "total_monthly": 2193.0
+      },
+      "indexed_values": {
+        "housing": 70.8,
+        "transportation": 95.43,
+        "healthcare": 83.53,
+        "groceries": 92.01,
+        "utilities": 89.73
+      },
+      "z_scores": {
+        "housing": -0.992,
+        "transportation": -0.377,
+        "healthcare": -1.097,
+        "groceries": -0.504,
+        "utilities": -0.511
+      },
+      "percentiles": {
+        "housing": 6.0,
+        "transportation": 36.0,
+        "healthcare": 10.0,
+        "groceries": 38.0,
+        "utilities": 24.0
+      },
+      "composite_scores": {
+        "col_stress_index": 82.71,
+        "col_stress_z_score": -0.867,
+        "col_stress_percentile": 16.0,
+        "col_stress_category": "Low",
+        "confidence_weighted_score": 85.95
+      }
+    },
+    "Alaska": {
+      "raw_values_2025_usd": {
+        "housing": 1479.0,
+        "transportation": 530.4,
+        "healthcare": 693.6,
+        "groceries": 489.6,
+        "utilities": 326.4,
+        "total_monthly": 3519.0
+      },
+      "indexed_values": {
+        "housing": 120.77,
+        "transportation": 130.59,
+        "healthcare": 135.24,
+        "groceries": 138.01,
+        "utilities": 159.52
+      },
+      "z_scores": {
+        "housing": 0.705,
+        "transportation": 2.525,
+        "healthcare": 2.348,
+        "groceries": 2.397,
+        "utilities": 2.961
+      },
+      "percentiles": {
+        "housing": 78.0,
+        "transportation": 96.0,
+        "healthcare": 98.0,
+        "groceries": 96.0,
+        "utilities": 96.0
+      },
+      "composite_scores": {
+        "col_stress_index": 131.37,
+        "col_stress_z_score": 1.573,
+        "col_stress_percentile": 90.0,
+        "col_stress_category": "Very High",
+        "confidence_weighted_score": 135.95
+      }
+    },
+    "Arizona": {
+      "raw_values_2025_usd": {
+        "housing": 1275.0,
+        "transportation": 428.4,
+        "healthcare": 530.4,
+        "groceries": 367.2,
+        "utilities": 214.2,
+        "total_monthly": 2815.2
+      },
+      "indexed_values": {
+        "housing": 104.11,
+        "transportation": 105.48,
+        "healthcare": 103.42,
+        "groceries": 103.51,
+        "utilities": 104.69
+      },
+      "z_scores": {
+        "housing": 0.14,
+        "transportation": 0.452,
+        "healthcare": 0.228,
+        "groceries": 0.221,
+        "utilities": 0.233
+      },
+      "percentiles": {
+        "housing": 62.0,
+        "transportation": 66.0,
+        "healthcare": 54.0,
+        "groceries": 60.0,
+        "utilities": 68.0
+      },
+      "composite_scores": {
+        "col_stress_index": 104.25,
+        "col_stress_z_score": 0.213,
+        "col_stress_percentile": 64.0,
+        "col_stress_category": "Average",
+        "confidence_weighted_score": 104.23
+      }
+    },
+    "Arkansas": {
+      "raw_values_2025_usd": {
+        "housing": 795.6,
+        "transportation": 357.0,
+        "healthcare": 387.6,
+        "groceries": 295.8,
+        "utilities": 173.4,
+        "total_monthly": 2009.4
+      },
+      "indexed_values": {
+        "housing": 64.97,
+        "transportation": 87.9,
+        "healthcare": 75.58,
+        "groceries": 83.38,
+        "utilities": 84.75
+      },
+      "z_scores": {
+        "housing": -1.19,
+        "transportation": -0.999,
+        "healthcare": -1.627,
+        "groceries": -1.048,
+        "utilities": -0.759
+      },
+      "percentiles": {
+        "housing": 2.0,
+        "transportation": 12.0,
+        "healthcare": 0.0,
+        "groceries": 2.0,
+        "utilities": 6.0
+      },
+      "composite_scores": {
+        "col_stress_index": 75.89,
+        "col_stress_z_score": -1.209,
+        "col_stress_percentile": 4.0,
+        "col_stress_category": "Low",
+        "confidence_weighted_score": 78.94
+      }
+    },
+    "California": {
+      "raw_values_2025_usd": {
+        "housing": 2244.0,
+        "transportation": 489.6,
+        "healthcare": 591.6,
+        "groceries": 428.4,
+        "utilities": 244.8,
+        "total_monthly": 3998.4
+      },
+      "indexed_values": {
+        "housing": 183.24,
+        "transportation": 120.54,
+        "healthcare": 115.35,
+        "groceries": 120.76,
+        "utilities": 119.64
+      },
+      "z_scores": {
+        "housing": 2.827,
+        "transportation": 1.696,
+        "healthcare": 1.023,
+        "groceries": 1.309,
+        "utilities": 0.977
+      },
+      "percentiles": {
+        "housing": 98.0,
+        "transportation": 92.0,
+        "healthcare": 78.0,
+        "groceries": 90.0,
+        "utilities": 86.0
+      },
+      "composite_scores": {
+        "col_stress_index": 144.78,
+        "col_stress_z_score": 2.246,
+        "col_stress_percentile": 96.0,
+        "col_stress_category": "Very High",
+        "confidence_weighted_score": 133.47
+      }
+    },
+    "Colorado": {
+      "raw_values_2025_usd": {
+        "housing": 1581.0,
+        "transportation": 438.6,
+        "healthcare": 550.8,
+        "groceries": 387.6,
+        "utilities": 193.8,
+        "total_monthly": 3151.8
+      },
+      "indexed_values": {
+        "housing": 129.1,
+        "transportation": 107.99,
+        "healthcare": 107.4,
+        "groceries": 109.26,
+        "utilities": 94.72
+      },
+      "z_scores": {
+        "housing": 0.988,
+        "transportation": 0.659,
+        "healthcare": 0.493,
+        "groceries": 0.584,
+        "utilities": -0.263
+      },
+      "percentiles": {
+        "housing": 84.0,
+        "transportation": 76.0,
+        "healthcare": 62.0,
+        "groceries": 72.0,
+        "utilities": 48.0
+      },
+      "composite_scores": {
+        "col_stress_index": 115.21,
+        "col_stress_z_score": 0.763,
+        "col_stress_percentile": 80.0,
+        "col_stress_category": "High",
+        "confidence_weighted_score": 110.52
+      }
+    },
+    "Connecticut": {
+      "raw_values_2025_usd": {
+        "housing": 1479.0,
+        "transportation": 448.8,
+        "healthcare": 632.4,
+        "groceries": 408.0,
+        "utilities": 255.0,
+        "total_monthly": 3223.2
+      },
+      "indexed_values": {
+        "housing": 120.77,
+        "transportation": 110.5,
+        "healthcare": 123.31,
+        "groceries": 115.01,
+        "utilities": 124.63
+      },
+      "z_scores": {
+        "housing": 0.705,
+        "transportation": 0.867,
+        "healthcare": 1.553,
+        "groceries": 0.946,
+        "utilities": 1.225
+      },
+      "percentiles": {
+        "housing": 78.0,
+        "transportation": 82.0,
+        "healthcare": 88.0,
+        "groceries": 84.0,
+        "utilities": 90.0
+      },
+      "composite_scores": {
+        "col_stress_index": 118.62,
+        "col_stress_z_score": 0.934,
+        "col_stress_percentile": 82.0,
+        "col_stress_category": "High",
+        "confidence_weighted_score": 118.66
+      }
+    },
+    "Delaware": {
+      "raw_values_2025_usd": {
+        "housing": 1224.0,
+        "transportation": 408.0,
+        "healthcare": 571.2,
+        "groceries": 367.2,
+        "utilities": 204.0,
+        "total_monthly": 2774.4
+      },
+      "indexed_values": {
+        "housing": 99.95,
+        "transportation": 100.45,
+        "healthcare": 111.38,
+        "groceries": 103.51,
+        "utilities": 99.7
+      },
+      "z_scores": {
+        "housing": -0.002,
+        "transportation": 0.037,
+        "healthcare": 0.758,
+        "groceries": 0.221,
+        "utilities": -0.015
+      },
+      "percentiles": {
+        "housing": 56.0,
+        "transportation": 54.0,
+        "healthcare": 72.0,
+        "groceries": 60.0,
+        "utilities": 58.0
+      },
+      "composite_scores": {
+        "col_stress_index": 102.27,
+        "col_stress_z_score": 0.114,
+        "col_stress_percentile": 62.0,
+        "col_stress_category": "Average",
+        "confidence_weighted_score": 102.91
+      }
+    },
+    "Florida": {
+      "raw_values_2025_usd": {
+        "housing": 1377.0,
+        "transportation": 418.2,
+        "healthcare": 550.8,
+        "groceries": 367.2,
+        "utilities": 224.4,
+        "total_monthly": 2937.6
+      },
+      "indexed_values": {
+        "housing": 112.44,
+        "transportation": 102.96,
+        "healthcare": 107.4,
+        "groceries": 103.51,
+        "utilities": 109.67
+      },
+      "z_scores": {
+        "housing": 0.423,
+        "transportation": 0.245,
+        "healthcare": 0.493,
+        "groceries": 0.221,
+        "utilities": 0.481
+      },
+      "percentiles": {
+        "housing": 72.0,
+        "transportation": 62.0,
+        "healthcare": 62.0,
+        "groceries": 60.0,
+        "utilities": 76.0
+      },
+      "composite_scores": {
+        "col_stress_index": 108.17,
+        "col_stress_z_score": 0.41,
+        "col_stress_percentile": 70.0,
+        "col_stress_category": "Average",
+        "confidence_weighted_score": 107.22
+      }
+    },
+    "Georgia": {
+      "raw_values_2025_usd": {
+        "housing": 1173.0,
+        "transportation": 397.8,
+        "healthcare": 489.6,
+        "groceries": 336.6,
+        "utilities": 193.8,
+        "total_monthly": 2590.8
+      },
+      "indexed_values": {
+        "housing": 95.79,
+        "transportation": 97.94,
+        "healthcare": 95.46,
+        "groceries": 94.88,
+        "utilities": 94.72
+      },
+      "z_scores": {
+        "housing": -0.143,
+        "transportation": -0.17,
+        "healthcare": -0.302,
+        "groceries": -0.323,
+        "utilities": -0.263
+      },
+      "percentiles": {
+        "housing": 50.0,
+        "transportation": 50.0,
+        "healthcare": 38.0,
+        "groceries": 44.0,
+        "utilities": 48.0
+      },
+      "composite_scores": {
+        "col_stress_index": 95.93,
+        "col_stress_z_score": -0.204,
+        "col_stress_percentile": 48.0,
+        "col_stress_category": "Average",
+        "confidence_weighted_score": 95.78
+      }
+    },
+    "Hawaii": {
+      "raw_values_2025_usd": {
+        "housing": 2142.0,
+        "transportation": 561.0,
+        "healthcare": 632.4,
+        "groceries": 591.6,
+        "utilities": 387.6,
+        "total_monthly": 4314.6
+      },
+      "indexed_values": {
+        "housing": 174.91,
+        "transportation": 138.12,
+        "healthcare": 123.31,
+        "groceries": 166.76,
+        "utilities": 189.43
+      },
+      "z_scores": {
+        "housing": 2.544,
+        "transportation": 3.147,
+        "healthcare": 1.553,
+        "groceries": 4.21,
+        "utilities": 4.449
+      },
+      "percentiles": {
+        "housing": 94.0,
+        "transportation": 98.0,
+        "healthcare": 88.0,
+        "groceries": 98.0,
+        "utilities": 98.0
+      },
+      "composite_scores": {
+        "col_stress_index": 160.04,
+        "col_stress_z_score": 3.011,
+        "col_stress_percentile": 98.0,
+        "col_stress_category": "Very High",
+        "confidence_weighted_score": 158.68
+      }
+    },
+    "Idaho": {
+      "raw_values_2025_usd": {
+        "housing": 1071.0,
+        "transportation": 367.2,
+        "healthcare": 448.8,
+        "groceries": 316.2,
+        "utilities": 163.2,
+        "total_monthly": 2366.4
+      },
+      "indexed_values": {
+        "housing": 87.46,
+        "transportation": 90.41,
+        "healthcare": 87.51,
+        "groceries": 89.13,
+        "utilities": 79.76
+      },
+      "z_scores": {
+        "housing": -0.426,
+        "transportation": -0.792,
+        "healthcare": -0.832,
+        "groceries": -0.686,
+        "utilities": -1.007
+      },
+      "percentiles": {
+        "housing": 40.0,
+        "transportation": 18.0,
+        "healthcare": 20.0,
+        "groceries": 20.0,
+        "utilities": 0.0
+      },
+      "composite_scores": {
+        "col_stress_index": 87.54,
+        "col_stress_z_score": -0.625,
+        "col_stress_percentile": 34.0,
+        "col_stress_category": "Average",
+        "confidence_weighted_score": 87.05
+      }
+    },
+    "Illinois": {
+      "raw_values_2025_usd": {
+        "housing": 1224.0,
+        "transportation": 428.4,
+        "healthcare": 530.4,
+        "groceries": 357.0,
+        "utilities": 214.2,
+        "total_monthly": 2754.0
+      },
+      "indexed_values": {
+        "housing": 99.95,
+        "transportation": 105.48,
+        "healthcare": 103.42,
+        "groceries": 100.63,
+        "utilities": 104.69
+      },
+      "z_scores": {
+        "housing": -0.002,
+        "transportation": 0.452,
+        "healthcare": 0.228,
+        "groceries": 0.04,
+        "utilities": 0.233
+      },
+      "percentiles": {
+        "housing": 56.0,
+        "transportation": 66.0,
+        "healthcare": 54.0,
+        "groceries": 56.0,
+        "utilities": 68.0
+      },
+      "composite_scores": {
+        "col_stress_index": 102.15,
+        "col_stress_z_score": 0.108,
+        "col_stress_percentile": 60.0,
+        "col_stress_category": "Average",
+        "confidence_weighted_score": 102.69
+      }
+    },
+    "Indiana": {
+      "raw_values_2025_usd": {
+        "housing": 969.0,
+        "transportation": 377.4,
+        "healthcare": 469.2,
+        "groceries": 316.2,
+        "utilities": 183.6,
+        "total_monthly": 2315.4
+      },
+      "indexed_values": {
+        "housing": 79.13,
+        "transportation": 92.92,
+        "healthcare": 91.49,
+        "groceries": 89.13,
+        "utilities": 89.73
+      },
+      "z_scores": {
+        "housing": -0.709,
+        "transportation": -0.585,
+        "healthcare": -0.567,
+        "groceries": -0.686,
+        "utilities": -0.511
+      },
+      "percentiles": {
+        "housing": 24.0,
+        "transportation": 30.0,
+        "healthcare": 30.0,
+        "groceries": 20.0,
+        "utilities": 24.0
+      },
+      "composite_scores": {
+        "col_stress_index": 86.3,
+        "col_stress_z_score": -0.687,
+        "col_stress_percentile": 30.0,
+        "col_stress_category": "Average",
+        "confidence_weighted_score": 88.2
+      }
+    },
+    "Iowa": {
+      "raw_values_2025_usd": {
+        "housing": 897.6,
+        "transportation": 346.8,
+        "healthcare": 428.4,
+        "groceries": 295.8,
+        "utilities": 173.4,
+        "total_monthly": 2142.0
+      },
+      "indexed_values": {
+        "housing": 73.3,
+        "transportation": 85.39,
+        "healthcare": 83.53,
+        "groceries": 83.38,
+        "utilities": 84.75
+      },
+      "z_scores": {
+        "housing": -0.907,
+        "transportation": -1.207,
+        "healthcare": -1.097,
+        "groceries": -1.048,
+        "utilities": -0.759
+      },
+      "percentiles": {
+        "housing": 12.0,
+        "transportation": 2.0,
+        "healthcare": 10.0,
+        "groceries": 2.0,
+        "utilities": 6.0
+      },
+      "composite_scores": {
+        "col_stress_index": 79.91,
+        "col_stress_z_score": -1.008,
+        "col_stress_percentile": 12.0,
+        "col_stress_category": "Low",
+        "confidence_weighted_score": 81.8
+      }
+    },
+    "Kansas": {
+      "raw_values_2025_usd": {
+        "housing": 938.4,
+        "transportation": 357.0,
+        "healthcare": 448.8,
+        "groceries": 306.0,
+        "utilities": 183.6,
+        "total_monthly": 2233.8
+      },
+      "indexed_values": {
+        "housing": 76.63,
+        "transportation": 87.9,
+        "healthcare": 87.51,
+        "groceries": 86.26,
+        "utilities": 89.73
+      },
+      "z_scores": {
+        "housing": -0.794,
+        "transportation": -0.999,
+        "healthcare": -0.832,
+        "groceries": -0.867,
+        "utilities": -0.511
+      },
+      "percentiles": {
+        "housing": 20.0,
+        "transportation": 12.0,
+        "healthcare": 20.0,
+        "groceries": 10.0,
+        "utilities": 24.0
+      },
+      "composite_scores": {
+        "col_stress_index": 83.27,
+        "col_stress_z_score": -0.839,
+        "col_stress_percentile": 18.0,
+        "col_stress_category": "Low",
+        "confidence_weighted_score": 85.28
+      }
+    },
+    "Kentucky": {
+      "raw_values_2025_usd": {
+        "housing": 867.0,
+        "transportation": 367.2,
+        "healthcare": 408.0,
+        "groceries": 306.0,
+        "utilities": 173.4,
+        "total_monthly": 2121.6
+      },
+      "indexed_values": {
+        "housing": 70.8,
+        "transportation": 90.41,
+        "healthcare": 79.55,
+        "groceries": 86.26,
+        "utilities": 84.75
+      },
+      "z_scores": {
+        "housing": -0.992,
+        "transportation": -0.792,
+        "healthcare": -1.362,
+        "groceries": -0.867,
+        "utilities": -0.759
+      },
+      "percentiles": {
+        "housing": 6.0,
+        "transportation": 18.0,
+        "healthcare": 4.0,
+        "groceries": 10.0,
+        "utilities": 6.0
+      },
+      "composite_scores": {
+        "col_stress_index": 79.75,
+        "col_stress_z_score": -1.016,
+        "col_stress_percentile": 8.0,
+        "col_stress_category": "Low",
+        "confidence_weighted_score": 82.1
+      }
+    },
+    "Louisiana": {
+      "raw_values_2025_usd": {
+        "housing": 918.0,
+        "transportation": 387.6,
+        "healthcare": 428.4,
+        "groceries": 316.2,
+        "utilities": 193.8,
+        "total_monthly": 2244.0
+      },
+      "indexed_values": {
+        "housing": 74.96,
+        "transportation": 95.43,
+        "healthcare": 83.53,
+        "groceries": 89.13,
+        "utilities": 94.72
+      },
+      "z_scores": {
+        "housing": -0.85,
+        "transportation": -0.377,
+        "healthcare": -1.097,
+        "groceries": -0.686,
+        "utilities": -0.263
+      },
+      "percentiles": {
+        "housing": 16.0,
+        "transportation": 36.0,
+        "healthcare": 10.0,
+        "groceries": 20.0,
+        "utilities": 48.0
+      },
+      "composite_scores": {
+        "col_stress_index": 84.44,
+        "col_stress_z_score": -0.78,
+        "col_stress_percentile": 26.0,
+        "col_stress_category": "Low",
+        "confidence_weighted_score": 87.15
+      }
+    },
+    "Maine": {
+      "raw_values_2025_usd": {
+        "housing": 1173.0,
+        "transportation": 408.0,
+        "healthcare": 550.8,
+        "groceries": 367.2,
+        "utilities": 224.4,
+        "total_monthly": 2723.4
+      },
+      "indexed_values": {
+        "housing": 95.79,
+        "transportation": 100.45,
+        "healthcare": 107.4,
+        "groceries": 103.51,
+        "utilities": 109.67
+      },
+      "z_scores": {
+        "housing": -0.143,
+        "transportation": 0.037,
+        "healthcare": 0.493,
+        "groceries": 0.221,
+        "utilities": 0.481
+      },
+      "percentiles": {
+        "housing": 50.0,
+        "transportation": 54.0,
+        "healthcare": 62.0,
+        "groceries": 60.0,
+        "utilities": 76.0
+      },
+      "composite_scores": {
+        "col_stress_index": 101.01,
+        "col_stress_z_score": 0.051,
+        "col_stress_percentile": 58.0,
+        "col_stress_category": "Average",
+        "confidence_weighted_score": 102.99
+      }
+    },
+    "Maryland": {
+      "raw_values_2025_usd": {
+        "housing": 1632.0,
+        "transportation": 469.2,
+        "healthcare": 591.6,
+        "groceries": 397.8,
+        "utilities": 224.4,
+        "total_monthly": 3315.0
+      },
+      "indexed_values": {
+        "housing": 133.27,
+        "transportation": 115.52,
+        "healthcare": 115.35,
+        "groceries": 112.13,
+        "utilities": 109.67
+      },
+      "z_scores": {
+        "housing": 1.13,
+        "transportation": 1.281,
+        "healthcare": 1.023,
+        "groceries": 0.765,
+        "utilities": 0.481
+      },
+      "percentiles": {
+        "housing": 86.0,
+        "transportation": 86.0,
+        "healthcare": 78.0,
+        "groceries": 78.0,
+        "utilities": 76.0
+      },
+      "composite_scores": {
+        "col_stress_index": 121.5,
+        "col_stress_z_score": 1.078,
+        "col_stress_percentile": 84.0,
+        "col_stress_category": "High",
+        "confidence_weighted_score": 117.71
+      }
+    },
+    "Massachusetts": {
+      "raw_values_2025_usd": {
+        "housing": 1989.0,
+        "transportation": 479.4,
+        "healthcare": 652.8,
+        "groceries": 428.4,
+        "utilities": 265.2,
+        "total_monthly": 3814.8
+      },
+      "indexed_values": {
+        "housing": 162.42,
+        "transportation": 118.03,
+        "healthcare": 127.29,
+        "groceries": 120.76,
+        "utilities": 129.61
+      },
+      "z_scores": {
+        "housing": 2.12,
+        "transportation": 1.489,
+        "healthcare": 1.818,
+        "groceries": 1.309,
+        "utilities": 1.473
+      },
+      "percentiles": {
+        "housing": 92.0,
+        "transportation": 90.0,
+        "healthcare": 94.0,
+        "groceries": 90.0,
+        "utilities": 92.0
+      },
+      "composite_scores": {
+        "col_stress_index": 138.74,
+        "col_stress_z_score": 1.943,
+        "col_stress_percentile": 92.0,
+        "col_stress_category": "Very High",
+        "confidence_weighted_score": 132.32
+      }
+    },
+    "Michigan": {
+      "raw_values_2025_usd": {
+        "housing": 999.6,
+        "transportation": 387.6,
+        "healthcare": 489.6,
+        "groceries": 316.2,
+        "utilities": 193.8,
+        "total_monthly": 2386.8
+      },
+      "indexed_values": {
+        "housing": 81.63,
+        "transportation": 95.43,
+        "healthcare": 95.46,
+        "groceries": 89.13,
+        "utilities": 94.72
+      },
+      "z_scores": {
+        "housing": -0.624,
+        "transportation": -0.377,
+        "healthcare": -0.302,
+        "groceries": -0.686,
+        "utilities": -0.263
+      },
+      "percentiles": {
+        "housing": 32.0,
+        "transportation": 36.0,
+        "healthcare": 38.0,
+        "groceries": 20.0,
+        "utilities": 48.0
+      },
+      "composite_scores": {
+        "col_stress_index": 88.9,
+        "col_stress_z_score": -0.557,
+        "col_stress_percentile": 40.0,
+        "col_stress_category": "Average",
+        "confidence_weighted_score": 90.89
+      }
+    },
+    "Minnesota": {
+      "raw_values_2025_usd": {
+        "housing": 1173.0,
+        "transportation": 397.8,
+        "healthcare": 530.4,
+        "groceries": 346.8,
+        "utilities": 183.6,
+        "total_monthly": 2631.6
+      },
+      "indexed_values": {
+        "housing": 95.79,
+        "transportation": 97.94,
+        "healthcare": 103.42,
+        "groceries": 97.76,
+        "utilities": 89.73
+      },
+      "z_scores": {
+        "housing": -0.143,
+        "transportation": -0.17,
+        "healthcare": 0.228,
+        "groceries": -0.142,
+        "utilities": -0.511
+      },
+      "percentiles": {
+        "housing": 50.0,
+        "transportation": 50.0,
+        "healthcare": 54.0,
+        "groceries": 52.0,
+        "utilities": 24.0
+      },
+      "composite_scores": {
+        "col_stress_index": 97.05,
+        "col_stress_z_score": -0.148,
+        "col_stress_percentile": 50.0,
+        "col_stress_category": "Average",
+        "confidence_weighted_score": 97.0
+      }
+    },
+    "Mississippi": {
+      "raw_values_2025_usd": {
+        "housing": 795.6,
+        "transportation": 346.8,
+        "healthcare": 387.6,
+        "groceries": 285.6,
+        "utilities": 173.4,
+        "total_monthly": 1989.0
+      },
+      "indexed_values": {
+        "housing": 64.97,
+        "transportation": 85.39,
+        "healthcare": 75.58,
+        "groceries": 80.51,
+        "utilities": 84.75
+      },
+      "z_scores": {
+        "housing": -1.19,
+        "transportation": -1.207,
+        "healthcare": -1.627,
+        "groceries": -1.23,
+        "utilities": -0.759
+      },
+      "percentiles": {
+        "housing": 2.0,
+        "transportation": 2.0,
+        "healthcare": 0.0,
+        "groceries": 0.0,
+        "utilities": 6.0
+      },
+      "composite_scores": {
+        "col_stress_index": 74.95,
+        "col_stress_z_score": -1.256,
+        "col_stress_percentile": 0.0,
+        "col_stress_category": "Low",
+        "confidence_weighted_score": 77.83
+      }
+    },
+    "Missouri": {
+      "raw_values_2025_usd": {
+        "housing": 938.4,
+        "transportation": 367.2,
+        "healthcare": 469.2,
+        "groceries": 306.0,
+        "utilities": 183.6,
+        "total_monthly": 2264.4
+      },
+      "indexed_values": {
+        "housing": 76.63,
+        "transportation": 90.41,
+        "healthcare": 91.49,
+        "groceries": 86.26,
+        "utilities": 89.73
+      },
+      "z_scores": {
+        "housing": -0.794,
+        "transportation": -0.792,
+        "healthcare": -0.567,
+        "groceries": -0.867,
+        "utilities": -0.511
+      },
+      "percentiles": {
+        "housing": 20.0,
+        "transportation": 18.0,
+        "healthcare": 30.0,
+        "groceries": 10.0,
+        "utilities": 24.0
+      },
+      "composite_scores": {
+        "col_stress_index": 84.37,
+        "col_stress_z_score": -0.784,
+        "col_stress_percentile": 24.0,
+        "col_stress_category": "Low",
+        "confidence_weighted_score": 86.53
+      }
+    },
+    "Montana": {
+      "raw_values_2025_usd": {
+        "housing": 1071.0,
+        "transportation": 387.6,
+        "healthcare": 489.6,
+        "groceries": 336.6,
+        "utilities": 173.4,
+        "total_monthly": 2458.2
+      },
+      "indexed_values": {
+        "housing": 87.46,
+        "transportation": 95.43,
+        "healthcare": 95.46,
+        "groceries": 94.88,
+        "utilities": 84.75
+      },
+      "z_scores": {
+        "housing": -0.426,
+        "transportation": -0.377,
+        "healthcare": -0.302,
+        "groceries": -0.323,
+        "utilities": -0.759
+      },
+      "percentiles": {
+        "housing": 40.0,
+        "transportation": 36.0,
+        "healthcare": 38.0,
+        "groceries": 44.0,
+        "utilities": 6.0
+      },
+      "composite_scores": {
+        "col_stress_index": 91.1,
+        "col_stress_z_score": -0.446,
+        "col_stress_percentile": 44.0,
+        "col_stress_category": "Average",
+        "confidence_weighted_score": 91.65
+      }
+    },
+    "Nebraska": {
+      "raw_values_2025_usd": {
+        "housing": 969.0,
+        "transportation": 346.8,
+        "healthcare": 448.8,
+        "groceries": 306.0,
+        "utilities": 173.4,
+        "total_monthly": 2244.0
+      },
+      "indexed_values": {
+        "housing": 79.13,
+        "transportation": 85.39,
+        "healthcare": 87.51,
+        "groceries": 86.26,
+        "utilities": 84.75
+      },
+      "z_scores": {
+        "housing": -0.709,
+        "transportation": -1.207,
+        "healthcare": -0.832,
+        "groceries": -0.867,
+        "utilities": -0.759
+      },
+      "percentiles": {
+        "housing": 24.0,
+        "transportation": 2.0,
+        "healthcare": 20.0,
+        "groceries": 10.0,
+        "utilities": 6.0
+      },
+      "composite_scores": {
+        "col_stress_index": 83.27,
+        "col_stress_z_score": -0.839,
+        "col_stress_percentile": 18.0,
+        "col_stress_category": "Low",
+        "confidence_weighted_score": 84.46
+      }
+    },
+    "Nevada": {
+      "raw_values_2025_usd": {
+        "housing": 1326.0,
+        "transportation": 428.4,
+        "healthcare": 530.4,
+        "groceries": 367.2,
+        "utilities": 204.0,
+        "total_monthly": 2856.0
+      },
+      "indexed_values": {
+        "housing": 108.28,
+        "transportation": 105.48,
+        "healthcare": 103.42,
+        "groceries": 103.51,
+        "utilities": 99.7
+      },
+      "z_scores": {
+        "housing": 0.281,
+        "transportation": 0.452,
+        "healthcare": 0.228,
+        "groceries": 0.221,
+        "utilities": -0.015
+      },
+      "percentiles": {
+        "housing": 68.0,
+        "transportation": 66.0,
+        "healthcare": 54.0,
+        "groceries": 60.0,
+        "utilities": 58.0
+      },
+      "composite_scores": {
+        "col_stress_index": 105.42,
+        "col_stress_z_score": 0.272,
+        "col_stress_percentile": 66.0,
+        "col_stress_category": "Average",
+        "confidence_weighted_score": 104.28
+      }
+    },
+    "New Hampshire": {
+      "raw_values_2025_usd": {
+        "housing": 1428.0,
+        "transportation": 438.6,
+        "healthcare": 591.6,
+        "groceries": 397.8,
+        "utilities": 234.6,
+        "total_monthly": 3090.6
+      },
+      "indexed_values": {
+        "housing": 116.61,
+        "transportation": 107.99,
+        "healthcare": 115.35,
+        "groceries": 112.13,
+        "utilities": 114.66
+      },
+      "z_scores": {
+        "housing": 0.564,
+        "transportation": 0.659,
+        "healthcare": 1.023,
+        "groceries": 0.765,
+        "utilities": 0.729
+      },
+      "percentiles": {
+        "housing": 74.0,
+        "transportation": 76.0,
+        "healthcare": 78.0,
+        "groceries": 78.0,
+        "utilities": 82.0
+      },
+      "composite_scores": {
+        "col_stress_index": 113.83,
+        "col_stress_z_score": 0.694,
+        "col_stress_percentile": 78.0,
+        "col_stress_category": "Average",
+        "confidence_weighted_score": 113.36
+      }
+    },
+    "New Jersey": {
+      "raw_values_2025_usd": {
+        "housing": 1734.0,
+        "transportation": 469.2,
+        "healthcare": 632.4,
+        "groceries": 408.0,
+        "utilities": 244.8,
+        "total_monthly": 3488.4
+      },
+      "indexed_values": {
+        "housing": 141.6,
+        "transportation": 115.52,
+        "healthcare": 123.31,
+        "groceries": 115.01,
+        "utilities": 119.64
+      },
+      "z_scores": {
+        "housing": 1.412,
+        "transportation": 1.281,
+        "healthcare": 1.553,
+        "groceries": 0.946,
+        "utilities": 0.977
+      },
+      "percentiles": {
+        "housing": 90.0,
+        "transportation": 86.0,
+        "healthcare": 88.0,
+        "groceries": 84.0,
+        "utilities": 86.0
+      },
+      "composite_scores": {
+        "col_stress_index": 127.46,
+        "col_stress_z_score": 1.377,
+        "col_stress_percentile": 88.0,
+        "col_stress_category": "High",
+        "confidence_weighted_score": 123.44
+      }
+    },
+    "New Mexico": {
+      "raw_values_2025_usd": {
+        "housing": 969.0,
+        "transportation": 367.2,
+        "healthcare": 428.4,
+        "groceries": 316.2,
+        "utilities": 163.2,
+        "total_monthly": 2244.0
+      },
+      "indexed_values": {
+        "housing": 79.13,
+        "transportation": 90.41,
+        "healthcare": 83.53,
+        "groceries": 89.13,
+        "utilities": 79.76
+      },
+      "z_scores": {
+        "housing": -0.709,
+        "transportation": -0.792,
+        "healthcare": -1.097,
+        "groceries": -0.686,
+        "utilities": -1.007
+      },
+      "percentiles": {
+        "housing": 24.0,
+        "transportation": 18.0,
+        "healthcare": 10.0,
+        "groceries": 20.0,
+        "utilities": 0.0
+      },
+      "composite_scores": {
+        "col_stress_index": 83.61,
+        "col_stress_z_score": -0.822,
+        "col_stress_percentile": 22.0,
+        "col_stress_category": "Low",
+        "confidence_weighted_score": 84.44
+      }
+    },
+    "New York": {
+      "raw_values_2025_usd": {
+        "housing": 2142.0,
+        "transportation": 489.6,
+        "healthcare": 652.8,
+        "groceries": 438.6,
+        "utilities": 265.2,
+        "total_monthly": 3988.2
+      },
+      "indexed_values": {
+        "housing": 174.91,
+        "transportation": 120.54,
+        "healthcare": 127.29,
+        "groceries": 123.63,
+        "utilities": 129.61
+      },
+      "z_scores": {
+        "housing": 2.544,
+        "transportation": 1.696,
+        "healthcare": 1.818,
+        "groceries": 1.49,
+        "utilities": 1.473
+      },
+      "percentiles": {
+        "housing": 94.0,
+        "transportation": 92.0,
+        "healthcare": 94.0,
+        "groceries": 94.0,
+        "utilities": 92.0
+      },
+      "composite_scores": {
+        "col_stress_index": 144.67,
+        "col_stress_z_score": 2.24,
+        "col_stress_percentile": 94.0,
+        "col_stress_category": "Very High",
+        "confidence_weighted_score": 136.22
+      }
+    },
+    "North Carolina": {
+      "raw_values_2025_usd": {
+        "housing": 1071.0,
+        "transportation": 387.6,
+        "healthcare": 489.6,
+        "groceries": 326.4,
+        "utilities": 183.6,
+        "total_monthly": 2458.2
+      },
+      "indexed_values": {
+        "housing": 87.46,
+        "transportation": 95.43,
+        "healthcare": 95.46,
+        "groceries": 92.01,
+        "utilities": 89.73
+      },
+      "z_scores": {
+        "housing": -0.426,
+        "transportation": -0.377,
+        "healthcare": -0.302,
+        "groceries": -0.504,
+        "utilities": -0.511
+      },
+      "percentiles": {
+        "housing": 40.0,
+        "transportation": 36.0,
+        "healthcare": 38.0,
+        "groceries": 38.0,
+        "utilities": 24.0
+      },
+      "composite_scores": {
+        "col_stress_index": 91.16,
+        "col_stress_z_score": -0.443,
+        "col_stress_percentile": 46.0,
+        "col_stress_category": "Average",
+        "confidence_weighted_score": 91.92
+      }
+    },
+    "North Dakota": {
+      "raw_values_2025_usd": {
+        "housing": 918.0,
+        "transportation": 346.8,
+        "healthcare": 448.8,
+        "groceries": 316.2,
+        "utilities": 183.6,
+        "total_monthly": 2213.4
+      },
+      "indexed_values": {
+        "housing": 74.96,
+        "transportation": 85.39,
+        "healthcare": 87.51,
+        "groceries": 89.13,
+        "utilities": 89.73
+      },
+      "z_scores": {
+        "housing": -0.85,
+        "transportation": -1.207,
+        "healthcare": -0.832,
+        "groceries": -0.686,
+        "utilities": -0.511
+      },
+      "percentiles": {
+        "housing": 16.0,
+        "transportation": 2.0,
+        "healthcare": 20.0,
+        "groceries": 20.0,
+        "utilities": 24.0
+      },
+      "composite_scores": {
+        "col_stress_index": 82.53,
+        "col_stress_z_score": -0.876,
+        "col_stress_percentile": 14.0,
+        "col_stress_category": "Low",
+        "confidence_weighted_score": 85.02
+      }
+    },
+    "Ohio": {
+      "raw_values_2025_usd": {
+        "housing": 969.0,
+        "transportation": 377.4,
+        "healthcare": 489.6,
+        "groceries": 316.2,
+        "utilities": 183.6,
+        "total_monthly": 2335.8
+      },
+      "indexed_values": {
+        "housing": 79.13,
+        "transportation": 92.92,
+        "healthcare": 95.46,
+        "groceries": 89.13,
+        "utilities": 89.73
+      },
+      "z_scores": {
+        "housing": -0.709,
+        "transportation": -0.585,
+        "healthcare": -0.302,
+        "groceries": -0.686,
+        "utilities": -0.511
+      },
+      "percentiles": {
+        "housing": 24.0,
+        "transportation": 30.0,
+        "healthcare": 38.0,
+        "groceries": 20.0,
+        "utilities": 24.0
+      },
+      "composite_scores": {
+        "col_stress_index": 86.9,
+        "col_stress_z_score": -0.657,
+        "col_stress_percentile": 32.0,
+        "col_stress_category": "Average",
+        "confidence_weighted_score": 88.95
+      }
+    },
+    "Oklahoma": {
+      "raw_values_2025_usd": {
+        "housing": 867.0,
+        "transportation": 357.0,
+        "healthcare": 408.0,
+        "groceries": 295.8,
+        "utilities": 173.4,
+        "total_monthly": 2101.2
+      },
+      "indexed_values": {
+        "housing": 70.8,
+        "transportation": 87.9,
+        "healthcare": 79.55,
+        "groceries": 83.38,
+        "utilities": 84.75
+      },
+      "z_scores": {
+        "housing": -0.992,
+        "transportation": -0.999,
+        "healthcare": -1.362,
+        "groceries": -1.048,
+        "utilities": -0.759
+      },
+      "percentiles": {
+        "housing": 6.0,
+        "transportation": 12.0,
+        "healthcare": 4.0,
+        "groceries": 2.0,
+        "utilities": 6.0
+      },
+      "composite_scores": {
+        "col_stress_index": 78.81,
+        "col_stress_z_score": -1.063,
+        "col_stress_percentile": 6.0,
+        "col_stress_category": "Low",
+        "confidence_weighted_score": 80.99
+      }
+    },
+    "Oregon": {
+      "raw_values_2025_usd": {
+        "housing": 1479.0,
+        "transportation": 438.6,
+        "healthcare": 571.2,
+        "groceries": 397.8,
+        "utilities": 193.8,
+        "total_monthly": 3080.4
+      },
+      "indexed_values": {
+        "housing": 120.77,
+        "transportation": 107.99,
+        "healthcare": 111.38,
+        "groceries": 112.13,
+        "utilities": 94.72
+      },
+      "z_scores": {
+        "housing": 0.705,
+        "transportation": 0.659,
+        "healthcare": 0.758,
+        "groceries": 0.765,
+        "utilities": -0.263
+      },
+      "percentiles": {
+        "housing": 78.0,
+        "transportation": 76.0,
+        "healthcare": 72.0,
+        "groceries": 78.0,
+        "utilities": 48.0
+      },
+      "composite_scores": {
+        "col_stress_index": 112.9,
+        "col_stress_z_score": 0.647,
+        "col_stress_percentile": 76.0,
+        "col_stress_category": "Average",
+        "confidence_weighted_score": 110.02
+      }
+    },
+    "Pennsylvania": {
+      "raw_values_2025_usd": {
+        "housing": 1122.0,
+        "transportation": 408.0,
+        "healthcare": 550.8,
+        "groceries": 357.0,
+        "utilities": 214.2,
+        "total_monthly": 2652.0
+      },
+      "indexed_values": {
+        "housing": 91.62,
+        "transportation": 100.45,
+        "healthcare": 107.4,
+        "groceries": 100.63,
+        "utilities": 104.69
+      },
+      "z_scores": {
+        "housing": -0.285,
+        "transportation": 0.037,
+        "healthcare": 0.493,
+        "groceries": 0.04,
+        "utilities": 0.233
+      },
+      "percentiles": {
+        "housing": 48.0,
+        "transportation": 54.0,
+        "healthcare": 62.0,
+        "groceries": 56.0,
+        "utilities": 68.0
+      },
+      "composite_scores": {
+        "col_stress_index": 98.41,
+        "col_stress_z_score": -0.08,
+        "col_stress_percentile": 54.0,
+        "col_stress_category": "Average",
+        "confidence_weighted_score": 100.57
+      }
+    },
+    "Rhode Island": {
+      "raw_values_2025_usd": {
+        "housing": 1326.0,
+        "transportation": 428.4,
+        "healthcare": 591.6,
+        "groceries": 387.6,
+        "utilities": 234.6,
+        "total_monthly": 2968.2
+      },
+      "indexed_values": {
+        "housing": 108.28,
+        "transportation": 105.48,
+        "healthcare": 115.35,
+        "groceries": 109.26,
+        "utilities": 114.66
+      },
+      "z_scores": {
+        "housing": 0.281,
+        "transportation": 0.452,
+        "healthcare": 1.023,
+        "groceries": 0.584,
+        "utilities": 0.729
+      },
+      "percentiles": {
+        "housing": 68.0,
+        "transportation": 66.0,
+        "healthcare": 78.0,
+        "groceries": 72.0,
+        "utilities": 82.0
+      },
+      "composite_scores": {
+        "col_stress_index": 109.57,
+        "col_stress_z_score": 0.48,
+        "col_stress_percentile": 74.0,
+        "col_stress_category": "Average",
+        "confidence_weighted_score": 110.38
+      }
+    },
+    "South Carolina": {
+      "raw_values_2025_usd": {
+        "housing": 999.6,
+        "transportation": 367.2,
+        "healthcare": 448.8,
+        "groceries": 316.2,
+        "utilities": 183.6,
+        "total_monthly": 2315.4
+      },
+      "indexed_values": {
+        "housing": 81.63,
+        "transportation": 90.41,
+        "healthcare": 87.51,
+        "groceries": 89.13,
+        "utilities": 89.73
+      },
+      "z_scores": {
+        "housing": -0.624,
+        "transportation": -0.792,
+        "healthcare": -0.832,
+        "groceries": -0.686,
+        "utilities": -0.511
+      },
+      "percentiles": {
+        "housing": 32.0,
+        "transportation": 18.0,
+        "healthcare": 20.0,
+        "groceries": 20.0,
+        "utilities": 24.0
+      },
+      "composite_scores": {
+        "col_stress_index": 86.2,
+        "col_stress_z_score": -0.692,
+        "col_stress_percentile": 28.0,
+        "col_stress_category": "Average",
+        "confidence_weighted_score": 87.51
+      }
+    },
+    "South Dakota": {
+      "raw_values_2025_usd": {
+        "housing": 897.6,
+        "transportation": 336.6,
+        "healthcare": 428.4,
+        "groceries": 306.0,
+        "utilities": 173.4,
+        "total_monthly": 2142.0
+      },
+      "indexed_values": {
+        "housing": 73.3,
+        "transportation": 82.87,
+        "healthcare": 83.53,
+        "groceries": 86.26,
+        "utilities": 84.75
+      },
+      "z_scores": {
+        "housing": -0.907,
+        "transportation": -1.414,
+        "healthcare": -1.097,
+        "groceries": -0.867,
+        "utilities": -0.759
+      },
+      "percentiles": {
+        "housing": 12.0,
+        "transportation": 0.0,
+        "healthcare": 10.0,
+        "groceries": 10.0,
+        "utilities": 6.0
+      },
+      "composite_scores": {
+        "col_stress_index": 79.84,
+        "col_stress_z_score": -1.011,
+        "col_stress_percentile": 10.0,
+        "col_stress_category": "Low",
+        "confidence_weighted_score": 81.9
+      }
+    },
+    "Tennessee": {
+      "raw_values_2025_usd": {
+        "housing": 1071.0,
+        "transportation": 377.4,
+        "healthcare": 469.2,
+        "groceries": 316.2,
+        "utilities": 183.6,
+        "total_monthly": 2417.4
+      },
+      "indexed_values": {
+        "housing": 87.46,
+        "transportation": 92.92,
+        "healthcare": 91.49,
+        "groceries": 89.13,
+        "utilities": 89.73
+      },
+      "z_scores": {
+        "housing": -0.426,
+        "transportation": -0.585,
+        "healthcare": -0.567,
+        "groceries": -0.686,
+        "utilities": -0.511
+      },
+      "percentiles": {
+        "housing": 40.0,
+        "transportation": 30.0,
+        "healthcare": 30.0,
+        "groceries": 20.0,
+        "utilities": 24.0
+      },
+      "composite_scores": {
+        "col_stress_index": 89.63,
+        "col_stress_z_score": -0.52,
+        "col_stress_percentile": 42.0,
+        "col_stress_category": "Average",
+        "confidence_weighted_score": 90.06
+      }
+    },
+    "Texas": {
+      "raw_values_2025_usd": {
+        "housing": 1224.0,
+        "transportation": 408.0,
+        "healthcare": 489.6,
+        "groceries": 336.6,
+        "utilities": 204.0,
+        "total_monthly": 2662.2
+      },
+      "indexed_values": {
+        "housing": 99.95,
+        "transportation": 100.45,
+        "healthcare": 95.46,
+        "groceries": 94.88,
+        "utilities": 99.7
+      },
+      "z_scores": {
+        "housing": -0.002,
+        "transportation": 0.037,
+        "healthcare": -0.302,
+        "groceries": -0.323,
+        "utilities": -0.015
+      },
+      "percentiles": {
+        "housing": 56.0,
+        "transportation": 54.0,
+        "healthcare": 38.0,
+        "groceries": 44.0,
+        "utilities": 58.0
+      },
+      "composite_scores": {
+        "col_stress_index": 98.59,
+        "col_stress_z_score": -0.071,
+        "col_stress_percentile": 56.0,
+        "col_stress_category": "Average",
+        "confidence_weighted_score": 98.09
+      }
+    },
+    "Utah": {
+      "raw_values_2025_usd": {
+        "housing": 1275.0,
+        "transportation": 387.6,
+        "healthcare": 489.6,
+        "groceries": 346.8,
+        "utilities": 163.2,
+        "total_monthly": 2662.2
+      },
+      "indexed_values": {
+        "housing": 104.11,
+        "transportation": 95.43,
+        "healthcare": 95.46,
+        "groceries": 97.76,
+        "utilities": 79.76
+      },
+      "z_scores": {
+        "housing": 0.14,
+        "transportation": -0.377,
+        "healthcare": -0.302,
+        "groceries": -0.142,
+        "utilities": -1.007
+      },
+      "percentiles": {
+        "housing": 62.0,
+        "transportation": 36.0,
+        "healthcare": 38.0,
+        "groceries": 52.0,
+        "utilities": 0.0
+      },
+      "composite_scores": {
+        "col_stress_index": 97.69,
+        "col_stress_z_score": -0.116,
+        "col_stress_percentile": 52.0,
+        "col_stress_category": "Average",
+        "confidence_weighted_score": 95.1
+      }
+    },
+    "Vermont": {
+      "raw_values_2025_usd": {
+        "housing": 1275.0,
+        "transportation": 418.2,
+        "healthcare": 571.2,
+        "groceries": 387.6,
+        "utilities": 214.2,
+        "total_monthly": 2866.2
+      },
+      "indexed_values": {
+        "housing": 104.11,
+        "transportation": 102.96,
+        "healthcare": 111.38,
+        "groceries": 109.26,
+        "utilities": 104.69
+      },
+      "z_scores": {
+        "housing": 0.14,
+        "transportation": 0.245,
+        "healthcare": 0.758,
+        "groceries": 0.584,
+        "utilities": 0.233
+      },
+      "percentiles": {
+        "housing": 62.0,
+        "transportation": 62.0,
+        "healthcare": 72.0,
+        "groceries": 72.0,
+        "utilities": 68.0
+      },
+      "composite_scores": {
+        "col_stress_index": 105.8,
+        "col_stress_z_score": 0.291,
+        "col_stress_percentile": 68.0,
+        "col_stress_category": "Average",
+        "confidence_weighted_score": 106.44
+      }
+    },
+    "Virginia": {
+      "raw_values_2025_usd": {
+        "housing": 1428.0,
+        "transportation": 428.4,
+        "healthcare": 550.8,
+        "groceries": 367.2,
+        "utilities": 204.0,
+        "total_monthly": 2978.4
+      },
+      "indexed_values": {
+        "housing": 116.61,
+        "transportation": 105.48,
+        "healthcare": 107.4,
+        "groceries": 103.51,
+        "utilities": 99.7
+      },
+      "z_scores": {
+        "housing": 0.564,
+        "transportation": 0.452,
+        "healthcare": 0.493,
+        "groceries": 0.221,
+        "utilities": -0.015
+      },
+      "percentiles": {
+        "housing": 74.0,
+        "transportation": 66.0,
+        "healthcare": 62.0,
+        "groceries": 60.0,
+        "utilities": 58.0
+      },
+      "composite_scores": {
+        "col_stress_index": 109.35,
+        "col_stress_z_score": 0.469,
+        "col_stress_percentile": 72.0,
+        "col_stress_category": "Average",
+        "confidence_weighted_score": 106.89
+      }
+    },
+    "Washington": {
+      "raw_values_2025_usd": {
+        "housing": 1683.0,
+        "transportation": 459.0,
+        "healthcare": 591.6,
+        "groceries": 408.0,
+        "utilities": 204.0,
+        "total_monthly": 3345.6
+      },
+      "indexed_values": {
+        "housing": 137.43,
+        "transportation": 113.01,
+        "healthcare": 115.35,
+        "groceries": 115.01,
+        "utilities": 99.7
+      },
+      "z_scores": {
+        "housing": 1.271,
+        "transportation": 1.074,
+        "healthcare": 1.023,
+        "groceries": 0.946,
+        "utilities": -0.015
+      },
+      "percentiles": {
+        "housing": 88.0,
+        "transportation": 84.0,
+        "healthcare": 78.0,
+        "groceries": 84.0,
+        "utilities": 58.0
+      },
+      "composite_scores": {
+        "col_stress_index": 122.1,
+        "col_stress_z_score": 1.108,
+        "col_stress_percentile": 86.0,
+        "col_stress_category": "High",
+        "confidence_weighted_score": 116.98
+      }
+    },
+    "West Virginia": {
+      "raw_values_2025_usd": {
+        "housing": 765.0,
+        "transportation": 346.8,
+        "healthcare": 408.0,
+        "groceries": 295.8,
+        "utilities": 173.4,
+        "total_monthly": 1989.0
+      },
+      "indexed_values": {
+        "housing": 62.47,
+        "transportation": 85.39,
+        "healthcare": 79.55,
+        "groceries": 83.38,
+        "utilities": 84.75
+      },
+      "z_scores": {
+        "housing": -1.274,
+        "transportation": -1.207,
+        "healthcare": -1.362,
+        "groceries": -1.048,
+        "utilities": -0.759
+      },
+      "percentiles": {
+        "housing": 0.0,
+        "transportation": 2.0,
+        "healthcare": 4.0,
+        "groceries": 2.0,
+        "utilities": 6.0
+      },
+      "composite_scores": {
+        "col_stress_index": 74.98,
+        "col_stress_z_score": -1.255,
+        "col_stress_percentile": 2.0,
+        "col_stress_category": "Low",
+        "confidence_weighted_score": 78.63
+      }
+    },
+    "Wisconsin": {
+      "raw_values_2025_usd": {
+        "housing": 999.6,
+        "transportation": 367.2,
+        "healthcare": 510.0,
+        "groceries": 326.4,
+        "utilities": 183.6,
+        "total_monthly": 2386.8
+      },
+      "indexed_values": {
+        "housing": 81.63,
+        "transportation": 90.41,
+        "healthcare": 99.44,
+        "groceries": 92.01,
+        "utilities": 89.73
+      },
+      "z_scores": {
+        "housing": -0.624,
+        "transportation": -0.792,
+        "healthcare": -0.037,
+        "groceries": -0.504,
+        "utilities": -0.511
+      },
+      "percentiles": {
+        "housing": 32.0,
+        "transportation": 18.0,
+        "healthcare": 52.0,
+        "groceries": 38.0,
+        "utilities": 24.0
+      },
+      "composite_scores": {
+        "col_stress_index": 88.42,
+        "col_stress_z_score": -0.581,
+        "col_stress_percentile": 36.0,
+        "col_stress_category": "Average",
+        "confidence_weighted_score": 90.37
+      }
+    },
+    "Wyoming": {
+      "raw_values_2025_usd": {
+        "housing": 999.6,
+        "transportation": 387.6,
+        "healthcare": 469.2,
+        "groceries": 336.6,
+        "utilities": 183.6,
+        "total_monthly": 2376.6
+      },
+      "indexed_values": {
+        "housing": 81.63,
+        "transportation": 95.43,
+        "healthcare": 91.49,
+        "groceries": 94.88,
+        "utilities": 89.73
+      },
+      "z_scores": {
+        "housing": -0.624,
+        "transportation": -0.377,
+        "healthcare": -0.567,
+        "groceries": -0.323,
+        "utilities": -0.511
+      },
+      "percentiles": {
+        "housing": 32.0,
+        "transportation": 36.0,
+        "healthcare": 30.0,
+        "groceries": 44.0,
+        "utilities": 24.0
+      },
+      "composite_scores": {
+        "col_stress_index": 88.67,
+        "col_stress_z_score": -0.568,
+        "col_stress_percentile": 38.0,
+        "col_stress_category": "Average",
+        "confidence_weighted_score": 90.48
+      }
+    }
+  }
+}

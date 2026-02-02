@@ -1,0 +1,340 @@
+# ============================================================================
+# Cost of Living Platform - Docker Compose Configuration
+# ============================================================================
+# Purpose: Local development environment for microservices
+# Services:
+#   - Database (PostgreSQL)
+#   - Caching Service (Redis)
+#   - Data Service (Python/FastAPI)
+#   - API Gateway (Python/FastAPI)
+#   - Visualization Service (React/Nginx)
+# ============================================================================
+
+version: '3.8'
+
+# ----------------------------------------------------------------------------
+# Networks
+# ----------------------------------------------------------------------------
+networks:
+  col-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+
+# ----------------------------------------------------------------------------
+# Volumes
+# ----------------------------------------------------------------------------
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  data_service_logs:
+    driver: local
+  gateway_logs:
+    driver: local
+
+# ----------------------------------------------------------------------------
+# Services
+# ----------------------------------------------------------------------------
+services:
+  # ========================================================================
+  # Database Service (PostgreSQL)
+  # ========================================================================
+  database:
+    image: postgres:16-alpine
+    container_name: col-database
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-cost_of_living}
+      POSTGRES_USER: ${POSTGRES_USER:-col_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-col_password}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      col-network:
+        ipv4_address: 172.20.0.10
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-col_user} -d ${POSTGRES_DB:-cost_of_living}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    command:
+      - "postgres"
+      - "-c"
+      - "max_connections=200"
+      - "-c"
+      - "shared_buffers=256MB"
+      - "-c"
+      - "effective_cache_size=768MB"
+      - "-c"
+      - "maintenance_work_mem=64MB"
+      - "-c"
+      - "checkpoint_completion_target=0.9"
+      - "-c"
+      - "wal_buffers=16MB"
+      - "-c"
+      - "default_statistics_target=100"
+      - "-c"
+      - "random_page_cost=1.1"
+      - "-c"
+      - "effective_io_concurrency=200"
+      - "-c"
+      - "work_mem=655kB"
+      - "-c"
+      - "min_wal_size=1GB"
+      - "-c"
+      - "max_wal_size=4GB"
+
+  # ========================================================================
+  # Caching Service (Redis)
+  # ========================================================================
+  caching-service:
+    build:
+      context: ./caching-service
+      dockerfile: Dockerfile
+    container_name: col-caching-service
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-redis_password}
+      REDIS_MAXMEMORY: ${REDIS_MAXMEMORY:-256mb}
+      REDIS_MAXMEMORY_POLICY: ${REDIS_MAXMEMORY_POLICY:-allkeys-lru}
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    networks:
+      col-network:
+        ipv4_address: 172.20.0.20
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    sysctls:
+      - net.core.somaxconn=65535
+
+  # ========================================================================
+  # Data Service (Python/FastAPI)
+  # ========================================================================
+  data-service:
+    build:
+      context: ./data-service
+      dockerfile: Dockerfile
+      target: ${DATA_SERVICE_TARGET:-production}
+    container_name: col-data-service
+    restart: unless-stopped
+    environment:
+      # Database Configuration
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-col_user}:${POSTGRES_PASSWORD:-col_password}@database:5432/${POSTGRES_DB:-cost_of_living}
+      DATABASE_POOL_SIZE: ${DATABASE_POOL_SIZE:-20}
+      DATABASE_MAX_OVERFLOW: ${DATABASE_MAX_OVERFLOW:-10}
+      
+      # Redis Configuration
+      REDIS_URL: redis://:${REDIS_PASSWORD:-redis_password}@caching-service:6379/0
+      
+      # Application Configuration
+      APP_ENV: ${APP_ENV:-development}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      
+      # Gunicorn Configuration
+      GUNICORN_BIND: 0.0.0.0:8000
+      GUNICORN_WORKERS: ${GUNICORN_WORKERS:-4}
+      GUNICORN_WORKER_CONNECTIONS: ${GUNICORN_WORKER_CONNECTIONS:-1000}
+      GUNICORN_THREADS: ${GUNICORN_THREADS:-4}
+      GUNICORN_LOG_LEVEL: ${GUNICORN_LOG_LEVEL:-info}
+      
+      # Security
+      JWT_SECRET: ${JWT_SECRET:-your-secret-key-change-in-production}
+      API_KEY: ${API_KEY:-dev-api-key}
+    volumes:
+      - data_service_logs:/app/logs
+      - ./data-service:/app
+    ports:
+      - "8000:8000"
+    networks:
+      col-network:
+        ipv4_address: 172.20.0.30
+    depends_on:
+      database:
+        condition: service_healthy
+      caching-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 1G
+        reservations:
+          cpus: '0.5'
+          memory: 256M
+
+  # ========================================================================
+  # API Gateway
+  # ========================================================================
+  api-gateway:
+    build:
+      context: ./api-gateway
+      dockerfile: Dockerfile
+      target: ${GATEWAY_TARGET:-production}
+    container_name: col-api-gateway
+    restart: unless-stopped
+    environment:
+      # Service URLs
+      DATA_SERVICE_URL: http://data-service:8000
+      VISUALIZATION_SERVICE_URL: http://visualization-service:80
+      CACHING_SERVICE_URL: redis://:${REDIS_PASSWORD:-redis_password}@caching-service:6379/0
+      
+      # Redis Configuration
+      REDIS_HOST: caching-service
+      REDIS_PORT: 6379
+      REDIS_DB: 0
+      
+      # Rate Limiting
+      RATE_LIMIT: ${RATE_LIMIT:-100/minute}
+      
+      # Security
+      JWT_SECRET: ${JWT_SECRET:-your-secret-key-change-in-production}
+      JWT_ALGORITHM: HS256
+      
+      # CORS
+      CORS_ORIGINS: '["*"]'
+      
+      # Gunicorn Configuration
+      GUNICORN_BIND: 0.0.0.0:8080
+      GUNICORN_WORKERS: ${GATEWAY_WORKERS:-8}
+      GUNICORN_WORKER_CONNECTIONS: ${GATEWAY_WORKER_CONNECTIONS:-2000}
+      GUNICORN_LOG_LEVEL: ${GUNICORN_LOG_LEVEL:-info}
+    volumes:
+      - gateway_logs:/app/logs
+      - ./api-gateway:/app
+    ports:
+      - "8080:8080"
+    networks:
+      col-network:
+        ipv4_address: 172.20.0.40
+    depends_on:
+      data-service:
+        condition: service_healthy
+      caching-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 128M
+
+  # ========================================================================
+  # Visualization Service (React/Nginx)
+  # ========================================================================
+  visualization-service:
+    build:
+      context: ./visualization-service
+      dockerfile: Dockerfile
+      target: ${VIZ_TARGET:-production}
+      args:
+        REACT_APP_API_GATEWAY_URL: http://localhost:8080
+        REACT_APP_DATA_SERVICE_URL: http://localhost:8000
+        REACT_APP_VERSION: "1.0.0"
+        REACT_APP_ENVIRONMENT: ${APP_ENV:-development}
+    container_name: col-visualization-service
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    networks:
+      col-network:
+        ipv4_address: 172.20.0.50
+    depends_on:
+      - api-gateway
+      - data-service
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+        reservations:
+          cpus: '0.1'
+          memory: 64M
+
+  # ========================================================================
+  # Database Migration Service (Optional)
+  # ========================================================================
+  db-migrate:
+    build:
+      context: ./data-service
+      dockerfile: Dockerfile
+      target: production
+    container_name: col-db-migrate
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-col_user}:${POSTGRES_PASSWORD:-col_password}@database:5432/${POSTGRES_DB:-cost_of_living}
+    networks:
+      col-network:
+        ipv4_address: 172.20.0.60
+    depends_on:
+      database:
+        condition: service_healthy
+    profiles:
+      - migrate
+    command: ["alembic", "upgrade", "head"]
+
+  # ========================================================================
+  # ETL Pipeline Service (Optional - Runs on demand)
+  # ========================================================================
+  etl-service:
+    build:
+      context: ./data-service
+      dockerfile: Dockerfile
+      target: production
+    container_name: col-etl-service
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-col_user}:${POSTGRES_PASSWORD:-col_password}@database:5432/${POSTGRES_DB:-cost_of_living}
+      REDIS_URL: redis://:${REDIS_PASSWORD:-redis_password}@caching-service:6379/0
+      API_KEY: ${API_KEY:-dev-api-key}
+    volumes:
+      - ./data-service/etl:/app/etl
+      - etl_data:/app/data
+    networks:
+      col-network:
+        ipv4_address: 172.20.0.70
+    depends_on:
+      database:
+        condition: service_healthy
+      caching-service:
+        condition: service_healthy
+    profiles:
+      - etl
+    command: ["python", "-m", "etl.pipeline"]
+
+# ----------------------------------------------------------------------------
+# Additional Volumes
+# ----------------------------------------------------------------------------
+volumes:
+  etl_data:
+    driver: local

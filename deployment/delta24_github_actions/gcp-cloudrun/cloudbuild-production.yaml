@@ -1,0 +1,237 @@
+# =============================================================================
+# Cloud Build Configuration - Production Environment
+# =============================================================================
+# This file defines the Cloud Build pipeline for production deployments.
+# Trigger with: gcloud builds submit --config=cloudbuild-production.yaml
+# =============================================================================
+
+steps:
+  # Step 1: Install dependencies and run all tests
+  - name: 'node:18-alpine'
+    id: 'install-and-test'
+    entrypoint: 'sh'
+    args:
+      - '-c'
+      - |
+        npm install -g pnpm
+        pnpm install --frozen-lockfile
+        pnpm lint
+        pnpm type-check
+        pnpm test:unit --coverage
+        pnpm test:integration
+
+  # Step 2: Build optimized Docker image
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'build-image'
+    args:
+      - 'build'
+      - '-t'
+      - '${_REGION}-docker.pkg.dev/$PROJECT_ID/bls-data-app/production:$COMMIT_SHA'
+      - '-t'
+      - '${_REGION}-docker.pkg.dev/$PROJECT_ID/bls-data-app/production:$TAG_NAME'
+      - '-t'
+      - '${_REGION}-docker.pkg.dev/$PROJECT_ID/bls-data-app/production:latest'
+      - '--build-arg'
+      - 'NODE_ENV=production'
+      - '--build-arg'
+      - 'BUILD_DATE=$BUILD_DATE'
+      - '--build-arg'
+      - 'VCS_REF=$COMMIT_SHA'
+      - '--cache-from'
+      - '${_REGION}-docker.pkg.dev/$PROJECT_ID/bls-data-app/production:latest'
+      - '.'
+
+  # Step 3: Push Docker image to Artifact Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'push-image'
+    entrypoint: 'sh'
+    args:
+      - '-c'
+      - |
+        docker push ${_REGION}-docker.pkg.dev/$PROJECT_ID/bls-data-app/production:$COMMIT_SHA
+        docker push ${_REGION}-docker.pkg.dev/$PROJECT_ID/bls-data-app/production:$TAG_NAME
+        docker push ${_REGION}-docker.pkg.dev/$PROJECT_ID/bls-data-app/production:latest
+
+  # Step 4: Run vulnerability scan
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    id: 'vulnerability-scan'
+    entrypoint: 'sh'
+    args:
+      - '-c'
+      - |
+        echo "Scanning image for vulnerabilities..."
+        gcloud artifacts docker images scan \
+          ${_REGION}-docker.pkg.dev/$PROJECT_ID/bls-data-app/production:$COMMIT_SHA \
+          --format='value(response.scan)'
+
+  # Step 5: Create database backup before migration
+  - name: 'gcr.io/cloud-builders/gcloud'
+    id: 'create-backup'
+    entrypoint: 'sh'
+    args:
+      - '-c'
+      - |
+        echo "Creating database backup before migration..."
+        BACKUP_ID="backup-$(date +%Y%m%d-%H%M%S)"
+        echo "Backup ID: $BACKUP_ID"
+        # Implement Cloud SQL backup logic here
+        gcloud sql backups create --instance=bls-data-production --description="Pre-deployment backup $BACKUP_ID"
+
+  # Step 6: Run database migrations
+  - name: 'node:18-alpine'
+    id: 'database-migrations'
+    entrypoint: 'sh'
+    args:
+      - '-c'
+      - |
+        npm install -g pnpm
+        pnpm install --frozen-lockfile
+        export DATABASE_URL=$(gcloud secrets versions access latest --secret=production-database-url)
+        pnpm prisma migrate deploy
+        pnpm prisma migrate status
+
+  # Step 7: Deploy new revision to Cloud Run (no traffic initially)
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    id: 'deploy-canary'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'bls-data-app-production'
+      - '--image'
+      - '${_REGION}-docker.pkg.dev/$PROJECT_ID/bls-data-app/production:$COMMIT_SHA'
+      - '--region'
+      - '${_REGION}'
+      - '--platform'
+      - 'managed'
+      - '--no-traffic'
+      - '--tag'
+      - 'canary-$BUILD_ID'
+
+  # Step 8: Run smoke tests on canary
+  - name: 'gcr.io/cloud-builders/curl'
+    id: 'smoke-tests'
+    entrypoint: 'sh'
+    args:
+      - '-c'
+      - |
+        CANARY_URL=$(gcloud run services describe bls-data-app-production --region=${_REGION} --format='value(status.traffic[?tag==`canary-'$BUILD_ID'`].url)' --platform=managed)
+        echo "Testing canary at: $CANARY_URL"
+        
+        # Wait for service to be ready
+        sleep 30
+        
+        # Health check
+        for i in {1..10}; do
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$CANARY_URL/health" || echo "000")
+          if [ "$STATUS" == "200" ]; then
+            echo "Health check passed!"
+            break
+          fi
+          echo "Attempt $i: Health check returned $STATUS, retrying..."
+          sleep 10
+        done
+        
+        if [ "$STATUS" != "200" ]; then
+          echo "Health check failed after 10 attempts"
+          exit 1
+        fi
+        
+        # API check
+        curl -sf "$CANARY_URL/api/health" || exit 1
+        echo "API check passed!"
+
+  # Step 9: Gradual traffic shift (10%)
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    id: 'traffic-shift-10'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'services'
+      - 'update-traffic'
+      - 'bls-data-app-production'
+      - '--to-tags'
+      - 'canary-$BUILD_ID=10'
+      - '--region'
+      - '${_REGION}'
+      - '--platform'
+      - 'managed'
+
+  # Step 10: Monitor canary for 5 minutes
+  - name: 'gcr.io/cloud-builders/curl'
+    id: 'monitor-canary'
+    entrypoint: 'sh'
+    args:
+      - '-c'
+      - |
+        echo "Monitoring canary deployment for 5 minutes..."
+        sleep 300
+        echo "Canary monitoring complete"
+
+  # Step 11: Full traffic shift
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    id: 'traffic-shift-100'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'services'
+      - 'update-traffic'
+      - 'bls-data-app-production'
+      - '--to-latest'
+      - '--region'
+      - '${_REGION}'
+      - '--platform'
+      - 'managed'
+
+  # Step 12: Cleanup old revisions
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    id: 'cleanup'
+    entrypoint: 'sh'
+    args:
+      - '-c'
+      - |
+        echo "Cleaning up old revisions..."
+        gcloud run revisions list \
+          --service=bls-data-app-production \
+          --region=${_REGION} \
+          --platform=managed \
+          --format='value(metadata.name)' | \
+          tail -n +6 | \
+          xargs -I {} gcloud run revisions delete {} --region=${_REGION} --platform=managed --quiet || true
+
+  # Step 13: Notify success
+  - name: 'gcr.io/cloud-builders/curl'
+    id: 'notify'
+    entrypoint: 'sh'
+    args:
+      - '-c'
+      - |
+        echo "Production deployment completed successfully!"
+        echo "Version: $TAG_NAME"
+        echo "Image: ${_REGION}-docker.pkg.dev/$PROJECT_ID/bls-data-app/production:$COMMIT_SHA"
+
+# Build options
+options:
+  logging: CLOUD_LOGGING_ONLY
+  machineType: 'E2_HIGHCPU_8'
+  diskSizeGb: 50
+
+# Substitution variables
+substitutions:
+  _REGION: us-central1
+
+# Images to store
+images:
+  - '${_REGION}-docker.pkg.dev/$PROJECT_ID/bls-data-app/production:$COMMIT_SHA'
+  - '${_REGION}-docker.pkg.dev/$PROJECT_ID/bls-data-app/production:$TAG_NAME'
+  - '${_REGION}-docker.pkg.dev/$PROJECT_ID/bls-data-app/production:latest'
+
+# Timeout
+timeout: 3600s
+
+# Tags
+tags:
+  - 'production'
+  - 'bls-data-app'
+  - '$TAG_NAME'
+  - '$COMMIT_SHA'

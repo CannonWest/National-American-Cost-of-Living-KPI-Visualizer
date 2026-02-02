@@ -1,0 +1,191 @@
+# Container Security Scanning Configuration
+# Agent Delta-26: Security Implementation
+# 
+# This configuration enables automated security scanning for Docker containers
+# using Trivy and Docker Bench for Security
+
+version: '3.8'
+
+services:
+  # Trivy Security Scanner
+  trivy-scanner:
+    image: aquasec/trivy:latest
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./trivy-reports:/reports
+    environment:
+      - TRIVY_CACHE_DIR=/root/.cache/trivy
+      - TRIVY_SEVERITY=HIGH,CRITICAL
+      - TRIVY_VULN_TYPE=os,library
+      - TRIVY_IGNORE_UNFIXED=false
+      - TRIVY_FORMAT=sarif
+    command: |
+      image 
+      --format sarif 
+      --output /reports/trivy-report.sarif
+      --severity HIGH,CRITICAL
+      --vuln-type os,library
+      climate-data-platform:latest
+    networks:
+      - security-scan
+
+  # Docker Bench Security
+  docker-bench:
+    image: docker/docker-bench-security:latest
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /usr/lib/systemd:/usr/lib/systemd
+      - /etc:/etc
+    network_mode: host
+    pid: host
+    environment:
+      - DOCKER_CONTENT_TRUST=1
+    command: -c container_images,container_runtime
+
+  # Clair Scanner (alternative)
+  clair-scanner:
+    image: arminc/clair-local-scan:latest
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./clair-reports:/reports
+    environment:
+      - CLAIR_ADDR=http://clair:6060
+    depends_on:
+      - clair-db
+    networks:
+      - security-scan
+
+  clair-db:
+    image: arminc/clair-db:latest
+    networks:
+      - security-scan
+
+networks:
+  security-scan:
+    driver: bridge
+
+---
+# GitHub Actions Workflow for Container Security
+name: Container Security Scan
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    # Run daily at 2 AM UTC
+    - cron: '0 2 * * *'
+
+jobs:
+  security-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Build Docker image
+        run: docker build -t climate-data-platform:${{ github.sha }} .
+
+      # Trivy vulnerability scanner
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: 'climate-data-platform:${{ github.sha }}'
+          format: 'sarif'
+          output: 'trivy-results.sarif'
+          severity: 'CRITICAL,HIGH'
+          exit-code: '1'
+          ignore-unfixed: true
+
+      - name: Upload Trivy scan results
+        uses: github/codeql-action/upload-sarif@v2
+        if: always()
+        with:
+          sarif_file: 'trivy-results.sarif'
+
+      # Snyk Container Scan
+      - name: Run Snyk Container test
+        uses: snyk/actions/docker@master
+        continue-on-error: true
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        with:
+          image: 'climate-data-platform:${{ github.sha }}'
+          args: --severity-threshold=high
+
+      # Docker Bench Security
+      - name: Run Docker Bench Security
+        run: |
+          docker run --rm --net host --pid host --userns host \
+            --cap-add audit_control \
+            -e DOCKER_CONTENT_TRUST=1 \
+            -v /etc:/etc:ro \
+            -v /usr/bin/docker-containerd:/usr/bin/docker-containerd:ro \
+            -v /usr/bin/docker-runc:/usr/bin/docker-runc:ro \
+            -v /usr/lib/systemd:/usr/lib/systemd:ro \
+            -v /var/lib:/var/lib:ro \
+            -v /var/run/docker.sock:/var/run/docker.sock:ro \
+            --label docker_bench_security \
+            docker/docker-bench-security \
+            -c container_images,container_runtime > docker-bench-results.txt
+
+      - name: Upload Docker Bench results
+        uses: actions/upload-artifact@v3
+        with:
+          name: docker-bench-results
+          path: docker-bench-results.txt
+
+---
+# Dockerfile Security Best Practices
+# Multi-stage build for minimal attack surface
+
+# Build stage
+FROM node:18-alpine AS builder
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --only=production && npm cache clean --force
+COPY . .
+RUN npm run build
+
+# Production stage - minimal image
+FROM node:18-alpine AS production
+
+# Security: Run as non-root user
+RUN addgroup -g 1001 -S nodejs && \
+    adduser -S nodejs -u 1001
+
+# Security: Update packages and install security updates
+RUN apk update && \
+    apk upgrade && \
+    apk add --no-cache dumb-init && \
+    rm -rf /var/cache/apk/*
+
+# Security: Set working directory with proper permissions
+WORKDIR /app
+RUN chown -R nodejs:nodejs /app
+
+# Copy only necessary files from builder
+COPY --from=builder --chown=nodejs:nodejs /app/dist ./dist
+COPY --from=builder --chown=nodejs:nodejs /app/node_modules ./node_modules
+COPY --from=builder --chown=nodejs:nodejs /app/package.json ./
+
+# Security: Switch to non-root user
+USER nodejs
+
+# Security: Expose only necessary port
+EXPOSE 3000
+
+# Security: Health check
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+    CMD node -e "require('http').get('http://localhost:3000/health', (r) => r.statusCode === 200 ? process.exit(0) : process.exit(1))"
+
+# Security: Use dumb-init for proper signal handling
+ENTRYPOINT ["dumb-init", "--"]
+CMD ["node", "dist/main.js"]
+
+# Security labels
+LABEL org.opencontainers.image.source="https://github.com/climate-data-platform/climate-data-platform"
+LABEL org.opencontainers.image.description="Climate Data Platform - Secure Container"
+LABEL org.opencontainers.image.licenses="MIT"
+LABEL security.scan-date=""

@@ -1,0 +1,826 @@
+{
+  "metadata": {
+    "agent": "Alpha-10 Gap Filler",
+    "version": "1.0",
+    "created": "2025-01-21",
+    "description": "Gap-filling capabilities using alternative data sources for economic indicators"
+  },
+  "gap_filling_protocol": {
+    "priority_order": [
+      {
+        "tier": 1,
+        "source_type": "Federal Government APIs",
+        "priority": "HIGHEST",
+        "confidence_level": "HIGH (0.90-0.95)",
+        "description": "Official federal statistical agencies",
+        "sources": [
+          "Census ACS",
+          "BEA",
+          "FRED",
+          "BLS"
+        ]
+      },
+      {
+        "tier": 2,
+        "source_type": "State Government Open Data",
+        "priority": "HIGH",
+        "confidence_level": "HIGH (0.85-0.90)",
+        "description": "State-level official statistics",
+        "sources": [
+          "State data portals via data.gov",
+          "State labor departments",
+          "State revenue departments"
+        ]
+      },
+      {
+        "tier": 3,
+        "source_type": "Private/Commercial APIs",
+        "priority": "MEDIUM",
+        "confidence_level": "MEDIUM (0.75-0.85)",
+        "description": "Reputable private data aggregators",
+        "sources": [
+          "Numbeo",
+          "Civic APIs",
+          "Commercial data providers"
+        ]
+      },
+      {
+        "tier": 4,
+        "source_type": "Synthetic Estimation",
+        "priority": "LOW",
+        "confidence_level": "LOW-MEDIUM (0.60-0.75)",
+        "description": "Calculated estimates using interpolation/extrapolation",
+        "sources": [
+          "Linear interpolation",
+          "Regional averages",
+          "Regression models"
+        ]
+      }
+    ],
+    "confidence_flagging": {
+      "HIGH": {
+        "range": "0.90-1.00",
+        "color_code": "GREEN",
+        "description": "Official verified data from primary sources"
+      },
+      "MEDIUM-HIGH": {
+        "range": "0.80-0.89",
+        "color_code": "YELLOW-GREEN",
+        "description": "Official data from secondary federal sources"
+      },
+      "MEDIUM": {
+        "range": "0.70-0.79",
+        "color_code": "YELLOW",
+        "description": "State government or reputable private sources"
+      },
+      "LOW-MEDIUM": {
+        "range": "0.60-0.69",
+        "color_code": "ORANGE",
+        "description": "Synthetic estimates with documented methodology"
+      },
+      "LOW": {
+        "range": "0.50-0.59",
+        "color_code": "RED",
+        "description": "Rough estimates - use with caution"
+      }
+    }
+  },
+  "alternative_sources": {
+    "census_acs_api": {
+      "name": "Census American Community Survey API",
+      "authority": "U.S. Census Bureau",
+      "tier": 1,
+      "base_url": "https://api.census.gov/data",
+      "endpoints": [
+        {
+          "name": "ACS 5-Year Data",
+          "url": "https://api.census.gov/data/{year}/acs/acs5",
+          "description": "Detailed demographic, social, economic, and housing data down to block-group level",
+          "coverage": "2009-present",
+          "geography": [
+            "state",
+            "county",
+            "tract",
+            "block group"
+          ]
+        },
+        {
+          "name": "ACS 1-Year Data",
+          "url": "https://api.census.gov/data/{year}/acs/acs1",
+          "description": "Current year estimates for areas with population 65,000+",
+          "coverage": "2005-present",
+          "geography": [
+            "state",
+            "county",
+            "metropolitan area"
+          ]
+        },
+        {
+          "name": "ACS Profile Data",
+          "url": "https://api.census.gov/data/{year}/acs/acs5/profile",
+          "description": "Pre-calculated demographic and economic profiles",
+          "coverage": "2009-present",
+          "geography": [
+            "state",
+            "county",
+            "tract"
+          ]
+        }
+      ],
+      "key_variables": {
+        "B19013_001E": {
+          "description": "Median household income (past 12 months)",
+          "indicator_mapping": "median_household_income",
+          "unit": "USD"
+        },
+        "B25077_001E": {
+          "description": "Median home value",
+          "indicator_mapping": "median_home_value",
+          "unit": "USD"
+        },
+        "B25064_001E": {
+          "description": "Median gross rent",
+          "indicator_mapping": "median_gross_rent",
+          "unit": "USD"
+        },
+        "B15003_022E": {
+          "description": "Population with bachelor's degree",
+          "indicator_mapping": "education_bachelors_plus",
+          "unit": "count"
+        },
+        "B08303_001E": {
+          "description": "Mean travel time to work",
+          "indicator_mapping": "commute_time",
+          "unit": "minutes"
+        },
+        "B03002_003E": {
+          "description": "White alone population",
+          "indicator_mapping": "demographic_white",
+          "unit": "count"
+        },
+        "B03002_012E": {
+          "description": "Hispanic or Latino population",
+          "indicator_mapping": "demographic_hispanic",
+          "unit": "count"
+        },
+        "B25001_001E": {
+          "description": "Total housing units",
+          "indicator_mapping": "housing_units_total",
+          "unit": "count"
+        },
+        "B25002_002E": {
+          "description": "Occupied housing units",
+          "indicator_mapping": "housing_occupied",
+          "unit": "count"
+        }
+      },
+      "authentication": {
+        "required": true,
+        "key_url": "https://api.census.gov/data/key_signup.html",
+        "parameter": "key"
+      },
+      "rate_limits": "No documented limit, but be respectful",
+      "format": "JSON",
+      "confidence": 0.95
+    },
+    "fred_api": {
+      "name": "Federal Reserve Economic Data API",
+      "authority": "Federal Reserve Bank of St. Louis",
+      "tier": 1,
+      "base_url": "https://api.stlouisfed.org/fred",
+      "endpoints": [
+        {
+          "name": "Series Observations",
+          "url": "https://api.stlouisfed.org/fred/series/observations",
+          "description": "Get data values for an economic series",
+          "method": "GET",
+          "parameters": [
+            "series_id",
+            "observation_start",
+            "observation_end",
+            "frequency",
+            "units"
+          ]
+        },
+        {
+          "name": "Series Search",
+          "url": "https://api.stlouisfed.org/fred/series/search",
+          "description": "Search for economic data series by keywords",
+          "method": "GET",
+          "parameters": [
+            "search_text",
+            "order_by",
+            "sort_order"
+          ]
+        },
+        {
+          "name": "Series Categories",
+          "url": "https://api.stlouisfed.org/fred/category/series",
+          "description": "Get series in a category",
+          "method": "GET",
+          "parameters": [
+            "category_id"
+          ]
+        },
+        {
+          "name": "Releases",
+          "url": "https://api.stlouisfed.org/fred/releases",
+          "description": "Get all releases of economic data",
+          "method": "GET"
+        }
+      ],
+      "key_series": {
+        "UNRATE": {
+          "description": "Unemployment Rate",
+          "frequency": "Monthly",
+          "indicator_mapping": "unemployment_rate",
+          "unit": "percent"
+        },
+        "GDP": {
+          "description": "Gross Domestic Product",
+          "frequency": "Quarterly",
+          "indicator_mapping": "gdp",
+          "unit": "billions USD"
+        },
+        "CPIAUCSL": {
+          "description": "Consumer Price Index for All Urban Consumers",
+          "frequency": "Monthly",
+          "indicator_mapping": "cpi",
+          "unit": "index"
+        },
+        "FEDFUNDS": {
+          "description": "Federal Funds Effective Rate",
+          "frequency": "Daily",
+          "indicator_mapping": "federal_funds_rate",
+          "unit": "percent"
+        },
+        "PAYEMS": {
+          "description": "Total Nonfarm Payrolls",
+          "frequency": "Monthly",
+          "indicator_mapping": "total_employment",
+          "unit": "thousands"
+        },
+        "MEHOINUSA672N": {
+          "description": "Real Median Household Income",
+          "frequency": "Annual",
+          "indicator_mapping": "median_household_income",
+          "unit": "USD"
+        },
+        "MSPUS": {
+          "description": "Median Sales Price of Houses Sold",
+          "frequency": "Quarterly",
+          "indicator_mapping": "median_home_price",
+          "unit": "USD"
+        },
+        "MORTGAGE30US": {
+          "description": "30-Year Fixed Rate Mortgage Average",
+          "frequency": "Weekly",
+          "indicator_mapping": "mortgage_rate_30yr",
+          "unit": "percent"
+        }
+      },
+      "authentication": {
+        "required": true,
+        "key_url": "https://fred.stlouisfed.org/docs/api/api_key.html",
+        "parameter": "api_key"
+      },
+      "rate_limits": "120 requests per minute",
+      "format": "JSON, XML",
+      "confidence": 0.95
+    },
+    "bea_api": {
+      "name": "Bureau of Economic Analysis API",
+      "authority": "U.S. Bureau of Economic Analysis",
+      "tier": 1,
+      "base_url": "https://apps.bea.gov/api/data",
+      "endpoints": [
+        {
+          "name": "NIPA (National Income and Product Accounts)",
+          "url": "https://apps.bea.gov/api/data/?UserID={key}&method=GetData&DataSetName=NIPA",
+          "description": "GDP, personal income, consumer spending data",
+          "tables": [
+            "T10101",
+            "T10102",
+            "T20100"
+          ]
+        },
+        {
+          "name": "Regional Data",
+          "url": "https://apps.bea.gov/api/data/?UserID={key}&method=GetData&DataSetName=Regional",
+          "description": "State and local area income, employment, GDP",
+          "line_codes": [
+            "1",
+            "2",
+            "3",
+            "10",
+            "20",
+            "30"
+          ]
+        },
+        {
+          "name": "GDP by Industry",
+          "url": "https://apps.bea.gov/api/data/?UserID={key}&method=GetData&DataSetName=GDPbyIndustry",
+          "description": "Industry-level GDP contributions"
+        },
+        {
+          "name": "Fixed Assets",
+          "url": "https://apps.bea.gov/api/data/?UserID={key}&method=GetData&DataSetName=FixedAssets",
+          "description": "Capital stock and depreciation data"
+        },
+        {
+          "name": "International Transactions",
+          "url": "https://apps.bea.gov/api/data/?UserID={key}&method=GetData&DataSetName=ITA",
+          "description": "Balance of payments, trade data"
+        }
+      ],
+      "key_datasets": {
+        "Regional": {
+          "description": "State/Local personal income and employment",
+          "indicator_mapping": "state_income_employment",
+          "line_codes": {
+            "1": "Personal income (thousands of dollars)",
+            "2": "Population (persons)",
+            "3": "Per capita personal income (dollars)",
+            "10": "Total employment",
+            "20": "Wage and salary employment",
+            "30": "Proprietors employment"
+          }
+        },
+        "NIPA": {
+          "description": "National Income and Product Accounts",
+          "indicator_mapping": "national_economic_accounts",
+          "tables": {
+            "T10101": "Gross Domestic Product",
+            "T10102": "Gross Domestic Product by Type of Expenditure",
+            "T20100": "Personal Income and Outlays"
+          }
+        },
+        "RegionalGDP": {
+          "description": "GDP by state and metropolitan area",
+          "indicator_mapping": "state_gdp",
+          "components": [
+            "All industry total",
+            "Private industries",
+            "Government"
+          ]
+        }
+      },
+      "authentication": {
+        "required": true,
+        "key_url": "https://apps.bea.gov/API/signup/",
+        "parameter": "UserID"
+      },
+      "rate_limits": "100 requests/minute, 100 MB/minute, 30 errors/minute",
+      "format": "JSON, XML",
+      "confidence": 0.95
+    },
+    "numbeo_api": {
+      "name": "Numbeo Cost of Living API",
+      "authority": "Numbeo (private aggregator)",
+      "tier": 3,
+      "base_url": "https://www.numbeo.com/api",
+      "note": "No official API - requires web scraping or unofficial wrappers",
+      "endpoints": [
+        {
+          "name": "City Prices",
+          "description": "Cost of living indices by city",
+          "data_points": [
+            "Meal at inexpensive restaurant",
+            "Monthly public transport pass",
+            "Basic utilities for 85m2 apartment",
+            "Internet (60 Mbps+)",
+            "1 bedroom apartment in city center",
+            "Average monthly net salary"
+          ]
+        },
+        {
+          "name": "Indices",
+          "description": "Composite cost of living indices",
+          "indices": [
+            "Cost of Living Index",
+            "Rent Index",
+            "Cost of Living Plus Rent Index",
+            "Groceries Index",
+            "Restaurant Price Index",
+            "Local Purchasing Power Index"
+          ]
+        }
+      ],
+      "key_indicators": {
+        "cost_of_living_index": {
+          "description": "Relative cost of living (New York = 100)",
+          "indicator_mapping": "cost_of_living"
+        },
+        "rent_index": {
+          "description": "Relative rent prices",
+          "indicator_mapping": "housing_costs"
+        },
+        "purchasing_power_index": {
+          "description": "Relative local purchasing power",
+          "indicator_mapping": "purchasing_power"
+        }
+      },
+      "authentication": {
+        "required": true,
+        "note": "Requires registration for API key"
+      },
+      "rate_limits": "Not documented",
+      "format": "JSON",
+      "confidence": 0.75,
+      "caveat": "Crowdsourced data - use as supplementary only"
+    },
+    "state_data_portals": {
+      "name": "State Government Open Data Portals",
+      "authority": "Various State Governments",
+      "tier": 2,
+      "base_url": "https://data.gov",
+      "description": "Aggregated access to state-level open data",
+      "major_portals": [
+        {
+          "state": "California",
+          "url": "https://data.ca.gov",
+          "datasets": [
+            "Employment",
+            "Housing",
+            "Education",
+            "Health"
+          ]
+        },
+        {
+          "state": "New York",
+          "url": "https://data.ny.gov",
+          "datasets": [
+            "Labor",
+            "Economic Development",
+            "Housing"
+          ]
+        },
+        {
+          "state": "Texas",
+          "url": "https://data.texas.gov",
+          "datasets": [
+            "Workforce",
+            "Economic Development"
+          ]
+        },
+        {
+          "state": "Florida",
+          "url": "https://opendata.floridadisaster.org",
+          "datasets": [
+            "Economic",
+            "Demographic"
+          ]
+        }
+      ],
+      "federal_aggregator": {
+        "name": "Data.gov CKAN API",
+        "url": "https://catalog.data.gov/api/3",
+        "description": "Search across all government open data"
+      },
+      "confidence": 0.85
+    }
+  },
+  "data_mapping": {
+    "economic_indicators": {
+      "gdp": {
+        "primary_source": "BEA API (NIPA dataset)",
+        "backup_sources": [
+          "FRED API (GDP series)"
+        ],
+        "frequency": "Quarterly",
+        "unit": "Billions USD",
+        "confidence": 0.95
+      },
+      "unemployment_rate": {
+        "primary_source": "BLS LAUS",
+        "backup_sources": [
+          "FRED API (UNRATE series)"
+        ],
+        "frequency": "Monthly",
+        "unit": "Percent",
+        "confidence": 0.95
+      },
+      "median_household_income": {
+        "primary_source": "Census ACS (B19013_001E)",
+        "backup_sources": [
+          "FRED API (MEHOINUSA672N)",
+          "BEA Regional (LineCode 3)"
+        ],
+        "frequency": "Annual",
+        "unit": "USD",
+        "confidence": 0.92
+      },
+      "median_home_value": {
+        "primary_source": "Census ACS (B25077_001E)",
+        "backup_sources": [
+          "FRED API (MSPUS)"
+        ],
+        "frequency": "Annual",
+        "unit": "USD",
+        "confidence": 0.9
+      },
+      "cpi_inflation": {
+        "primary_source": "BLS CPI",
+        "backup_sources": [
+          "FRED API (CPIAUCSL)"
+        ],
+        "frequency": "Monthly",
+        "unit": "Index",
+        "confidence": 0.95
+      },
+      "population": {
+        "primary_source": "Census Population Estimates",
+        "backup_sources": [
+          "Census ACS (B01001_001E)"
+        ],
+        "frequency": "Annual",
+        "unit": "Count",
+        "confidence": 0.95
+      },
+      "employment": {
+        "primary_source": "BLS QCEW",
+        "backup_sources": [
+          "BEA Regional (LineCode 10)",
+          "FRED API (PAYEMS)"
+        ],
+        "frequency": "Monthly/Quarterly",
+        "unit": "Count",
+        "confidence": 0.92
+      },
+      "housing_costs": {
+        "primary_source": "Census ACS (B25064_001E)",
+        "backup_sources": [
+          "Numbeo Rent Index"
+        ],
+        "frequency": "Annual",
+        "unit": "USD",
+        "confidence": 0.88
+      },
+      "education_level": {
+        "primary_source": "Census ACS (B15003 series)",
+        "backup_sources": [
+          "NCES"
+        ],
+        "frequency": "Annual",
+        "unit": "Percent/Count",
+        "confidence": 0.9
+      },
+      "poverty_rate": {
+        "primary_source": "Census ACS (B17001 series)",
+        "backup_sources": [
+          "Census SAIPE"
+        ],
+        "frequency": "Annual",
+        "unit": "Percent",
+        "confidence": 0.9
+      }
+    }
+  },
+  "synthetic_estimation_methodology": {
+    "description": "Methods for estimating missing data when primary and backup sources are unavailable",
+    "interpolation_methods": {
+      "linear_interpolation": {
+        "description": "Linear interpolation between known data points",
+        "when_to_use": "When data is missing between two known values",
+        "formula": "y = y1 + (x - x1) * (y2 - y1) / (x2 - x1)",
+        "confidence": 0.7,
+        "example": "Estimating 2022 value when 2021 and 2023 are known"
+      },
+      "cubic_spline": {
+        "description": "Smooth curve fitting through known points",
+        "when_to_use": "When trend should be smooth, not linear",
+        "confidence": 0.65,
+        "example": "Interpolating quarterly GDP data"
+      }
+    },
+    "extrapolation_methods": {
+      "linear_trend": {
+        "description": "Extend linear trend from known data",
+        "when_to_use": "Forecasting one period ahead",
+        "formula": "y_t+1 = y_t + (y_t - y_t-1)",
+        "confidence": 0.6,
+        "limitations": "Assumes constant growth rate"
+      },
+      "moving_average": {
+        "description": "Use average of recent periods",
+        "when_to_use": "Stable series without strong trends",
+        "formula": "y_t = average(y_t-1, y_t-2, ..., y_t-n)",
+        "confidence": 0.55
+      }
+    },
+    "regional_estimation": {
+      "description": "Estimate for missing region using similar regions",
+      "methods": {
+        "peer_group_average": {
+          "description": "Average of demographically/economically similar regions",
+          "confidence": 0.65,
+          "criteria": [
+            "Population size",
+            "Industry composition",
+            "Geographic proximity"
+          ]
+        },
+        "ratio_method": {
+          "description": "Apply known ratio from similar region",
+          "formula": "y_missing = y_known * (x_missing / x_known)",
+          "confidence": 0.6,
+          "example": "Using state's ratio of income to national average"
+        }
+      }
+    },
+    "confidence_adjustment": {
+      "description": "Reduce confidence based on estimation method used",
+      "rules": [
+        {
+          "method": "Linear interpolation",
+          "base_confidence": 0.7,
+          "gap_penalty": -0.05
+        },
+        {
+          "method": "Extrapolation (1 period)",
+          "base_confidence": 0.6,
+          "gap_penalty": -0.1
+        },
+        {
+          "method": "Extrapolation (2+ periods)",
+          "base_confidence": 0.5,
+          "gap_penalty": -0.15
+        },
+        {
+          "method": "Peer average",
+          "base_confidence": 0.65,
+          "gap_penalty": -0.1
+        },
+        {
+          "method": "Ratio method",
+          "base_confidence": 0.6,
+          "gap_penalty": -0.1
+        }
+      ]
+    },
+    "documentation_requirements": {
+      "required_fields": [
+        "estimation_method",
+        "source_data_used",
+        "confidence_level",
+        "assumptions_made",
+        "timestamp",
+        "estimated_by"
+      ],
+      "example": {
+        "value": 52340,
+        "unit": "USD",
+        "is_estimated": true,
+        "estimation_method": "linear_interpolation",
+        "source_data": [
+          "2021: 51200",
+          "2023: 53480"
+        ],
+        "confidence": 0.7,
+        "assumptions": "Linear growth between known points",
+        "timestamp": "2025-01-21T00:00:00Z",
+        "estimated_by": "Alpha-10 Gap Filler"
+      }
+    }
+  },
+  "sample_filled_data": {
+    "example_1": {
+      "indicator": "median_household_income",
+      "region": "Example County, State",
+      "year": 2022,
+      "value": 65432,
+      "unit": "USD",
+      "status": "filled",
+      "fill_source": {
+        "api": "Census ACS",
+        "endpoint": "https://api.census.gov/data/2022/acs/acs5",
+        "variable": "B19013_001E",
+        "tier": 1
+      },
+      "confidence": 0.95,
+      "flags": [
+        "primary_source"
+      ]
+    },
+    "example_2": {
+      "indicator": "unemployment_rate",
+      "region": "Example State",
+      "year": 2024,
+      "month": 6,
+      "value": 4.2,
+      "unit": "percent",
+      "status": "filled",
+      "fill_source": {
+        "api": "FRED",
+        "series_id": "UNRATE",
+        "tier": 1
+      },
+      "confidence": 0.95,
+      "flags": [
+        "primary_source"
+      ]
+    },
+    "example_3": {
+      "indicator": "cost_of_living_index",
+      "region": "Example City",
+      "year": 2024,
+      "value": 108.5,
+      "unit": "index (NY=100)",
+      "status": "filled",
+      "fill_source": {
+        "api": "Numbeo",
+        "method": "web_scraping",
+        "tier": 3
+      },
+      "confidence": 0.75,
+      "flags": [
+        "private_source",
+        "crowdsourced"
+      ]
+    },
+    "example_4": {
+      "indicator": "median_home_value",
+      "region": "Example County, State",
+      "year": 2023,
+      "value": 342500,
+      "unit": "USD",
+      "status": "estimated",
+      "estimation_method": "linear_interpolation",
+      "source_data": [
+        {
+          "year": 2022,
+          "value": 325000,
+          "source": "Census ACS"
+        },
+        {
+          "year": 2024,
+          "value": 360000,
+          "source": "Census ACS"
+        }
+      ],
+      "confidence": 0.7,
+      "flags": [
+        "synthetic_estimate",
+        "interpolated"
+      ]
+    },
+    "example_5": {
+      "indicator": "employment_by_industry",
+      "region": "Example MSA",
+      "year": 2023,
+      "industry": "Technology",
+      "value": 45200,
+      "unit": "count",
+      "status": "estimated",
+      "estimation_method": "peer_group_average",
+      "peer_regions": [
+        "Similar MSA 1",
+        "Similar MSA 2",
+        "Similar MSA 3"
+      ],
+      "peer_average": 44800,
+      "confidence": 0.65,
+      "flags": [
+        "synthetic_estimate",
+        "peer_based"
+      ]
+    }
+  },
+  "api_quick_reference": {
+    "census_acs": {
+      "sample_request": "https://api.census.gov/data/2022/acs/acs5?get=B19013_001E,B25077_001E&for=county:*&in=state:*&key=YOUR_KEY",
+      "python_example": "\nimport requests\n\nurl = \"https://api.census.gov/data/2022/acs/acs5\"\nparams = {\n    \"get\": \"B19013_001E,B25077_001E\",\n    \"for\": \"county:*\",\n    \"in\": \"state:06\",  # California\n    \"key\": \"YOUR_API_KEY\"\n}\nresponse = requests.get(url, params=params)\ndata = response.json()\n"
+    },
+    "fred": {
+      "sample_request": "https://api.stlouisfed.org/fred/series/observations?series_id=UNRATE&api_key=YOUR_KEY&file_type=json",
+      "python_example": "\nimport requests\n\nurl = \"https://api.stlouisfed.org/fred/series/observations\"\nparams = {\n    \"series_id\": \"UNRATE\",\n    \"api_key\": \"YOUR_API_KEY\",\n    \"file_type\": \"json\",\n    \"observation_start\": \"2020-01-01\"\n}\nresponse = requests.get(url, params=params)\ndata = response.json()\n"
+    },
+    "bea": {
+      "sample_request": "https://apps.bea.gov/api/data/?UserID=YOUR_KEY&method=GetData&DataSetName=Regional&TableName=CAINC1&LineCode=3&GeoFIPS=06000&Year=2022",
+      "python_example": "\nimport requests\n\nurl = \"https://apps.bea.gov/api/data/\"\nparams = {\n    \"UserID\": \"YOUR_API_KEY\",\n    \"method\": \"GetData\",\n    \"DataSetName\": \"Regional\",\n    \"TableName\": \"CAINC1\",\n    \"LineCode\": \"3\",\n    \"GeoFIPS\": \"06000\",  # California\n    \"Year\": \"2022\"\n}\nresponse = requests.get(url, params=params)\ndata = response.json()\n"
+    }
+  },
+  "monitoring_checklist": {
+    "daily_checks": [
+      "Verify API endpoint availability",
+      "Check rate limit status",
+      "Monitor data freshness timestamps"
+    ],
+    "weekly_checks": [
+      "Review data coverage gaps",
+      "Validate confidence level assignments",
+      "Update API key expiration dates"
+    ],
+    "monthly_checks": [
+      "Reassess source priority rankings",
+      "Document new API capabilities",
+      "Review estimation accuracy"
+    ],
+    "alert_conditions": [
+      "API endpoint returns error for > 1 hour",
+      "Data timestamp > 30 days old",
+      "Confidence level < 0.60 for critical indicators",
+      "Rate limit exceeded"
+    ]
+  }
+}

@@ -1,0 +1,138 @@
+# Artillery API Stress Test Configuration
+# Target: API endpoint stress testing
+#
+# Performance Targets:
+# - API response time < 500ms (p95)
+# - Error rate < 0.1%
+# - Throughput: 3000+ requests/second
+
+config:
+  target: "https://api.rankings.example.com"
+  phases:
+    # Phase 1: Baseline - establish normal performance
+    - duration: 60
+      arrivalRate: 10
+      name: "Baseline"
+    
+    # Phase 2: Stress test - 1000 req/s
+    - duration: 120
+      arrivalRate: 10
+      rampTo: 100
+      name: "Stress ramp to 1000 req/s"
+    
+    # Phase 3: Sustained stress - 1000 req/s
+    - duration: 300
+      arrivalRate: 100
+      name: "Sustained 1000 req/s"
+    
+    # Phase 4: High stress - 2000 req/s
+    - duration: 180
+      arrivalRate: 100
+      rampTo: 200
+      name: "High stress 2000 req/s"
+    
+    # Phase 5: Peak stress - 3000 req/s
+    - duration: 180
+      arrivalRate: 200
+      rampTo: 300
+      name: "Peak stress 3000 req/s"
+    
+    # Phase 6: Spike test - sudden 5000 req/s
+    - duration: 60
+      arrivalRate: 500
+      name: "Spike 5000 req/s"
+    
+    # Phase 7: Recovery
+    - duration: 120
+      arrivalRate: 500
+      rampTo: 50
+      name: "Recovery"
+    
+    # Phase 8: Cool down
+    - duration: 60
+      arrivalRate: 50
+      rampTo: 10
+      name: "Cool down"
+
+  defaults:
+    headers:
+      Accept: "application/json"
+      Content-Type: "application/json"
+
+  plugins:
+    ensure:
+      thresholds:
+        - http.response_time.p95: 500
+        - http.response_time.p99: 1000
+        - http.requests: 100000
+      conditions:
+        - expression: http.response_time.p95 < 500
+          strict: true
+        - expression: http.response_time.p99 < 1000
+          strict: false
+
+  processor: "./functions.js"
+
+scenarios:
+  # Fast endpoint - health check
+  - name: "Health Check"
+    weight: 20
+    flow:
+      - get:
+          url: "/health"
+          expect:
+            - statusCode: 200
+
+  # Fast endpoint - rankings list
+  - name: "Get Rankings List"
+    weight: 30
+    flow:
+      - get:
+          url: "/v1/rankings?limit=50"
+          expect:
+            - statusCode: 200
+            - responseTime: 500
+
+  # Medium endpoint - university detail
+  - name: "Get University Detail"
+    weight: 25
+    flow:
+      - function: "getRandomUniversity"
+      - get:
+          url: "/v1/rankings/university/{{ university_id }}"
+          expect:
+            - statusCode: 200
+            - responseTime: 500
+
+  # Medium endpoint - subject rankings
+  - name: "Get Subject Rankings"
+    weight: 15
+    flow:
+      - function: "getRandomSubject"
+      - get:
+          url: "/v1/rankings/subject/{{ subject_id }}"
+          expect:
+            - statusCode: 200
+            - responseTime: 500
+
+  # Slow endpoint - search
+  - name: "Search"
+    weight: 8
+    flow:
+      - function: "generateSearchTerm"
+      - get:
+          url: "/v1/rankings/search?q={{ searchTerm }}"
+          expect:
+            - statusCode: 200
+            - responseTime: 1000
+
+  # Slow endpoint - compare
+  - name: "Compare"
+    weight: 2
+    flow:
+      - function: "generateComparisonPair"
+      - get:
+          url: "/v1/rankings/compare?unis={{ uni1 }},{{ uni2 }}"
+          expect:
+            - statusCode: 200
+            - responseTime: 1000

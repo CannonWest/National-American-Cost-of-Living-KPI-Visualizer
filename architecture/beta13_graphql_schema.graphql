@@ -1,0 +1,961 @@
+# ============================================================================
+# Cost of Living Platform - GraphQL Schema
+# Version: 1.0.0
+# Description: Complete GraphQL schema for state-level cost of living data
+# ============================================================================
+
+# ============================================================================
+# SCALARS
+# ============================================================================
+"Custom Date scalar for ISO 8601 dates"
+scalar Date
+
+"Custom DateTime scalar for ISO 8601 timestamps"
+scalar DateTime
+
+"Custom JSON scalar for flexible data structures"
+scalar JSON
+
+"Cursor type for pagination"
+scalar Cursor
+
+# ============================================================================
+# ENUMS
+# ============================================================================
+"Geographic regions of the United States"
+enum Region {
+  NORTHEAST
+  SOUTHEAST
+  MIDWEST
+  SOUTHWEST
+  WEST
+  PACIFIC
+  MOUNTAIN
+}
+
+"Political leaning classifications"
+enum PoliticalLeaning {
+  STRONG_DEMOCRAT
+  LEAN_DEMOCRAT
+  SWING
+  LEAN_REPUBLICAN
+  STRONG_REPUBLICAN
+}
+
+"Indicator categories"
+enum IndicatorCategory {
+  COST
+  INCOME
+  HOUSING
+  TAXES
+  HEALTHCARE
+  EDUCATION
+  EMPLOYMENT
+  QUALITY_OF_LIFE
+}
+
+"Data update frequencies"
+enum UpdateFrequency {
+  DAILY
+  WEEKLY
+  MONTHLY
+  QUARTERLY
+  ANNUAL
+}
+
+"Sort order for queries"
+enum SortOrder {
+  ASC
+  DESC
+}
+
+"State sort fields"
+enum StateSortField {
+  NAME
+  POPULATION
+  COST_INDEX
+  MEDIAN_INCOME
+  QUALITY_OF_LIFE
+}
+
+"Indicator types for ranking"
+enum IndicatorType {
+  COST_INDEX
+  MEDIAN_INCOME
+  UNEMPLOYMENT_RATE
+  HOUSING_AFFORDABILITY
+  QUALITY_OF_LIFE
+  EDUCATION_INDEX
+  HEALTHCARE_INDEX
+  TAX_BURDEN
+}
+
+"Time granularity for trends"
+enum Granularity {
+  YEARLY
+  QUARTERLY
+  MONTHLY
+}
+
+"Aggregation methods"
+enum AggregationMethod {
+  NONE
+  AVERAGE
+  WEIGHTED_AVERAGE
+}
+
+"Trend directions"
+enum TrendDirection {
+  INCREASING
+  DECREASING
+  STABLE
+  VOLATILE
+}
+
+# ============================================================================
+# INTERFACES
+# ============================================================================
+"Base interface for all entities with ID"
+interface Node {
+  id: ID!
+}
+
+"Interface for timestamped entities"
+interface Timestamped {
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+# ============================================================================
+# TYPES - Core Entities
+# ============================================================================
+"Represents a US State with basic information"
+type State implements Node & Timestamped {
+  id: ID!
+  "State abbreviation (e.g., CA, TX)"
+  abbreviation: String!
+  "Full state name"
+  name: String!
+  "FIPS code"
+  fipsCode: String
+  "Geographic region"
+  region: Region!
+  "Census division"
+  division: String
+  "Total population"
+  population: Int!
+  "Population per square mile"
+  populationDensity: Float
+  "Median age"
+  medianAge: Float
+  
+  # Cost & Economic Indicators
+  "Overall cost of living index"
+  costIndex: Float
+  "National rank by cost (1=highest)"
+  costRank: Int
+  "Median household income"
+  medianIncome: Int
+  "National rank by income"
+  incomeRank: Int
+  "Unemployment rate percentage"
+  unemploymentRate: Float
+  "Quality of life score (0-10)"
+  qualityOfLifeScore: Float
+  "Political leaning"
+  politicalLeaning: PoliticalLeaning
+  
+  # Relationships
+  "ML cluster membership"
+  cluster: Cluster
+  "Cluster ID"
+  clusterId: String
+  "Detailed indicators"
+  indicators: StateIndicators
+  "Historical data"
+  history(years: Int = 5): [HistoricalDataPoint!]
+  "Similar states within cluster"
+  similarStates(limit: Int = 5): [SimilarState!]
+  
+  # Timestamped interface
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+"Collection of state-level indicators"
+type StateIndicators {
+  "Housing market indicators"
+  housing: HousingIndicators
+  "Tax-related indicators"
+  taxes: TaxIndicators
+  "Healthcare indicators"
+  healthcare: HealthcareIndicators
+  "Education indicators"
+  education: EducationIndicators
+  "Employment indicators"
+  employment: EmploymentIndicators
+}
+
+"Housing market indicators"
+type HousingIndicators {
+  "Median home price"
+  medianHomePrice: Int
+  "Median monthly rent"
+  medianRent: Int
+  "Price to income ratio"
+  priceToIncomeRatio: Float
+  "Housing affordability index"
+  affordabilityIndex: Float
+  "Homeownership rate"
+  homeownershipRate: Float
+  "Housing cost burden percentage"
+  housingCostBurden: Float
+}
+
+"Tax-related indicators"
+type TaxIndicators {
+  "State income tax rate"
+  stateTaxRate: Float
+  "Property tax rate"
+  propertyTaxRate: Float
+  "Sales tax rate"
+  salesTaxRate: Float
+  "Overall tax burden percentage"
+  overallTaxBurden: Float
+  "Tax friendliness score"
+  taxFriendlinessScore: Float
+}
+
+"Healthcare indicators"
+type HealthcareIndicators {
+  "Healthcare cost index"
+  healthcareIndex: Float
+  "Uninsured rate percentage"
+  uninsuredRate: Float
+  "Physicians per 100k population"
+  physiciansPer100k: Int
+  "Hospital beds per 100k"
+  hospitalBedsPer100k: Int
+  "Life expectancy"
+  lifeExpectancy: Float
+}
+
+"Education indicators"
+type EducationIndicators {
+  "High school graduation rate"
+  highSchoolGraduationRate: Float
+  "Bachelor's degree attainment rate"
+  bachelorsDegreeRate: Float
+  "Average SAT/ACT test scores"
+  avgTestScores: Int
+  "Student-teacher ratio"
+  studentTeacherRatio: Float
+  "Education quality index"
+  educationQualityIndex: Float
+}
+
+"Employment indicators"
+type EmploymentIndicators {
+  "Labor force participation rate"
+  laborForceParticipation: Float
+  "Job growth rate"
+  jobGrowthRate: Float
+  "Median hourly wage"
+  medianHourlyWage: Float
+  "Major industries"
+  majorIndustries: [String!]
+}
+
+"Historical data point for a state"
+type HistoricalDataPoint {
+  "Year of data"
+  year: Int!
+  "Cost index value"
+  costIndex: Float
+  "Median income value"
+  medianIncome: Int
+  "Population"
+  population: Int
+  "Unemployment rate"
+  unemploymentRate: Float
+}
+
+"Represents an economic or demographic indicator"
+type Indicator implements Node & Timestamped {
+  id: ID!
+  "Indicator identifier"
+  indicatorId: String!
+  "Human-readable name"
+  name: String!
+  "Category"
+  category: IndicatorCategory!
+  "Detailed description"
+  description: String
+  "Unit of measurement"
+  unit: String
+  "Data source"
+  source: String
+  "Update frequency"
+  updateFrequency: UpdateFrequency
+  "Minimum value across states"
+  minValue: Float
+  "Maximum value across states"
+  maxValue: Float
+  "National average"
+  nationalAverage: Float
+  "States ranked by this indicator"
+  rankings(
+    limit: Int = 10
+    order: SortOrder = DESC
+    region: Region
+  ): [IndicatorRanking!]
+  "Timestamped interface"
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+"Ranking entry for an indicator"
+type IndicatorRanking {
+  "Rank position (1 = highest/lowest depending on order)"
+  rank: Int!
+  "State"
+  state: State!
+  "Indicator value"
+  value: Float!
+  "Percentile (0-100)"
+  percentile: Int
+  "Year-over-year change"
+  change1yr: Float
+}
+
+"ML-generated cluster of similar states"
+type Cluster implements Node & Timestamped {
+  id: ID!
+  "Cluster identifier"
+  clusterId: String!
+  "Human-readable name"
+  name: String!
+  "Detailed description"
+  description: String
+  "Number of member states"
+  memberCount: Int!
+  "Cluster centroid values"
+  centroid: JSON
+  "Key characteristics"
+  characteristics: [String!]
+  "Member states"
+  states: [State!]
+  "Find similar states to a reference state"
+  similarStates(
+    stateId: String!
+    limit: Int = 5
+    includeDistance: Boolean = true
+  ): [SimilarState!]
+  "Timestamped interface"
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+"Similar state with similarity metrics"
+type SimilarState {
+  "State"
+  state: State!
+  "Similarity score (0-1)"
+  similarityScore: Float!
+  "Euclidean distance in feature space"
+  distance: Float
+  "Common factors contributing to similarity"
+  commonFactors: [String!]
+}
+
+"State comparison result"
+type StateComparison {
+  "States being compared"
+  states: [StateComparisonEntry!]!
+  "Summary insights"
+  summary: ComparisonSummary!
+  "Indicators compared"
+  indicators: [String!]
+}
+
+"Individual state in comparison"
+type StateComparisonEntry {
+  "State"
+  state: State!
+  "Scores for each indicator"
+  scores: [IndicatorScore!]!
+}
+
+"Score for a specific indicator"
+type IndicatorScore {
+  "Indicator"
+  indicator: Indicator!
+  "Raw value"
+  value: Float!
+  "Percentile (0-100)"
+  percentile: Int
+  "Normalized score (0-100)"
+  normalized: Int
+}
+
+"Comparison summary insights"
+type ComparisonSummary {
+  "Best value state"
+  bestValue: State
+  "Highest income state"
+  highestIncome: State
+  "Best quality of life state"
+  bestQualityOfLife: State
+  "Most affordable state"
+  mostAffordable: State
+  "Fastest growing state"
+  fastestGrowing: State
+  "Custom insights"
+  insights: [String!]
+}
+
+"Time series data point"
+type TrendDataPoint {
+  "Time period"
+  period: String!
+  "Value"
+  value: Float!
+  "Percentage change from previous period"
+  changePct: Float
+}
+
+"Time series for a state-indicator combination"
+type TimeSeries {
+  "State"
+  state: State!
+  "Indicator"
+  indicator: Indicator!
+  "Data points"
+  dataPoints: [TrendDataPoint!]!
+}
+
+"Trends response"
+type TrendsResult {
+  "States in query"
+  states: [State!]!
+  "Indicators in query"
+  indicators: [Indicator!]!
+  "Time range"
+  timeRange: TimeRange!
+  "Time series data"
+  series: [TimeSeries!]!
+  "Summary statistics"
+  summary: TrendSummary!
+}
+
+"Time range specification"
+type TimeRange {
+  "Start year"
+  start: Int!
+  "End year"
+  end: Int!
+  "Data granularity"
+  granularity: Granularity!
+}
+
+"Trend summary statistics"
+type TrendSummary {
+  "Overall percentage change"
+  overallChangePct: Float
+  "Compound annual growth rate"
+  cagr: Float
+  "Volatility measure"
+  volatility: Float
+  "Trend direction"
+  trend: TrendDirection
+}
+
+# ============================================================================
+# INPUT TYPES
+# ============================================================================
+"Input for filtering states"
+input StateFilter {
+  "Filter by region"
+  region: Region
+  "Filter by minimum population"
+  minPopulation: Int
+  "Filter by maximum population"
+  maxPopulation: Int
+  "Filter by political leaning"
+  politicalLeaning: PoliticalLeaning
+  "Filter by cluster ID"
+  clusterId: String
+  "Filter by cost index range"
+  costIndexRange: FloatRange
+  "Filter by median income range"
+  medianIncomeRange: IntRange
+}
+
+"Float range input"
+input FloatRange {
+  min: Float
+  max: Float
+}
+
+"Integer range input"
+input IntRange {
+  min: Int
+  max: Int
+}
+
+"Sort input"
+input SortInput {
+  "Field to sort by"
+  field: StateSortField!
+  "Sort direction"
+  order: SortOrder = ASC
+}
+
+"Input for state comparison"
+input CompareInput {
+  "State abbreviations to compare (2-10)"
+  states: [String!]!
+  "Specific indicators to compare"
+  indicators: [String!]
+  "Return normalized scores"
+  normalize: Boolean = true
+}
+
+"Input for trend queries"
+input TrendsInput {
+  "State abbreviations"
+  states: [String!]!
+  "Indicator IDs"
+  indicators: [String!]!
+  "Start year"
+  start: Int!
+  "End year"
+  end: Int!
+  "Data granularity"
+  granularity: Granularity = YEARLY
+  "Aggregation method"
+  aggregation: AggregationMethod = NONE
+}
+
+# ============================================================================
+# PAGINATION TYPES
+# ============================================================================
+"Page info for cursor-based pagination"
+type PageInfo {
+  "Has next page"
+  hasNextPage: Boolean!
+  "Has previous page"
+  hasPreviousPage: Boolean!
+  "Start cursor"
+  startCursor: Cursor
+  "End cursor"
+  endCursor: Cursor
+  "Total count (if available)"
+  totalCount: Int
+}
+
+"Edge type for paginated results"
+type StateEdge {
+  "Cursor for this edge"
+  cursor: Cursor!
+  "Node"
+  node: State!
+}
+
+"Paginated states connection"
+type StateConnection {
+  "Edges"
+  edges: [StateEdge!]!
+  "Page info"
+  pageInfo: PageInfo!
+}
+
+"Edge type for indicators"
+type IndicatorEdge {
+  cursor: Cursor!
+  node: Indicator!
+}
+
+"Paginated indicators connection"
+type IndicatorConnection {
+  edges: [IndicatorEdge!]!
+  pageInfo: PageInfo!
+}
+
+"Edge type for clusters"
+type ClusterEdge {
+  cursor: Cursor!
+  node: Cluster!
+}
+
+"Paginated clusters connection"
+type ClusterConnection {
+  edges: [ClusterEdge!]!
+  pageInfo: PageInfo!
+}
+
+# ============================================================================
+# UNION TYPES
+# ============================================================================
+"Search result union"
+union SearchResult = State | Indicator | Cluster
+
+# ============================================================================
+# QUERIES
+# ============================================================================
+type Query {
+  # -------------------------------------------------------------------------
+  # State Queries
+  # -------------------------------------------------------------------------
+  "Get a single state by abbreviation"
+  state(
+    "State abbreviation (e.g., CA, TX)"
+    abbreviation: String!
+    "Include historical data"
+    includeHistory: Boolean = false
+    "Number of years of history"
+    historyYears: Int = 5
+  ): State
+  
+  "Get multiple states by abbreviations"
+  statesByAbbreviations(
+    abbreviations: [String!]!
+  ): [State!]
+  
+  "List all states with filtering and pagination"
+  states(
+    "Filter criteria"
+    filter: StateFilter
+    "Sort configuration"
+    sort: SortInput
+    "Number of results (max 100)"
+    first: Int = 20
+    "Cursor for pagination"
+    after: Cursor
+    "Include total count"
+    includeTotalCount: Boolean = false
+  ): StateConnection!
+  
+  "Compare multiple states"
+  compareStates(
+    input: CompareInput!
+  ): StateComparison!
+  
+  "Find states similar to a reference state"
+  similarStates(
+    "Reference state abbreviation"
+    stateId: String!
+    "Number of results"
+    limit: Int = 5
+    "Include distance metric"
+    includeDistance: Boolean = true
+  ): [SimilarState!]
+  
+  # -------------------------------------------------------------------------
+  # Indicator Queries
+  # -------------------------------------------------------------------------
+  "Get a single indicator by ID"
+  indicator(
+    id: String!
+  ): Indicator
+  
+  "List all indicators"
+  indicators(
+    "Filter by category"
+    category: IndicatorCategory
+    "Number of results"
+    first: Int = 50
+    "Cursor for pagination"
+    after: Cursor
+  ): IndicatorConnection!
+  
+  "Get ranked list for a specific indicator"
+  indicatorRankings(
+    "Indicator type"
+    type: IndicatorType!
+    "Number of results"
+    limit: Int = 10
+    "Sort order"
+    order: SortOrder = DESC
+    "Filter by region"
+    region: Region
+    "Include percentile"
+    includePercentile: Boolean = true
+  ): [IndicatorRanking!]
+  
+  # -------------------------------------------------------------------------
+  # Cluster Queries
+  # -------------------------------------------------------------------------
+  "Get a single cluster by ID"
+  cluster(
+    id: String!
+    "Include member states"
+    includeStates: Boolean = true
+  ): Cluster
+  
+  "List all clusters"
+  clusters(
+    "Include statistics"
+    includeStats: Boolean = true
+    "Include member states"
+    includeStates: Boolean = false
+    "Number of results"
+    first: Int = 20
+    "Cursor for pagination"
+    after: Cursor
+  ): ClusterConnection!
+  
+  "Get cluster for a specific state"
+  clusterForState(
+    stateId: String!
+  ): Cluster
+  
+  # -------------------------------------------------------------------------
+  # Timeline Queries
+  # -------------------------------------------------------------------------
+  "Get time series trends"
+  trends(
+    input: TrendsInput!
+  ): TrendsResult!
+  
+  "Get trend for a single state-indicator"
+  stateTrend(
+    "State abbreviation"
+    stateId: String!
+    "Indicator ID"
+    indicatorId: String!
+    "Start year"
+    start: Int!
+    "End year"
+    end: Int!
+    "Granularity"
+    granularity: Granularity = YEARLY
+  ): TimeSeries
+  
+  # -------------------------------------------------------------------------
+  # Search
+  # -------------------------------------------------------------------------
+  "Search across all entities"
+  search(
+    "Search query"
+    query: String!
+    "Limit results"
+    limit: Int = 10
+    "Filter by types"
+    types: [SearchableType!]
+  ): [SearchResult!]
+  
+  # -------------------------------------------------------------------------
+  # Meta
+  # -------------------------------------------------------------------------
+  "API version and metadata"
+  apiInfo: ApiInfo!
+}
+
+"Searchable entity types"
+enum SearchableType {
+  STATE
+  INDICATOR
+  CLUSTER
+}
+
+"API metadata"
+type ApiInfo {
+  "API version"
+  version: String!
+  "Schema version"
+  schemaVersion: String!
+  "Release date"
+  releaseDate: Date
+  "Available regions"
+  regions: [Region!]!
+  "Available indicator categories"
+  indicatorCategories: [IndicatorCategory!]!
+  "Rate limit information"
+  rateLimit: RateLimitInfo
+}
+
+"Rate limit information"
+type RateLimitInfo {
+  "Maximum requests per hour"
+  limit: Int!
+  "Remaining requests"
+  remaining: Int!
+  "Reset timestamp"
+  resetAt: DateTime!
+}
+
+# ============================================================================
+# MUTATIONS
+# ============================================================================
+type Mutation {
+  # Note: This is primarily a read-only API
+  # Mutations are provided for admin/synchronization purposes
+  
+  "Refresh cached data for a state (admin only)"
+  refreshStateData(
+    stateId: String!
+  ): RefreshResult!
+  
+  "Trigger ML cluster regeneration (admin only)"
+  regenerateClusters: ClusterRegenerationResult!
+  
+  "Report data anomaly (authenticated users)"
+  reportAnomaly(
+    input: AnomalyReportInput!
+  ): AnomalyReportResult!
+}
+
+"Refresh operation result"
+type RefreshResult {
+  "Success status"
+  success: Boolean!
+  "State affected"
+  state: State
+  "Timestamp"
+  timestamp: DateTime!
+  "Message"
+  message: String
+}
+
+"Cluster regeneration result"
+type ClusterRegenerationResult {
+  "Success status"
+  success: Boolean!
+  "Number of clusters generated"
+  clusterCount: Int
+  "Clusters"
+  clusters: [Cluster!]
+  "Timestamp"
+  timestamp: DateTime!
+}
+
+"Anomaly report input"
+input AnomalyReportInput {
+  "Entity type"
+  entityType: String!
+  "Entity ID"
+  entityId: String!
+  "Field with anomaly"
+  field: String!
+  "Reported value"
+  reportedValue: Float!
+  "Expected value (if known)"
+  expectedValue: Float
+  "Description"
+  description: String
+  "Reporter contact"
+  contactEmail: String
+}
+
+"Anomaly report result"
+type AnomalyReportResult {
+  "Report ID"
+  reportId: ID!
+  "Success status"
+  success: Boolean!
+  "Message"
+  message: String
+  "Timestamp"
+  timestamp: DateTime!
+}
+
+# ============================================================================
+# SUBSCRIPTIONS (for real-time updates)
+# ============================================================================
+type Subscription {
+  "Subscribe to state data updates"
+  stateUpdated(
+    "State abbreviation to watch"
+    stateId: String
+  ): StateUpdate!
+  
+  "Subscribe to new cluster generation"
+  clustersUpdated: ClusterUpdate!
+  
+  "Subscribe to indicator updates"
+  indicatorUpdated(
+    "Indicator ID to watch"
+    indicatorId: String
+  ): IndicatorUpdate!
+}
+
+"State update payload"
+type StateUpdate {
+  "Updated state"
+  state: State!
+  "Fields that changed"
+  changedFields: [String!]!
+  "Update timestamp"
+  timestamp: DateTime!
+}
+
+"Cluster update payload"
+type ClusterUpdate {
+  "Event type"
+  eventType: ClusterEventType!
+  "Affected cluster"
+  cluster: Cluster
+  "Timestamp"
+  timestamp: DateTime!
+}
+
+"Cluster event types"
+enum ClusterEventType {
+  CREATED
+  UPDATED
+  REGENERATED
+}
+
+"Indicator update payload"
+type IndicatorUpdate {
+  "Updated indicator"
+  indicator: Indicator!
+  "States affected"
+  affectedStates: [State!]
+  "Timestamp"
+  timestamp: DateTime!
+}
+
+# ============================================================================
+# DIRECTIVES
+# ============================================================================
+"Cache control directive"
+directive @cacheControl(
+  maxAge: Int
+  scope: CacheScope
+) on FIELD_DEFINITION | OBJECT | INTERFACE
+
+"Cache scope"
+enum CacheScope {
+  PUBLIC
+  PRIVATE
+}
+
+"Rate limit directive"
+directive @rateLimit(
+  max: Int
+  window: String
+  message: String
+) on FIELD_DEFINITION
+
+"Auth directive"
+directive @auth(
+  requires: Role = USER
+) on FIELD_DEFINITION
+
+"User roles"
+enum Role {
+  USER
+  ADMIN
+  SYSTEM
+}
+
+# ============================================================================
+# SCHEMA DEFINITION
+# ============================================================================
+schema {
+  query: Query
+  mutation: Mutation
+  subscription: Subscription
+}

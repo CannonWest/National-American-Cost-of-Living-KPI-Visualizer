@@ -1,0 +1,150 @@
+# =============================================================================
+# GCP Cloud Run Service Configuration - Production Environment
+# =============================================================================
+# This file defines the Cloud Run service for the production environment.
+# Apply with: gcloud run services replace service-production.yaml
+# =============================================================================
+
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: bls-data-app-production
+  namespace: PROJECT_ID
+  annotations:
+    run.googleapis.com/ingress: internal-and-cloud-load-balancing
+    run.googleapis.com/execution-environment: gen2
+  labels:
+    environment: production
+    application: bls-data-app
+    managed-by: github-actions
+spec:
+  template:
+    metadata:
+      annotations:
+        # Scaling configuration - always have at least 1 instance
+        autoscaling.knative.dev/minScale: "1"
+        autoscaling.knative.dev/maxScale: "100"
+        
+        # Resource allocation
+        run.googleapis.com/cpu-throttling: "false"
+        run.googleapis.com/memory: "2Gi"
+        run.googleapis.com/cpu: "2"
+        
+        # Timeout settings
+        run.googleapis.com/timeout: "300s"
+        
+        # Service account
+        run.googleapis.com/service-account: bls-data-app-production@PROJECT_ID.iam.gserviceaccount.com
+        
+        # VPC connector for private database access
+        run.googleapis.com/vpc-access-connector: projects/PROJECT_ID/locations/REGION/connectors/bls-data-connector
+        run.googleapis.com/vpc-access-egress: private-ranges-only
+        
+        # Secrets
+        run.googleapis.com/secrets: |
+          DATABASE_URL=projects/PROJECT_ID/secrets/production-database-url:latest
+          BLS_API_KEY=projects/PROJECT_ID/secrets/bls-api-key:latest
+          REDIS_URL=projects/PROJECT_ID/secrets/production-redis-url:latest
+          JWT_SECRET=projects/PROJECT_ID/secrets/production-jwt-secret:latest
+          SENTRY_DSN=projects/PROJECT_ID/secrets/sentry-dsn:latest
+      
+      labels:
+        environment: production
+        application: bls-data-app
+    
+    spec:
+      containerConcurrency: 100
+      timeoutSeconds: 300
+      serviceAccountName: bls-data-app-production@PROJECT_ID.iam.gserviceaccount.com
+      
+      containers:
+        - image: REGION-docker.pkg.dev/PROJECT_ID/bls-data-app/production:latest
+          name: bls-data-app
+          ports:
+            - name: http1
+              containerPort: 3000
+          
+          env:
+            - name: NODE_ENV
+              value: "production"
+            - name: PORT
+              value: "3000"
+            - name: NEXT_TELEMETRY_DISABLED
+              value: "1"
+            - name: LOG_LEVEL
+              value: "warn"
+            - name: ENABLE_ANALYTICS
+              value: "true"
+            - name: CACHE_TTL
+              value: "3600"
+            
+            # Secrets from Secret Manager
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: production-database-url
+                  key: latest
+            - name: BLS_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: bls-api-key
+                  key: latest
+            - name: REDIS_URL
+              valueFrom:
+                secretKeyRef:
+                  name: production-redis-url
+                  key: latest
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: production-jwt-secret
+                  key: latest
+            - name: SENTRY_DSN
+              valueFrom:
+                secretKeyRef:
+                  name: sentry-dsn
+                  key: latest
+          
+          resources:
+            limits:
+              cpu: "2"
+              memory: "2Gi"
+            requests:
+              cpu: "1"
+              memory: "1Gi"
+          
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 0
+            periodSeconds: 1
+            timeoutSeconds: 5
+            failureThreshold: 60
+          
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 3000
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 3
+  
+  traffic:
+    # Blue/Green deployment - 100% to latest revision
+    - percent: 100
+      latestRevision: true
+    # For gradual rollout, can split traffic between revisions
+    # - percent: 90
+    #   revisionName: bls-data-app-production-XXXXX
+    # - percent: 10
+    #   revisionName: bls-data-app-production-YYYYY
+    #   tag: canary

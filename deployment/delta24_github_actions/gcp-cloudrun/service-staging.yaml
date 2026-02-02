@@ -1,0 +1,134 @@
+# =============================================================================
+# GCP Cloud Run Service Configuration - Staging Environment
+# =============================================================================
+# This file defines the Cloud Run service for the staging environment.
+# Apply with: gcloud run services replace service-staging.yaml
+# =============================================================================
+
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: bls-data-app-staging
+  namespace: PROJECT_ID
+  annotations:
+    run.googleapis.com/ingress: all
+    run.googleapis.com/execution-environment: gen2
+  labels:
+    environment: staging
+    application: bls-data-app
+    managed-by: github-actions
+spec:
+  template:
+    metadata:
+      annotations:
+        # Scaling configuration
+        autoscaling.knative.dev/minScale: "0"
+        autoscaling.knative.dev/maxScale: "5"
+        
+        # Resource allocation
+        run.googleapis.com/cpu-throttling: "true"
+        run.googleapis.com/memory: "1Gi"
+        run.googleapis.com/cpu: "1"
+        
+        # Timeout settings
+        run.googleapis.com/timeout: "300s"
+        
+        # Service account
+        run.googleapis.com/service-account: bls-data-app-staging@PROJECT_ID.iam.gserviceaccount.com
+        
+        # VPC connector (optional - for private database access)
+        # run.googleapis.com/vpc-access-connector: projects/PROJECT_ID/locations/REGION/connectors/CONNECTOR_NAME
+        
+        # Secrets
+        run.googleapis.com/secrets: |
+          DATABASE_URL=projects/PROJECT_ID/secrets/staging-database-url:latest
+          BLS_API_KEY=projects/PROJECT_ID/secrets/bls-api-key:latest
+          REDIS_URL=projects/PROJECT_ID/secrets/staging-redis-url:latest
+          JWT_SECRET=projects/PROJECT_ID/secrets/staging-jwt-secret:latest
+      
+      labels:
+        environment: staging
+        application: bls-data-app
+    
+    spec:
+      containerConcurrency: 80
+      timeoutSeconds: 300
+      serviceAccountName: bls-data-app-staging@PROJECT_ID.iam.gserviceaccount.com
+      
+      containers:
+        - image: REGION-docker.pkg.dev/PROJECT_ID/bls-data-app/staging:latest
+          name: bls-data-app
+          ports:
+            - name: http1
+              containerPort: 3000
+          
+          env:
+            - name: NODE_ENV
+              value: "staging"
+            - name: PORT
+              value: "3000"
+            - name: NEXT_TELEMETRY_DISABLED
+              value: "1"
+            - name: LOG_LEVEL
+              value: "info"
+            - name: ENABLE_ANALYTICS
+              value: "false"
+            
+            # Secrets from Secret Manager
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: staging-database-url
+                  key: latest
+            - name: BLS_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: bls-api-key
+                  key: latest
+            - name: REDIS_URL
+              valueFrom:
+                secretKeyRef:
+                  name: staging-redis-url
+                  key: latest
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: staging-jwt-secret
+                  key: latest
+          
+          resources:
+            limits:
+              cpu: "1"
+              memory: "1Gi"
+            requests:
+              cpu: "0.5"
+              memory: "512Mi"
+          
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 0
+            periodSeconds: 1
+            timeoutSeconds: 3
+            failureThreshold: 30
+          
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 3000
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3
+  
+  traffic:
+    - percent: 100
+      latestRevision: true

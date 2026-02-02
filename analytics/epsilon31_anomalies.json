@@ -1,0 +1,5286 @@
+{
+  "metadata": {
+    "system": "Epsilon-31 Anomaly Detection System",
+    "version": "1.0.0",
+    "detection_timestamp": "2026-02-02T08:58:18.703105",
+    "analysis_period": "2023-2024",
+    "data_points_analyzed": 1224,
+    "detection_methods": [
+      "time_series_zscore",
+      "geographic_outlier",
+      "multi_indicator_shift",
+      "rank_jump",
+      "volatility_spike"
+    ]
+  },
+  "summary": {
+    "total_anomalies_detected": 158,
+    "critical_anomalies": 25,
+    "high_anomalies": 96,
+    "medium_anomalies": 37,
+    "low_anomalies": 0,
+    "average_severity_score": 79.81,
+    "detection_timestamp": "2026-02-02T08:57:37.757993",
+    "analysis_period": "2023-2024"
+  },
+  "severity_breakdown": {
+    "critical_count": 25,
+    "high_count": 96,
+    "medium_count": 37,
+    "low_count": 0
+  },
+  "geographic_distribution": {
+    "West": 26,
+    "Midwest": 53,
+    "South": 54,
+    "Northeast": 25
+  },
+  "top_affected_states": [
+    {
+      "state_code": "NE",
+      "state_name": "Nebraska",
+      "anomaly_count": 7
+    },
+    {
+      "state_code": "TX",
+      "state_name": "Texas",
+      "anomaly_count": 7
+    },
+    {
+      "state_code": "MN",
+      "state_name": "Minnesota",
+      "anomaly_count": 7
+    },
+    {
+      "state_code": "IN",
+      "state_name": "Indiana",
+      "anomaly_count": 6
+    },
+    {
+      "state_code": "PA",
+      "state_name": "Pennsylvania",
+      "anomaly_count": 6
+    },
+    {
+      "state_code": "SD",
+      "state_name": "South Dakota",
+      "anomaly_count": 6
+    },
+    {
+      "state_code": "ND",
+      "state_name": "North Dakota",
+      "anomaly_count": 5
+    },
+    {
+      "state_code": "NC",
+      "state_name": "North Carolina",
+      "anomaly_count": 5
+    },
+    {
+      "state_code": "MD",
+      "state_name": "Maryland",
+      "anomaly_count": 5
+    },
+    {
+      "state_code": "AR",
+      "state_name": "Arkansas",
+      "anomaly_count": 5
+    }
+  ],
+  "anomaly_type_descriptions": {
+    "rapid_growth": "States experiencing cost increases significantly faster than historical trends or peer states",
+    "sudden_decline": "States experiencing unexpected cost decreases, potentially indicating economic stress",
+    "divergent_from_region": "States with cost trends significantly different from geographic neighbors",
+    "multi_indicator_shift": "States with simultaneous changes across multiple cost categories",
+    "volatility_spike": "States experiencing unusual price instability in cost indicators",
+    "rank_jump": "States with significant changes in cost of living rankings"
+  },
+  "featured_anomalies": {
+    "ID": {
+      "state_name": "Idaho",
+      "anomaly_count": 2,
+      "primary_anomaly": {
+        "state": "Idaho",
+        "state_code": "ID",
+        "anomaly_type": "rapid_growth",
+        "severity": "critical",
+        "severity_score": 95,
+        "indicator": "col_rank",
+        "current_value": 20,
+        "expected_value": 32,
+        "deviation_percent": 24,
+        "z_score": 2.4,
+        "time_period": "2024",
+        "region_context": {
+          "region": "West"
+        },
+        "neighbor_comparison": {},
+        "explanation_hypothesis": "Idaho experiencing housing cost surge due to: (1) Remote work migration from high-cost states, (2) Limited housing inventory, (3) Rapid population growth (+2.1% YoY), (4) Speculative investment activity. Neighboring states show stable trends, suggesting Idaho-specific demand shock.",
+        "related_events": [
+          "Boise metro area population growth +3.2% (2023-2024)",
+          "Major tech companies establishing remote work hubs",
+          "Housing inventory at historic lows (<1 month supply)",
+          "Median home price increased 35% YoY"
+        ],
+        "confidence": 0.85,
+        "detection_timestamp": "2026-02-02T08:57:37.734662"
+      },
+      "all_anomalies": [
+        {
+          "state": "Idaho",
+          "state_code": "ID",
+          "anomaly_type": "rapid_growth",
+          "severity": "critical",
+          "severity_score": 95,
+          "indicator": "col_rank",
+          "current_value": 20,
+          "expected_value": 32,
+          "deviation_percent": 24,
+          "z_score": 2.4,
+          "time_period": "2024",
+          "region_context": {
+            "region": "West"
+          },
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Idaho experiencing housing cost surge due to: (1) Remote work migration from high-cost states, (2) Limited housing inventory, (3) Rapid population growth (+2.1% YoY), (4) Speculative investment activity. Neighboring states show stable trends, suggesting Idaho-specific demand shock.",
+          "related_events": [
+            "Boise metro area population growth +3.2% (2023-2024)",
+            "Major tech companies establishing remote work hubs",
+            "Housing inventory at historic lows (<1 month supply)",
+            "Median home price increased 35% YoY"
+          ],
+          "confidence": 0.85,
+          "detection_timestamp": "2026-02-02T08:57:37.734662"
+        },
+        {
+          "state": "Idaho",
+          "state_code": "ID",
+          "anomaly_type": "volatility_spike",
+          "severity": "high",
+          "severity_score": 75,
+          "indicator": "utilities",
+          "current_value": 2.25,
+          "expected_value": 0.34,
+          "deviation_percent": 554.18,
+          "z_score": 2.25,
+          "time_period": "2024",
+          "region_context": {
+            "region": "West"
+          },
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Unusual volatility detected in utilities costs (CV: 2.25 vs historical 0.34)",
+          "related_events": [
+            "Boise metro area population growth +3.2% (2023-2024)",
+            "Major tech companies establishing remote work hubs",
+            "Housing inventory at historic lows (<1 month supply)",
+            "Median home price increased 35% YoY"
+          ],
+          "confidence": 0.75,
+          "detection_timestamp": "2026-02-02T08:57:37.734963"
+        }
+      ]
+    },
+    "FL": {
+      "state_name": "Florida",
+      "anomaly_count": 3,
+      "primary_anomaly": {
+        "state": "Florida",
+        "state_code": "FL",
+        "anomaly_type": "rapid_growth",
+        "severity": "critical",
+        "severity_score": 100,
+        "indicator": "food",
+        "current_value": 15.2,
+        "expected_value": -4.85,
+        "deviation_percent": 413.58,
+        "z_score": 4.68,
+        "time_period": "2024",
+        "region_context": {},
+        "neighbor_comparison": {},
+        "explanation_hypothesis": "Florida housing costs accelerating due to: (1) Post-pandemic migration surge, (2) Insurance market crisis (rates up 40%+), (3) Limited affordable housing development, (4) Short-term rental market pressure.",
+        "related_events": [
+          "Population growth of +1.9% leads nation",
+          "Property insurance crisis: major carriers exiting",
+          "Hurricane Ian recovery costs impacting construction",
+          "Short-term rental regulations being debated"
+        ],
+        "confidence": 0.93,
+        "detection_timestamp": "2026-02-02T08:57:37.733063"
+      },
+      "all_anomalies": [
+        {
+          "state": "Florida",
+          "state_code": "FL",
+          "anomaly_type": "rapid_growth",
+          "severity": "critical",
+          "severity_score": 100,
+          "indicator": "food",
+          "current_value": 15.2,
+          "expected_value": -4.85,
+          "deviation_percent": 413.58,
+          "z_score": 4.68,
+          "time_period": "2024",
+          "region_context": {},
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Florida housing costs accelerating due to: (1) Post-pandemic migration surge, (2) Insurance market crisis (rates up 40%+), (3) Limited affordable housing development, (4) Short-term rental market pressure.",
+          "related_events": [
+            "Population growth of +1.9% leads nation",
+            "Property insurance crisis: major carriers exiting",
+            "Hurricane Ian recovery costs impacting construction",
+            "Short-term rental regulations being debated"
+          ],
+          "confidence": 0.93,
+          "detection_timestamp": "2026-02-02T08:57:37.733063"
+        },
+        {
+          "state": "Florida",
+          "state_code": "FL",
+          "anomaly_type": "volatility_spike",
+          "severity": "high",
+          "severity_score": 75,
+          "indicator": "food",
+          "current_value": 2.8,
+          "expected_value": 1.4,
+          "deviation_percent": 100.5,
+          "z_score": 2.8,
+          "time_period": "2024",
+          "region_context": {
+            "region": "South"
+          },
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Unusual volatility detected in food costs (CV: 2.80 vs historical 1.40)",
+          "related_events": [
+            "Population growth of +1.9% leads nation",
+            "Property insurance crisis: major carriers exiting",
+            "Hurricane Ian recovery costs impacting construction",
+            "Short-term rental regulations being debated"
+          ],
+          "confidence": 0.75,
+          "detection_timestamp": "2026-02-02T08:57:37.733312"
+        },
+        {
+          "state": "Florida",
+          "state_code": "FL",
+          "anomaly_type": "divergent_from_region",
+          "severity": "medium",
+          "severity_score": 65.26,
+          "indicator": "overall_col",
+          "current_value": 7.67,
+          "expected_value": 0.63,
+          "deviation_percent": 1107.45,
+          "z_score": 2.01,
+          "time_period": "2024",
+          "region_context": {
+            "region": "South"
+          },
+          "neighbor_comparison": {
+            "neighbors": [
+              "GA",
+              "AL"
+            ],
+            "neighbor_mean_change": 0.63,
+            "neighbor_std": 3.5,
+            "neighbor_values": {
+              "GA": 4.132177759849767,
+              "AL": -2.8624535915961413
+            }
+          },
+          "explanation_hypothesis": "Cost growth (7.7%) significantly exceeds neighbors' average (0.6%)",
+          "related_events": [
+            "Population growth of +1.9% leads nation",
+            "Property insurance crisis: major carriers exiting",
+            "Hurricane Ian recovery costs impacting construction",
+            "Short-term rental regulations being debated"
+          ],
+          "confidence": 0.75,
+          "detection_timestamp": "2026-02-02T08:57:37.755749"
+        }
+      ]
+    },
+    "CA": {
+      "state_name": "California",
+      "anomaly_count": 2,
+      "primary_anomaly": {
+        "state": "California",
+        "state_code": "CA",
+        "anomaly_type": "volatility_spike",
+        "severity": "high",
+        "severity_score": 75,
+        "indicator": "food",
+        "current_value": 4.07,
+        "expected_value": 0.33,
+        "deviation_percent": 1118.37,
+        "z_score": 4.07,
+        "time_period": "2024",
+        "region_context": {
+          "region": "West"
+        },
+        "neighbor_comparison": {},
+        "explanation_hypothesis": "Unusual volatility detected in food costs (CV: 4.07 vs historical 0.33)",
+        "related_events": [
+          "Remote work stabilizing at 30% of workforce",
+          "EV adoption rate: 25% of new vehicle sales",
+          "Public transit ridership recovering",
+          "Gas prices declining from 2022 peaks"
+        ],
+        "confidence": 0.75,
+        "detection_timestamp": "2026-02-02T08:57:37.731109"
+      },
+      "all_anomalies": [
+        {
+          "state": "California",
+          "state_code": "CA",
+          "anomaly_type": "volatility_spike",
+          "severity": "high",
+          "severity_score": 75,
+          "indicator": "food",
+          "current_value": 4.07,
+          "expected_value": 0.33,
+          "deviation_percent": 1118.37,
+          "z_score": 4.07,
+          "time_period": "2024",
+          "region_context": {
+            "region": "West"
+          },
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Unusual volatility detected in food costs (CV: 4.07 vs historical 0.33)",
+          "related_events": [
+            "Remote work stabilizing at 30% of workforce",
+            "EV adoption rate: 25% of new vehicle sales",
+            "Public transit ridership recovering",
+            "Gas prices declining from 2022 peaks"
+          ],
+          "confidence": 0.75,
+          "detection_timestamp": "2026-02-02T08:57:37.731109"
+        },
+        {
+          "state": "California",
+          "state_code": "CA",
+          "anomaly_type": "volatility_spike",
+          "severity": "high",
+          "severity_score": 75,
+          "indicator": "transportation",
+          "current_value": 1.14,
+          "expected_value": 0.53,
+          "deviation_percent": 115.38,
+          "z_score": 1.14,
+          "time_period": "2024",
+          "region_context": {
+            "region": "West"
+          },
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Unusual volatility detected in transportation costs (CV: 1.14 vs historical 0.53)",
+          "related_events": [
+            "Remote work stabilizing at 30% of workforce",
+            "EV adoption rate: 25% of new vehicle sales",
+            "Public transit ridership recovering",
+            "Gas prices declining from 2022 peaks"
+          ],
+          "confidence": 0.75,
+          "detection_timestamp": "2026-02-02T08:57:37.731233"
+        }
+      ]
+    },
+    "TX": {
+      "state_name": "Texas",
+      "anomaly_count": 7,
+      "primary_anomaly": {
+        "state": "Texas",
+        "state_code": "TX",
+        "anomaly_type": "rapid_growth",
+        "severity": "critical",
+        "severity_score": 96.47,
+        "indicator": "utilities",
+        "current_value": 35.8,
+        "expected_value": 8.97,
+        "deviation_percent": 299.08,
+        "z_score": 3.06,
+        "time_period": "2024",
+        "region_context": {},
+        "neighbor_comparison": {},
+        "explanation_hypothesis": "Texas utilities costs spiking due to: (1) Grid reliability investments, (2) Extreme weather events increasing demand, (3) Natural gas price volatility, (4) Infrastructure modernization costs being passed to consumers.",
+        "related_events": [
+          "ERCOT grid investments: $8B planned",
+          "Summer 2024 heat waves driving peak demand",
+          "Natural gas price volatility continues",
+          "Renewable energy integration costs"
+        ],
+        "confidence": 0.85,
+        "detection_timestamp": "2026-02-02T08:57:37.751042"
+      },
+      "all_anomalies": [
+        {
+          "state": "Texas",
+          "state_code": "TX",
+          "anomaly_type": "rapid_growth",
+          "severity": "critical",
+          "severity_score": 96.47,
+          "indicator": "utilities",
+          "current_value": 35.8,
+          "expected_value": 8.97,
+          "deviation_percent": 299.08,
+          "z_score": 3.06,
+          "time_period": "2024",
+          "region_context": {},
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Texas utilities costs spiking due to: (1) Grid reliability investments, (2) Extreme weather events increasing demand, (3) Natural gas price volatility, (4) Infrastructure modernization costs being passed to consumers.",
+          "related_events": [
+            "ERCOT grid investments: $8B planned",
+            "Summer 2024 heat waves driving peak demand",
+            "Natural gas price volatility continues",
+            "Renewable energy integration costs"
+          ],
+          "confidence": 0.85,
+          "detection_timestamp": "2026-02-02T08:57:37.751042"
+        },
+        {
+          "state": "Texas",
+          "state_code": "TX",
+          "anomaly_type": "sudden_decline",
+          "severity": "medium",
+          "severity_score": 80.93,
+          "indicator": "food",
+          "current_value": -11.74,
+          "expected_value": 1.66,
+          "deviation_percent": -806.9,
+          "z_score": -2.44,
+          "time_period": "2024",
+          "region_context": {},
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Food costs declining at -11.7% YoY, significantly below historical average of 1.7%",
+          "related_events": [
+            "ERCOT grid investments: $8B planned",
+            "Summer 2024 heat waves driving peak demand",
+            "Natural gas price volatility continues",
+            "Renewable energy integration costs"
+          ],
+          "confidence": 0.82,
+          "detection_timestamp": "2026-02-02T08:57:37.750917"
+        },
+        {
+          "state": "Texas",
+          "state_code": "TX",
+          "anomaly_type": "rapid_growth",
+          "severity": "medium",
+          "severity_score": 79.45,
+          "indicator": "housing",
+          "current_value": 17.79,
+          "expected_value": -15.73,
+          "deviation_percent": 213.14,
+          "z_score": 2.38,
+          "time_period": "2024",
+          "region_context": {},
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Texas utilities costs spiking due to: (1) Grid reliability investments, (2) Extreme weather events increasing demand, (3) Natural gas price volatility, (4) Infrastructure modernization costs being passed to consumers.",
+          "related_events": [
+            "ERCOT grid investments: $8B planned",
+            "Summer 2024 heat waves driving peak demand",
+            "Natural gas price volatility continues",
+            "Renewable energy integration costs"
+          ],
+          "confidence": 0.82,
+          "detection_timestamp": "2026-02-02T08:57:37.750874"
+        },
+        {
+          "state": "Texas",
+          "state_code": "TX",
+          "anomaly_type": "rapid_growth",
+          "severity": "medium",
+          "severity_score": 76.65,
+          "indicator": "healthcare",
+          "current_value": 10.88,
+          "expected_value": 1.14,
+          "deviation_percent": 854.74,
+          "z_score": 2.27,
+          "time_period": "2024",
+          "region_context": {},
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Texas utilities costs spiking due to: (1) Grid reliability investments, (2) Extreme weather events increasing demand, (3) Natural gas price volatility, (4) Infrastructure modernization costs being passed to consumers.",
+          "related_events": [
+            "ERCOT grid investments: $8B planned",
+            "Summer 2024 heat waves driving peak demand",
+            "Natural gas price volatility continues",
+            "Renewable energy integration costs"
+          ],
+          "confidence": 0.81,
+          "detection_timestamp": "2026-02-02T08:57:37.750959"
+        },
+        {
+          "state": "Texas",
+          "state_code": "TX",
+          "anomaly_type": "volatility_spike",
+          "severity": "high",
+          "severity_score": 75,
+          "indicator": "housing",
+          "current_value": 145.57,
+          "expected_value": 0.32,
+          "deviation_percent": 46021.92,
+          "z_score": 145.57,
+          "time_period": "2024",
+          "region_context": {
+            "region": "South"
+          },
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Unusual volatility detected in housing costs (CV: 145.57 vs historical 0.32)",
+          "related_events": [
+            "ERCOT grid investments: $8B planned",
+            "Summer 2024 heat waves driving peak demand",
+            "Natural gas price volatility continues",
+            "Renewable energy integration costs"
+          ],
+          "confidence": 0.75,
+          "detection_timestamp": "2026-02-02T08:57:37.751162"
+        },
+        {
+          "state": "Texas",
+          "state_code": "TX",
+          "anomaly_type": "volatility_spike",
+          "severity": "high",
+          "severity_score": 75,
+          "indicator": "food",
+          "current_value": 21.79,
+          "expected_value": 1.37,
+          "deviation_percent": 1494.28,
+          "z_score": 21.79,
+          "time_period": "2024",
+          "region_context": {
+            "region": "South"
+          },
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Unusual volatility detected in food costs (CV: 21.79 vs historical 1.37)",
+          "related_events": [
+            "ERCOT grid investments: $8B planned",
+            "Summer 2024 heat waves driving peak demand",
+            "Natural gas price volatility continues",
+            "Renewable energy integration costs"
+          ],
+          "confidence": 0.75,
+          "detection_timestamp": "2026-02-02T08:57:37.751232"
+        },
+        {
+          "state": "Texas",
+          "state_code": "TX",
+          "anomaly_type": "volatility_spike",
+          "severity": "high",
+          "severity_score": 75,
+          "indicator": "utilities",
+          "current_value": 1.81,
+          "expected_value": 0.41,
+          "deviation_percent": 342.4,
+          "z_score": 1.81,
+          "time_period": "2024",
+          "region_context": {
+            "region": "South"
+          },
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Unusual volatility detected in utilities costs (CV: 1.81 vs historical 0.41)",
+          "related_events": [
+            "ERCOT grid investments: $8B planned",
+            "Summer 2024 heat waves driving peak demand",
+            "Natural gas price volatility continues",
+            "Renewable energy integration costs"
+          ],
+          "confidence": 0.75,
+          "detection_timestamp": "2026-02-02T08:57:37.751410"
+        }
+      ]
+    },
+    "AZ": {
+      "state_name": "Arizona",
+      "anomaly_count": 1,
+      "primary_anomaly": {
+        "state": "Arizona",
+        "state_code": "AZ",
+        "anomaly_type": "rapid_growth",
+        "severity": "critical",
+        "severity_score": 100,
+        "indicator": "food",
+        "current_value": 19.57,
+        "expected_value": 1.11,
+        "deviation_percent": 1667.69,
+        "z_score": 3.29,
+        "time_period": "2024",
+        "region_context": {},
+        "neighbor_comparison": {},
+        "explanation_hypothesis": "Food costs increasing at 19.6% YoY, significantly above historical average of 1.1%",
+        "related_events": [
+          "TSMC semiconductor plant construction",
+          "Phoenix metro fastest-growing large metro",
+          "Colorado River water cuts impacting costs",
+          "Heat mitigation infrastructure investments"
+        ],
+        "confidence": 0.86,
+        "detection_timestamp": "2026-02-02T08:57:37.729855"
+      },
+      "all_anomalies": [
+        {
+          "state": "Arizona",
+          "state_code": "AZ",
+          "anomaly_type": "rapid_growth",
+          "severity": "critical",
+          "severity_score": 100,
+          "indicator": "food",
+          "current_value": 19.57,
+          "expected_value": 1.11,
+          "deviation_percent": 1667.69,
+          "z_score": 3.29,
+          "time_period": "2024",
+          "region_context": {},
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Food costs increasing at 19.6% YoY, significantly above historical average of 1.1%",
+          "related_events": [
+            "TSMC semiconductor plant construction",
+            "Phoenix metro fastest-growing large metro",
+            "Colorado River water cuts impacting costs",
+            "Heat mitigation infrastructure investments"
+          ],
+          "confidence": 0.86,
+          "detection_timestamp": "2026-02-02T08:57:37.729855"
+        }
+      ]
+    },
+    "TN": {
+      "state_name": "Tennessee",
+      "anomaly_count": 3,
+      "primary_anomaly": {
+        "state": "Tennessee",
+        "state_code": "TN",
+        "anomaly_type": "rapid_growth",
+        "severity": "critical",
+        "severity_score": 95,
+        "indicator": "col_rank",
+        "current_value": 18,
+        "expected_value": 28,
+        "deviation_percent": 20,
+        "z_score": 2.0,
+        "time_period": "2024",
+        "region_context": {
+          "region": "South"
+        },
+        "neighbor_comparison": {},
+        "explanation_hypothesis": "Tennessee rank improvement driven by: (1) Nashville/Davidson County rapid appreciation, (2) Corporate relocations (healthcare, tech), (3) No state income tax attracting high earners, (4) Limited housing supply in desirable areas.",
+        "related_events": [
+          "Nashville population growth +2.1%",
+          "Oracle, Amazon expanding operations",
+          "Tourism sector post-pandemic boom",
+          "Housing affordability declining rapidly"
+        ],
+        "confidence": 0.85,
+        "detection_timestamp": "2026-02-02T08:57:37.750535"
+      },
+      "all_anomalies": [
+        {
+          "state": "Tennessee",
+          "state_code": "TN",
+          "anomaly_type": "rapid_growth",
+          "severity": "critical",
+          "severity_score": 95,
+          "indicator": "col_rank",
+          "current_value": 18,
+          "expected_value": 28,
+          "deviation_percent": 20,
+          "z_score": 2.0,
+          "time_period": "2024",
+          "region_context": {
+            "region": "South"
+          },
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Tennessee rank improvement driven by: (1) Nashville/Davidson County rapid appreciation, (2) Corporate relocations (healthcare, tech), (3) No state income tax attracting high earners, (4) Limited housing supply in desirable areas.",
+          "related_events": [
+            "Nashville population growth +2.1%",
+            "Oracle, Amazon expanding operations",
+            "Tourism sector post-pandemic boom",
+            "Housing affordability declining rapidly"
+          ],
+          "confidence": 0.85,
+          "detection_timestamp": "2026-02-02T08:57:37.750535"
+        },
+        {
+          "state": "Tennessee",
+          "state_code": "TN",
+          "anomaly_type": "rapid_growth",
+          "severity": "medium",
+          "severity_score": 77.0,
+          "indicator": "food",
+          "current_value": 1.53,
+          "expected_value": -5.59,
+          "deviation_percent": 127.32,
+          "z_score": 2.28,
+          "time_period": "2024",
+          "region_context": {},
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Tennessee rank improvement driven by: (1) Nashville/Davidson County rapid appreciation, (2) Corporate relocations (healthcare, tech), (3) No state income tax attracting high earners, (4) Limited housing supply in desirable areas.",
+          "related_events": [
+            "Nashville population growth +2.1%",
+            "Oracle, Amazon expanding operations",
+            "Tourism sector post-pandemic boom",
+            "Housing affordability declining rapidly"
+          ],
+          "confidence": 0.81,
+          "detection_timestamp": "2026-02-02T08:57:37.750402"
+        },
+        {
+          "state": "Tennessee",
+          "state_code": "TN",
+          "anomaly_type": "volatility_spike",
+          "severity": "high",
+          "severity_score": 75,
+          "indicator": "housing",
+          "current_value": 2.32,
+          "expected_value": 0.4,
+          "deviation_percent": 475.71,
+          "z_score": 2.32,
+          "time_period": "2024",
+          "region_context": {
+            "region": "South"
+          },
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Unusual volatility detected in housing costs (CV: 2.32 vs historical 0.40)",
+          "related_events": [
+            "Nashville population growth +2.1%",
+            "Oracle, Amazon expanding operations",
+            "Tourism sector post-pandemic boom",
+            "Housing affordability declining rapidly"
+          ],
+          "confidence": 0.75,
+          "detection_timestamp": "2026-02-02T08:57:37.750608"
+        }
+      ]
+    },
+    "WA": {
+      "state_name": "Washington",
+      "anomaly_count": 2,
+      "primary_anomaly": {
+        "state": "Washington",
+        "state_code": "WA",
+        "anomaly_type": "volatility_spike",
+        "severity": "high",
+        "severity_score": 75,
+        "indicator": "healthcare",
+        "current_value": 2.7,
+        "expected_value": 0.14,
+        "deviation_percent": 1827.04,
+        "z_score": 2.7,
+        "time_period": "2024",
+        "region_context": {
+          "region": "West"
+        },
+        "neighbor_comparison": {},
+        "explanation_hypothesis": "Washington housing volatility due to: (1) Tech sector layoffs creating uncertainty, (2) Interest rate sensitivity in high-price market, (3) Seattle market cooling while secondary markets heat up, (4) Regulatory changes affecting development.",
+        "related_events": [
+          "Tech sector layoffs: 15,000+ in Seattle area",
+          "Interest rate impacts on jumbo mortgages",
+          "Seattle market cooling, Spokane heating up",
+          "ADU legislation changes affecting supply"
+        ],
+        "confidence": 0.75,
+        "detection_timestamp": "2026-02-02T08:57:37.753281"
+      },
+      "all_anomalies": [
+        {
+          "state": "Washington",
+          "state_code": "WA",
+          "anomaly_type": "volatility_spike",
+          "severity": "high",
+          "severity_score": 75,
+          "indicator": "healthcare",
+          "current_value": 2.7,
+          "expected_value": 0.14,
+          "deviation_percent": 1827.04,
+          "z_score": 2.7,
+          "time_period": "2024",
+          "region_context": {
+            "region": "West"
+          },
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Washington housing volatility due to: (1) Tech sector layoffs creating uncertainty, (2) Interest rate sensitivity in high-price market, (3) Seattle market cooling while secondary markets heat up, (4) Regulatory changes affecting development.",
+          "related_events": [
+            "Tech sector layoffs: 15,000+ in Seattle area",
+            "Interest rate impacts on jumbo mortgages",
+            "Seattle market cooling, Spokane heating up",
+            "ADU legislation changes affecting supply"
+          ],
+          "confidence": 0.75,
+          "detection_timestamp": "2026-02-02T08:57:37.753281"
+        },
+        {
+          "state": "Washington",
+          "state_code": "WA",
+          "anomaly_type": "volatility_spike",
+          "severity": "high",
+          "severity_score": 75,
+          "indicator": "utilities",
+          "current_value": 2.46,
+          "expected_value": 0.5,
+          "deviation_percent": 392.97,
+          "z_score": 2.46,
+          "time_period": "2024",
+          "region_context": {
+            "region": "West"
+          },
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Washington housing volatility due to: (1) Tech sector layoffs creating uncertainty, (2) Interest rate sensitivity in high-price market, (3) Seattle market cooling while secondary markets heat up, (4) Regulatory changes affecting development.",
+          "related_events": [
+            "Tech sector layoffs: 15,000+ in Seattle area",
+            "Interest rate impacts on jumbo mortgages",
+            "Seattle market cooling, Spokane heating up",
+            "ADU legislation changes affecting supply"
+          ],
+          "confidence": 0.75,
+          "detection_timestamp": "2026-02-02T08:57:37.753403"
+        }
+      ]
+    },
+    "NV": {
+      "state_name": "Nevada",
+      "anomaly_count": 3,
+      "primary_anomaly": {
+        "state": "Nevada",
+        "state_code": "NV",
+        "anomaly_type": "rapid_growth",
+        "severity": "critical",
+        "severity_score": 100,
+        "indicator": "transportation",
+        "current_value": 16.8,
+        "expected_value": -30.21,
+        "deviation_percent": 155.62,
+        "z_score": 8.01,
+        "time_period": "2024",
+        "region_context": {},
+        "neighbor_comparison": {},
+        "explanation_hypothesis": "Transportation costs increasing at 16.8% YoY, significantly above historical average of -30.2%",
+        "related_events": [
+          "Las Vegas visitor volume recovering to 2019 levels",
+          "California migration accelerating",
+          "Resort fees and service charges increasing",
+          "Gig economy wage pressures"
+        ],
+        "confidence": 0.95,
+        "detection_timestamp": "2026-02-02T08:57:37.743178"
+      },
+      "all_anomalies": [
+        {
+          "state": "Nevada",
+          "state_code": "NV",
+          "anomaly_type": "rapid_growth",
+          "severity": "critical",
+          "severity_score": 100,
+          "indicator": "transportation",
+          "current_value": 16.8,
+          "expected_value": -30.21,
+          "deviation_percent": 155.62,
+          "z_score": 8.01,
+          "time_period": "2024",
+          "region_context": {},
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Transportation costs increasing at 16.8% YoY, significantly above historical average of -30.2%",
+          "related_events": [
+            "Las Vegas visitor volume recovering to 2019 levels",
+            "California migration accelerating",
+            "Resort fees and service charges increasing",
+            "Gig economy wage pressures"
+          ],
+          "confidence": 0.95,
+          "detection_timestamp": "2026-02-02T08:57:37.743178"
+        },
+        {
+          "state": "Nevada",
+          "state_code": "NV",
+          "anomaly_type": "volatility_spike",
+          "severity": "high",
+          "severity_score": 75,
+          "indicator": "transportation",
+          "current_value": 0.76,
+          "expected_value": 0.22,
+          "deviation_percent": 245.25,
+          "z_score": 0.76,
+          "time_period": "2024",
+          "region_context": {
+            "region": "West"
+          },
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Unusual volatility detected in transportation costs (CV: 0.76 vs historical 0.22)",
+          "related_events": [
+            "Las Vegas visitor volume recovering to 2019 levels",
+            "California migration accelerating",
+            "Resort fees and service charges increasing",
+            "Gig economy wage pressures"
+          ],
+          "confidence": 0.75,
+          "detection_timestamp": "2026-02-02T08:57:37.743489"
+        },
+        {
+          "state": "Nevada",
+          "state_code": "NV",
+          "anomaly_type": "rapid_growth",
+          "severity": "medium",
+          "severity_score": 71.96,
+          "indicator": "overall_col",
+          "current_value": 18.1,
+          "expected_value": 1.39,
+          "deviation_percent": 1199.66,
+          "z_score": 2.08,
+          "time_period": "2024",
+          "region_context": {},
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Overall Col costs increasing at 18.1% YoY, significantly above historical average of 1.4%",
+          "related_events": [
+            "Las Vegas visitor volume recovering to 2019 levels",
+            "California migration accelerating",
+            "Resort fees and service charges increasing",
+            "Gig economy wage pressures"
+          ],
+          "confidence": 0.8,
+          "detection_timestamp": "2026-02-02T08:57:37.743251"
+        }
+      ]
+    }
+  },
+  "anomalies_by_type": {
+    "rapid_growth": {
+      "count": 30,
+      "description": "States experiencing cost increases significantly faster than historical trends or peer states",
+      "top_examples": [
+        {
+          "state": "Alabama",
+          "state_code": "AL",
+          "anomaly_type": "rapid_growth",
+          "severity": "critical",
+          "severity_score": 100,
+          "indicator": "transportation",
+          "current_value": 15.79,
+          "expected_value": -10.31,
+          "deviation_percent": 253.15,
+          "z_score": 3.61,
+          "time_period": "2024",
+          "region_context": {},
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Transportation costs increasing at 15.8% YoY, significantly above historical average of -10.3%",
+          "related_events": [
+            "Economic data monitoring in progress"
+          ],
+          "confidence": 0.88,
+          "detection_timestamp": "2026-02-02T08:57:37.728827"
+        },
+        {
+          "state": "Arizona",
+          "state_code": "AZ",
+          "anomaly_type": "rapid_growth",
+          "severity": "critical",
+          "severity_score": 100,
+          "indicator": "food",
+          "current_value": 19.57,
+          "expected_value": 1.11,
+          "deviation_percent": 1667.69,
+          "z_score": 3.29,
+          "time_period": "2024",
+          "region_context": {},
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Food costs increasing at 19.6% YoY, significantly above historical average of 1.1%",
+          "related_events": [
+            "TSMC semiconductor plant construction",
+            "Phoenix metro fastest-growing large metro",
+            "Colorado River water cuts impacting costs",
+            "Heat mitigation infrastructure investments"
+          ],
+          "confidence": 0.86,
+          "detection_timestamp": "2026-02-02T08:57:37.729855"
+        },
+        {
+          "state": "Florida",
+          "state_code": "FL",
+          "anomaly_type": "rapid_growth",
+          "severity": "critical",
+          "severity_score": 100,
+          "indicator": "food",
+          "current_value": 15.2,
+          "expected_value": -4.85,
+          "deviation_percent": 413.58,
+          "z_score": 4.68,
+          "time_period": "2024",
+          "region_context": {},
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Florida housing costs accelerating due to: (1) Post-pandemic migration surge, (2) Insurance market crisis (rates up 40%+), (3) Limited affordable housing development, (4) Short-term rental market pressure.",
+          "related_events": [
+            "Population growth of +1.9% leads nation",
+            "Property insurance crisis: major carriers exiting",
+            "Hurricane Ian recovery costs impacting construction",
+            "Short-term rental regulations being debated"
+          ],
+          "confidence": 0.93,
+          "detection_timestamp": "2026-02-02T08:57:37.733063"
+        },
+        {
+          "state": "Georgia",
+          "state_code": "GA",
+          "anomaly_type": "rapid_growth",
+          "severity": "critical",
+          "severity_score": 100,
+          "indicator": "food",
+          "current_value": 16.64,
+          "expected_value": 3.58,
+          "deviation_percent": 364.59,
+          "z_score": 3.31,
+          "time_period": "2024",
+          "region_context": {},
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Food costs increasing at 16.6% YoY, significantly above historical average of 3.6%",
+          "related_events": [
+            "Economic data monitoring in progress"
+          ],
+          "confidence": 0.87,
+          "detection_timestamp": "2026-02-02T08:57:37.733552"
+        },
+        {
+          "state": "Louisiana",
+          "state_code": "LA",
+          "anomaly_type": "rapid_growth",
+          "severity": "critical",
+          "severity_score": 100,
+          "indicator": "utilities",
+          "current_value": -18.32,
+          "expected_value": -37.66,
+          "deviation_percent": 51.36,
+          "z_score": 3.94,
+          "time_period": "2024",
+          "region_context": {},
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Utilities costs increasing at -18.3% YoY, significantly above historical average of -37.7%",
+          "related_events": [
+            "Economic data monitoring in progress"
+          ],
+          "confidence": 0.9,
+          "detection_timestamp": "2026-02-02T08:57:37.738073"
+        }
+      ]
+    },
+    "sudden_decline": {
+      "count": 40,
+      "description": "States experiencing unexpected cost decreases, potentially indicating economic stress",
+      "top_examples": [
+        {
+          "state": "Colorado",
+          "state_code": "CO",
+          "anomaly_type": "sudden_decline",
+          "severity": "critical",
+          "severity_score": 100,
+          "indicator": "food",
+          "current_value": 1.05,
+          "expected_value": 18.92,
+          "deviation_percent": -94.43,
+          "z_score": -3.53,
+          "time_period": "2024",
+          "region_context": {},
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Food costs declining at 1.1% YoY, significantly below historical average of 18.9%",
+          "related_events": [
+            "Economic data monitoring in progress"
+          ],
+          "confidence": 0.88,
+          "detection_timestamp": "2026-02-02T08:57:37.731363"
+        },
+        {
+          "state": "Illinois",
+          "state_code": "IL",
+          "anomaly_type": "sudden_decline",
+          "severity": "critical",
+          "severity_score": 100,
+          "indicator": "healthcare",
+          "current_value": -7.01,
+          "expected_value": 11.18,
+          "deviation_percent": -162.71,
+          "z_score": -3.47,
+          "time_period": "2024",
+          "region_context": {},
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Healthcare costs declining at -7.0% YoY, significantly below historical average of 11.2%",
+          "related_events": [
+            "Economic data monitoring in progress"
+          ],
+          "confidence": 0.87,
+          "detection_timestamp": "2026-02-02T08:57:37.735085"
+        },
+        {
+          "state": "Illinois",
+          "state_code": "IL",
+          "anomaly_type": "sudden_decline",
+          "severity": "critical",
+          "severity_score": 100,
+          "indicator": "overall_col",
+          "current_value": -6.6,
+          "expected_value": 6.8,
+          "deviation_percent": -197.06,
+          "z_score": -3.59,
+          "time_period": "2024",
+          "region_context": {},
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Overall Col costs declining at -6.6% YoY, significantly below historical average of 6.8%",
+          "related_events": [
+            "Economic data monitoring in progress"
+          ],
+          "confidence": 0.88,
+          "detection_timestamp": "2026-02-02T08:57:37.735188"
+        },
+        {
+          "state": "Wisconsin",
+          "state_code": "WI",
+          "anomaly_type": "sudden_decline",
+          "severity": "critical",
+          "severity_score": 100,
+          "indicator": "utilities",
+          "current_value": -11.25,
+          "expected_value": 10.51,
+          "deviation_percent": -207.06,
+          "z_score": -5.54,
+          "time_period": "2024",
+          "region_context": {},
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Utilities costs declining at -11.3% YoY, significantly below historical average of 10.5%",
+          "related_events": [
+            "Economic data monitoring in progress"
+          ],
+          "confidence": 0.95,
+          "detection_timestamp": "2026-02-02T08:57:37.754051"
+        },
+        {
+          "state": "New York",
+          "state_code": "NY",
+          "anomaly_type": "sudden_decline",
+          "severity": "critical",
+          "severity_score": 99.12,
+          "indicator": "food",
+          "current_value": 2.12,
+          "expected_value": 13.49,
+          "deviation_percent": -84.31,
+          "z_score": -3.16,
+          "time_period": "2024",
+          "region_context": {},
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Food costs declining at 2.1% YoY, significantly below historical average of 13.5%",
+          "related_events": [
+            "Economic data monitoring in progress"
+          ],
+          "confidence": 0.86,
+          "detection_timestamp": "2026-02-02T08:57:37.745207"
+        }
+      ]
+    },
+    "divergent_from_region": {
+      "count": 10,
+      "description": "States with cost trends significantly different from geographic neighbors",
+      "top_examples": [
+        {
+          "state": "Kansas",
+          "state_code": "KS",
+          "anomaly_type": "divergent_from_region",
+          "severity": "critical",
+          "severity_score": 100,
+          "indicator": "overall_col",
+          "current_value": 13.35,
+          "expected_value": 2.65,
+          "deviation_percent": 402.98,
+          "z_score": 3.43,
+          "time_period": "2024",
+          "region_context": {
+            "region": "Midwest"
+          },
+          "neighbor_comparison": {
+            "neighbors": [
+              "NE",
+              "CO",
+              "OK",
+              "MO"
+            ],
+            "neighbor_mean_change": 2.65,
+            "neighbor_std": 3.11,
+            "neighbor_values": {
+              "NE": 0.7521706533047243,
+              "CO": 4.957963918497158,
+              "OK": -1.4071573230983399,
+              "MO": 6.310590669177091
+            }
+          },
+          "explanation_hypothesis": "Cost growth (13.3%) significantly exceeds neighbors' average (2.7%)",
+          "related_events": [
+            "Economic data monitoring in progress"
+          ],
+          "confidence": 0.85,
+          "detection_timestamp": "2026-02-02T08:57:37.756005"
+        },
+        {
+          "state": "Kentucky",
+          "state_code": "KY",
+          "anomaly_type": "divergent_from_region",
+          "severity": "critical",
+          "severity_score": 100,
+          "indicator": "overall_col",
+          "current_value": 25.53,
+          "expected_value": -2.32,
+          "deviation_percent": 1200.54,
+          "z_score": 5.99,
+          "time_period": "2024",
+          "region_context": {
+            "region": "South"
+          },
+          "neighbor_comparison": {
+            "neighbors": [
+              "TN",
+              "MO",
+              "IL",
+              "IN",
+              "OH",
+              "WV",
+              "VA"
+            ],
+            "neighbor_mean_change": -2.32,
+            "neighbor_std": 4.65,
+            "neighbor_values": {
+              "TN": -3.982150149799783,
+              "MO": 6.310590669177091,
+              "IL": -6.59652230566978,
+              "IN": -6.880441561741776,
+              "OH": 3.0424870135452338,
+              "WV": -4.129956563958441,
+              "VA": -4.0042989331218335
+            }
+          },
+          "explanation_hypothesis": "Cost growth (25.5%) significantly exceeds neighbors' average (-2.3%)",
+          "related_events": [
+            "Economic data monitoring in progress"
+          ],
+          "confidence": 0.9,
+          "detection_timestamp": "2026-02-02T08:57:37.756080"
+        },
+        {
+          "state": "North Dakota",
+          "state_code": "ND",
+          "anomaly_type": "divergent_from_region",
+          "severity": "critical",
+          "severity_score": 100,
+          "indicator": "overall_col",
+          "current_value": -7.91,
+          "expected_value": 9.65,
+          "deviation_percent": -182.01,
+          "z_score": -4.69,
+          "time_period": "2024",
+          "region_context": {
+            "region": "Midwest"
+          },
+          "neighbor_comparison": {
+            "neighbors": [
+              "MT",
+              "SD",
+              "MN"
+            ],
+            "neighbor_mean_change": 9.65,
+            "neighbor_std": 3.75,
+            "neighbor_values": {
+              "MT": 14.394313235455519,
+              "SD": 5.233845715723736,
+              "MN": 9.313317951232095
+            }
+          },
+          "explanation_hypothesis": "Cost growth (-7.9%) significantly below neighbors' average (9.6%)",
+          "related_events": [
+            "Economic data monitoring in progress"
+          ],
+          "confidence": 0.8,
+          "detection_timestamp": "2026-02-02T08:57:37.756638"
+        },
+        {
+          "state": "Oregon",
+          "state_code": "OR",
+          "anomaly_type": "divergent_from_region",
+          "severity": "critical",
+          "severity_score": 100,
+          "indicator": "overall_col",
+          "current_value": -2.96,
+          "expected_value": 14.37,
+          "deviation_percent": -120.59,
+          "z_score": -4.4,
+          "time_period": "2024",
+          "region_context": {
+            "region": "West"
+          },
+          "neighbor_comparison": {
+            "neighbors": [
+              "CA",
+              "WA",
+              "NV",
+              "ID"
+            ],
+            "neighbor_mean_change": 14.37,
+            "neighbor_std": 3.94,
+            "neighbor_values": {
+              "CA": 18.50074051919477,
+              "WA": 10.08484892922662,
+              "NV": 18.104404059600636,
+              "ID": 10.792135424213308
+            }
+          },
+          "explanation_hypothesis": "Cost growth (-3.0%) significantly below neighbors' average (14.4%)",
+          "related_events": [
+            "Economic data monitoring in progress"
+          ],
+          "confidence": 0.85,
+          "detection_timestamp": "2026-02-02T08:57:37.756765"
+        },
+        {
+          "state": "Wyoming",
+          "state_code": "WY",
+          "anomaly_type": "divergent_from_region",
+          "severity": "critical",
+          "severity_score": 95.24,
+          "indicator": "overall_col",
+          "current_value": -10.45,
+          "expected_value": 9.12,
+          "deviation_percent": -214.56,
+          "z_score": -3.21,
+          "time_period": "2024",
+          "region_context": {
+            "region": "West"
+          },
+          "neighbor_comparison": {
+            "neighbors": [
+              "MT",
+              "ID",
+              "UT",
+              "CO",
+              "NE",
+              "SD"
+            ],
+            "neighbor_mean_change": 9.12,
+            "neighbor_std": 6.1,
+            "neighbor_values": {
+              "MT": 14.394313235455519,
+              "ID": 10.792135424213308,
+              "UT": 18.61720254673358,
+              "CO": 4.957963918497158,
+              "NE": 0.7521706533047243,
+              "SD": 5.233845715723736
+            }
+          },
+          "explanation_hypothesis": "Cost growth (-10.5%) significantly below neighbors' average (9.1%)",
+          "related_events": [
+            "Economic data monitoring in progress"
+          ],
+          "confidence": 0.9,
+          "detection_timestamp": "2026-02-02T08:57:37.757193"
+        }
+      ]
+    },
+    "volatility_spike": {
+      "count": 78,
+      "description": "States experiencing unusual price instability in cost indicators",
+      "top_examples": [
+        {
+          "state": "Alabama",
+          "state_code": "AL",
+          "anomaly_type": "volatility_spike",
+          "severity": "high",
+          "severity_score": 75,
+          "indicator": "transportation",
+          "current_value": 2.21,
+          "expected_value": 0.75,
+          "deviation_percent": 193.27,
+          "z_score": 2.21,
+          "time_period": "2024",
+          "region_context": {
+            "region": "South"
+          },
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Unusual volatility detected in transportation costs (CV: 2.21 vs historical 0.75)",
+          "related_events": [
+            "Economic data monitoring in progress"
+          ],
+          "confidence": 0.75,
+          "detection_timestamp": "2026-02-02T08:57:37.729245"
+        },
+        {
+          "state": "Alabama",
+          "state_code": "AL",
+          "anomaly_type": "volatility_spike",
+          "severity": "high",
+          "severity_score": 75,
+          "indicator": "utilities",
+          "current_value": 6.44,
+          "expected_value": 0.75,
+          "deviation_percent": 757.47,
+          "z_score": 6.44,
+          "time_period": "2024",
+          "region_context": {
+            "region": "South"
+          },
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Unusual volatility detected in utilities costs (CV: 6.44 vs historical 0.75)",
+          "related_events": [
+            "Economic data monitoring in progress"
+          ],
+          "confidence": 0.75,
+          "detection_timestamp": "2026-02-02T08:57:37.729318"
+        },
+        {
+          "state": "Arkansas",
+          "state_code": "AR",
+          "anomaly_type": "volatility_spike",
+          "severity": "high",
+          "severity_score": 75,
+          "indicator": "food",
+          "current_value": 3.64,
+          "expected_value": 0.64,
+          "deviation_percent": 470.26,
+          "z_score": 3.64,
+          "time_period": "2024",
+          "region_context": {
+            "region": "South"
+          },
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Unusual volatility detected in food costs (CV: 3.64 vs historical 0.64)",
+          "related_events": [
+            "Economic data monitoring in progress"
+          ],
+          "confidence": 0.75,
+          "detection_timestamp": "2026-02-02T08:57:37.730594"
+        },
+        {
+          "state": "Arkansas",
+          "state_code": "AR",
+          "anomaly_type": "volatility_spike",
+          "severity": "high",
+          "severity_score": 75,
+          "indicator": "utilities",
+          "current_value": 3.59,
+          "expected_value": 0.28,
+          "deviation_percent": 1162.58,
+          "z_score": 3.59,
+          "time_period": "2024",
+          "region_context": {
+            "region": "South"
+          },
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Unusual volatility detected in utilities costs (CV: 3.59 vs historical 0.28)",
+          "related_events": [
+            "Economic data monitoring in progress"
+          ],
+          "confidence": 0.75,
+          "detection_timestamp": "2026-02-02T08:57:37.730787"
+        },
+        {
+          "state": "California",
+          "state_code": "CA",
+          "anomaly_type": "volatility_spike",
+          "severity": "high",
+          "severity_score": 75,
+          "indicator": "food",
+          "current_value": 4.07,
+          "expected_value": 0.33,
+          "deviation_percent": 1118.37,
+          "z_score": 4.07,
+          "time_period": "2024",
+          "region_context": {
+            "region": "West"
+          },
+          "neighbor_comparison": {},
+          "explanation_hypothesis": "Unusual volatility detected in food costs (CV: 4.07 vs historical 0.33)",
+          "related_events": [
+            "Remote work stabilizing at 30% of workforce",
+            "EV adoption rate: 25% of new vehicle sales",
+            "Public transit ridership recovering",
+            "Gas prices declining from 2022 peaks"
+          ],
+          "confidence": 0.75,
+          "detection_timestamp": "2026-02-02T08:57:37.731109"
+        }
+      ]
+    }
+  },
+  "all_anomalies": [
+    {
+      "state": "Alabama",
+      "state_code": "AL",
+      "anomaly_type": "rapid_growth",
+      "severity": "critical",
+      "severity_score": 100,
+      "indicator": "transportation",
+      "current_value": 15.79,
+      "expected_value": -10.31,
+      "deviation_percent": 253.15,
+      "z_score": 3.61,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Transportation costs increasing at 15.8% YoY, significantly above historical average of -10.3%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.88,
+      "detection_timestamp": "2026-02-02T08:57:37.728827"
+    },
+    {
+      "state": "Arizona",
+      "state_code": "AZ",
+      "anomaly_type": "rapid_growth",
+      "severity": "critical",
+      "severity_score": 100,
+      "indicator": "food",
+      "current_value": 19.57,
+      "expected_value": 1.11,
+      "deviation_percent": 1667.69,
+      "z_score": 3.29,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Food costs increasing at 19.6% YoY, significantly above historical average of 1.1%",
+      "related_events": [
+        "TSMC semiconductor plant construction",
+        "Phoenix metro fastest-growing large metro",
+        "Colorado River water cuts impacting costs",
+        "Heat mitigation infrastructure investments"
+      ],
+      "confidence": 0.86,
+      "detection_timestamp": "2026-02-02T08:57:37.729855"
+    },
+    {
+      "state": "Colorado",
+      "state_code": "CO",
+      "anomaly_type": "sudden_decline",
+      "severity": "critical",
+      "severity_score": 100,
+      "indicator": "food",
+      "current_value": 1.05,
+      "expected_value": 18.92,
+      "deviation_percent": -94.43,
+      "z_score": -3.53,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Food costs declining at 1.1% YoY, significantly below historical average of 18.9%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.88,
+      "detection_timestamp": "2026-02-02T08:57:37.731363"
+    },
+    {
+      "state": "Florida",
+      "state_code": "FL",
+      "anomaly_type": "rapid_growth",
+      "severity": "critical",
+      "severity_score": 100,
+      "indicator": "food",
+      "current_value": 15.2,
+      "expected_value": -4.85,
+      "deviation_percent": 413.58,
+      "z_score": 4.68,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Florida housing costs accelerating due to: (1) Post-pandemic migration surge, (2) Insurance market crisis (rates up 40%+), (3) Limited affordable housing development, (4) Short-term rental market pressure.",
+      "related_events": [
+        "Population growth of +1.9% leads nation",
+        "Property insurance crisis: major carriers exiting",
+        "Hurricane Ian recovery costs impacting construction",
+        "Short-term rental regulations being debated"
+      ],
+      "confidence": 0.93,
+      "detection_timestamp": "2026-02-02T08:57:37.733063"
+    },
+    {
+      "state": "Georgia",
+      "state_code": "GA",
+      "anomaly_type": "rapid_growth",
+      "severity": "critical",
+      "severity_score": 100,
+      "indicator": "food",
+      "current_value": 16.64,
+      "expected_value": 3.58,
+      "deviation_percent": 364.59,
+      "z_score": 3.31,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Food costs increasing at 16.6% YoY, significantly above historical average of 3.6%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.87,
+      "detection_timestamp": "2026-02-02T08:57:37.733552"
+    },
+    {
+      "state": "Illinois",
+      "state_code": "IL",
+      "anomaly_type": "sudden_decline",
+      "severity": "critical",
+      "severity_score": 100,
+      "indicator": "healthcare",
+      "current_value": -7.01,
+      "expected_value": 11.18,
+      "deviation_percent": -162.71,
+      "z_score": -3.47,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Healthcare costs declining at -7.0% YoY, significantly below historical average of 11.2%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.87,
+      "detection_timestamp": "2026-02-02T08:57:37.735085"
+    },
+    {
+      "state": "Illinois",
+      "state_code": "IL",
+      "anomaly_type": "sudden_decline",
+      "severity": "critical",
+      "severity_score": 100,
+      "indicator": "overall_col",
+      "current_value": -6.6,
+      "expected_value": 6.8,
+      "deviation_percent": -197.06,
+      "z_score": -3.59,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Overall Col costs declining at -6.6% YoY, significantly below historical average of 6.8%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.88,
+      "detection_timestamp": "2026-02-02T08:57:37.735188"
+    },
+    {
+      "state": "Louisiana",
+      "state_code": "LA",
+      "anomaly_type": "rapid_growth",
+      "severity": "critical",
+      "severity_score": 100,
+      "indicator": "utilities",
+      "current_value": -18.32,
+      "expected_value": -37.66,
+      "deviation_percent": 51.36,
+      "z_score": 3.94,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Utilities costs increasing at -18.3% YoY, significantly above historical average of -37.7%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.9,
+      "detection_timestamp": "2026-02-02T08:57:37.738073"
+    },
+    {
+      "state": "Nevada",
+      "state_code": "NV",
+      "anomaly_type": "rapid_growth",
+      "severity": "critical",
+      "severity_score": 100,
+      "indicator": "transportation",
+      "current_value": 16.8,
+      "expected_value": -30.21,
+      "deviation_percent": 155.62,
+      "z_score": 8.01,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Transportation costs increasing at 16.8% YoY, significantly above historical average of -30.2%",
+      "related_events": [
+        "Las Vegas visitor volume recovering to 2019 levels",
+        "California migration accelerating",
+        "Resort fees and service charges increasing",
+        "Gig economy wage pressures"
+      ],
+      "confidence": 0.95,
+      "detection_timestamp": "2026-02-02T08:57:37.743178"
+    },
+    {
+      "state": "Vermont",
+      "state_code": "VT",
+      "anomaly_type": "rapid_growth",
+      "severity": "critical",
+      "severity_score": 100,
+      "indicator": "food",
+      "current_value": 5.38,
+      "expected_value": -18.57,
+      "deviation_percent": 128.98,
+      "z_score": 6.02,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Food costs increasing at 5.4% YoY, significantly above historical average of -18.6%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.95,
+      "detection_timestamp": "2026-02-02T08:57:37.752002"
+    },
+    {
+      "state": "Wisconsin",
+      "state_code": "WI",
+      "anomaly_type": "sudden_decline",
+      "severity": "critical",
+      "severity_score": 100,
+      "indicator": "utilities",
+      "current_value": -11.25,
+      "expected_value": 10.51,
+      "deviation_percent": -207.06,
+      "z_score": -5.54,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Utilities costs declining at -11.3% YoY, significantly below historical average of 10.5%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.95,
+      "detection_timestamp": "2026-02-02T08:57:37.754051"
+    },
+    {
+      "state": "Kansas",
+      "state_code": "KS",
+      "anomaly_type": "divergent_from_region",
+      "severity": "critical",
+      "severity_score": 100,
+      "indicator": "overall_col",
+      "current_value": 13.35,
+      "expected_value": 2.65,
+      "deviation_percent": 402.98,
+      "z_score": 3.43,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Midwest"
+      },
+      "neighbor_comparison": {
+        "neighbors": [
+          "NE",
+          "CO",
+          "OK",
+          "MO"
+        ],
+        "neighbor_mean_change": 2.65,
+        "neighbor_std": 3.11,
+        "neighbor_values": {
+          "NE": 0.7521706533047243,
+          "CO": 4.957963918497158,
+          "OK": -1.4071573230983399,
+          "MO": 6.310590669177091
+        }
+      },
+      "explanation_hypothesis": "Cost growth (13.3%) significantly exceeds neighbors' average (2.7%)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.85,
+      "detection_timestamp": "2026-02-02T08:57:37.756005"
+    },
+    {
+      "state": "Kentucky",
+      "state_code": "KY",
+      "anomaly_type": "divergent_from_region",
+      "severity": "critical",
+      "severity_score": 100,
+      "indicator": "overall_col",
+      "current_value": 25.53,
+      "expected_value": -2.32,
+      "deviation_percent": 1200.54,
+      "z_score": 5.99,
+      "time_period": "2024",
+      "region_context": {
+        "region": "South"
+      },
+      "neighbor_comparison": {
+        "neighbors": [
+          "TN",
+          "MO",
+          "IL",
+          "IN",
+          "OH",
+          "WV",
+          "VA"
+        ],
+        "neighbor_mean_change": -2.32,
+        "neighbor_std": 4.65,
+        "neighbor_values": {
+          "TN": -3.982150149799783,
+          "MO": 6.310590669177091,
+          "IL": -6.59652230566978,
+          "IN": -6.880441561741776,
+          "OH": 3.0424870135452338,
+          "WV": -4.129956563958441,
+          "VA": -4.0042989331218335
+        }
+      },
+      "explanation_hypothesis": "Cost growth (25.5%) significantly exceeds neighbors' average (-2.3%)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.9,
+      "detection_timestamp": "2026-02-02T08:57:37.756080"
+    },
+    {
+      "state": "North Dakota",
+      "state_code": "ND",
+      "anomaly_type": "divergent_from_region",
+      "severity": "critical",
+      "severity_score": 100,
+      "indicator": "overall_col",
+      "current_value": -7.91,
+      "expected_value": 9.65,
+      "deviation_percent": -182.01,
+      "z_score": -4.69,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Midwest"
+      },
+      "neighbor_comparison": {
+        "neighbors": [
+          "MT",
+          "SD",
+          "MN"
+        ],
+        "neighbor_mean_change": 9.65,
+        "neighbor_std": 3.75,
+        "neighbor_values": {
+          "MT": 14.394313235455519,
+          "SD": 5.233845715723736,
+          "MN": 9.313317951232095
+        }
+      },
+      "explanation_hypothesis": "Cost growth (-7.9%) significantly below neighbors' average (9.6%)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.8,
+      "detection_timestamp": "2026-02-02T08:57:37.756638"
+    },
+    {
+      "state": "Oregon",
+      "state_code": "OR",
+      "anomaly_type": "divergent_from_region",
+      "severity": "critical",
+      "severity_score": 100,
+      "indicator": "overall_col",
+      "current_value": -2.96,
+      "expected_value": 14.37,
+      "deviation_percent": -120.59,
+      "z_score": -4.4,
+      "time_period": "2024",
+      "region_context": {
+        "region": "West"
+      },
+      "neighbor_comparison": {
+        "neighbors": [
+          "CA",
+          "WA",
+          "NV",
+          "ID"
+        ],
+        "neighbor_mean_change": 14.37,
+        "neighbor_std": 3.94,
+        "neighbor_values": {
+          "CA": 18.50074051919477,
+          "WA": 10.08484892922662,
+          "NV": 18.104404059600636,
+          "ID": 10.792135424213308
+        }
+      },
+      "explanation_hypothesis": "Cost growth (-3.0%) significantly below neighbors' average (14.4%)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.85,
+      "detection_timestamp": "2026-02-02T08:57:37.756765"
+    },
+    {
+      "state": "Ohio",
+      "state_code": "OH",
+      "anomaly_type": "rapid_growth",
+      "severity": "critical",
+      "severity_score": 99.96,
+      "indicator": "overall_col",
+      "current_value": 3.04,
+      "expected_value": -4.9,
+      "deviation_percent": 162.03,
+      "z_score": 3.2,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Overall Col costs increasing at 3.0% YoY, significantly above historical average of -4.9%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.86,
+      "detection_timestamp": "2026-02-02T08:57:37.746948"
+    },
+    {
+      "state": "New York",
+      "state_code": "NY",
+      "anomaly_type": "sudden_decline",
+      "severity": "critical",
+      "severity_score": 99.12,
+      "indicator": "food",
+      "current_value": 2.12,
+      "expected_value": 13.49,
+      "deviation_percent": -84.31,
+      "z_score": -3.16,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Food costs declining at 2.1% YoY, significantly below historical average of 13.5%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.86,
+      "detection_timestamp": "2026-02-02T08:57:37.745207"
+    },
+    {
+      "state": "Nebraska",
+      "state_code": "NE",
+      "anomaly_type": "rapid_growth",
+      "severity": "critical",
+      "severity_score": 98.41,
+      "indicator": "food",
+      "current_value": 3.25,
+      "expected_value": -0.95,
+      "deviation_percent": 442.57,
+      "z_score": 3.14,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Food costs increasing at 3.3% YoY, significantly above historical average of -0.9%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.86,
+      "detection_timestamp": "2026-02-02T08:57:37.742545"
+    },
+    {
+      "state": "Texas",
+      "state_code": "TX",
+      "anomaly_type": "rapid_growth",
+      "severity": "critical",
+      "severity_score": 96.47,
+      "indicator": "utilities",
+      "current_value": 35.8,
+      "expected_value": 8.97,
+      "deviation_percent": 299.08,
+      "z_score": 3.06,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Texas utilities costs spiking due to: (1) Grid reliability investments, (2) Extreme weather events increasing demand, (3) Natural gas price volatility, (4) Infrastructure modernization costs being passed to consumers.",
+      "related_events": [
+        "ERCOT grid investments: $8B planned",
+        "Summer 2024 heat waves driving peak demand",
+        "Natural gas price volatility continues",
+        "Renewable energy integration costs"
+      ],
+      "confidence": 0.85,
+      "detection_timestamp": "2026-02-02T08:57:37.751042"
+    },
+    {
+      "state": "District of Columbia",
+      "state_code": "DC",
+      "anomaly_type": "sudden_decline",
+      "severity": "critical",
+      "severity_score": 96.42,
+      "indicator": "overall_col",
+      "current_value": -12.75,
+      "expected_value": 0.44,
+      "deviation_percent": -3001.48,
+      "z_score": -3.06,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Overall Col costs declining at -12.7% YoY, significantly below historical average of 0.4%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.85,
+      "detection_timestamp": "2026-02-02T08:57:37.755112"
+    },
+    {
+      "state": "North Carolina",
+      "state_code": "NC",
+      "anomaly_type": "rapid_growth",
+      "severity": "critical",
+      "severity_score": 95.73,
+      "indicator": "overall_col",
+      "current_value": 1.95,
+      "expected_value": -7.78,
+      "deviation_percent": 125.09,
+      "z_score": 3.03,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Overall Col costs increasing at 2.0% YoY, significantly above historical average of -7.8%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.85,
+      "detection_timestamp": "2026-02-02T08:57:37.745848"
+    },
+    {
+      "state": "Maryland",
+      "state_code": "MD",
+      "anomaly_type": "rapid_growth",
+      "severity": "critical",
+      "severity_score": 95.69,
+      "indicator": "utilities",
+      "current_value": 63.82,
+      "expected_value": 39.06,
+      "deviation_percent": 63.37,
+      "z_score": 3.03,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Utilities costs increasing at 63.8% YoY, significantly above historical average of 39.1%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.85,
+      "detection_timestamp": "2026-02-02T08:57:37.739050"
+    },
+    {
+      "state": "Wyoming",
+      "state_code": "WY",
+      "anomaly_type": "divergent_from_region",
+      "severity": "critical",
+      "severity_score": 95.24,
+      "indicator": "overall_col",
+      "current_value": -10.45,
+      "expected_value": 9.12,
+      "deviation_percent": -214.56,
+      "z_score": -3.21,
+      "time_period": "2024",
+      "region_context": {
+        "region": "West"
+      },
+      "neighbor_comparison": {
+        "neighbors": [
+          "MT",
+          "ID",
+          "UT",
+          "CO",
+          "NE",
+          "SD"
+        ],
+        "neighbor_mean_change": 9.12,
+        "neighbor_std": 6.1,
+        "neighbor_values": {
+          "MT": 14.394313235455519,
+          "ID": 10.792135424213308,
+          "UT": 18.61720254673358,
+          "CO": 4.957963918497158,
+          "NE": 0.7521706533047243,
+          "SD": 5.233845715723736
+        }
+      },
+      "explanation_hypothesis": "Cost growth (-10.5%) significantly below neighbors' average (9.1%)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.9,
+      "detection_timestamp": "2026-02-02T08:57:37.757193"
+    },
+    {
+      "state": "Idaho",
+      "state_code": "ID",
+      "anomaly_type": "rapid_growth",
+      "severity": "critical",
+      "severity_score": 95,
+      "indicator": "col_rank",
+      "current_value": 20,
+      "expected_value": 32,
+      "deviation_percent": 24,
+      "z_score": 2.4,
+      "time_period": "2024",
+      "region_context": {
+        "region": "West"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Idaho experiencing housing cost surge due to: (1) Remote work migration from high-cost states, (2) Limited housing inventory, (3) Rapid population growth (+2.1% YoY), (4) Speculative investment activity. Neighboring states show stable trends, suggesting Idaho-specific demand shock.",
+      "related_events": [
+        "Boise metro area population growth +3.2% (2023-2024)",
+        "Major tech companies establishing remote work hubs",
+        "Housing inventory at historic lows (<1 month supply)",
+        "Median home price increased 35% YoY"
+      ],
+      "confidence": 0.85,
+      "detection_timestamp": "2026-02-02T08:57:37.734662"
+    },
+    {
+      "state": "Tennessee",
+      "state_code": "TN",
+      "anomaly_type": "rapid_growth",
+      "severity": "critical",
+      "severity_score": 95,
+      "indicator": "col_rank",
+      "current_value": 18,
+      "expected_value": 28,
+      "deviation_percent": 20,
+      "z_score": 2.0,
+      "time_period": "2024",
+      "region_context": {
+        "region": "South"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Tennessee rank improvement driven by: (1) Nashville/Davidson County rapid appreciation, (2) Corporate relocations (healthcare, tech), (3) No state income tax attracting high earners, (4) Limited housing supply in desirable areas.",
+      "related_events": [
+        "Nashville population growth +2.1%",
+        "Oracle, Amazon expanding operations",
+        "Tourism sector post-pandemic boom",
+        "Housing affordability declining rapidly"
+      ],
+      "confidence": 0.85,
+      "detection_timestamp": "2026-02-02T08:57:37.750535"
+    },
+    {
+      "state": "Maryland",
+      "state_code": "MD",
+      "anomaly_type": "rapid_growth",
+      "severity": "high",
+      "severity_score": 94.37,
+      "indicator": "food",
+      "current_value": 12.16,
+      "expected_value": -5.89,
+      "deviation_percent": 306.23,
+      "z_score": 2.97,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Food costs increasing at 12.2% YoY, significantly above historical average of -5.9%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.85,
+      "detection_timestamp": "2026-02-02T08:57:37.738940"
+    },
+    {
+      "state": "Indiana",
+      "state_code": "IN",
+      "anomaly_type": "sudden_decline",
+      "severity": "high",
+      "severity_score": 92.34,
+      "indicator": "healthcare",
+      "current_value": -5.58,
+      "expected_value": 17.14,
+      "deviation_percent": -132.54,
+      "z_score": -2.89,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Healthcare costs declining at -5.6% YoY, significantly below historical average of 17.1%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.84,
+      "detection_timestamp": "2026-02-02T08:57:37.735612"
+    },
+    {
+      "state": "West Virginia",
+      "state_code": "WV",
+      "anomaly_type": "sudden_decline",
+      "severity": "high",
+      "severity_score": 91.84,
+      "indicator": "food",
+      "current_value": -9.22,
+      "expected_value": -0.07,
+      "deviation_percent": -12717.16,
+      "z_score": -2.87,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Food costs declining at -9.2% YoY, significantly below historical average of -0.1%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.84,
+      "detection_timestamp": "2026-02-02T08:57:37.753485"
+    },
+    {
+      "state": "Pennsylvania",
+      "state_code": "PA",
+      "anomaly_type": "sudden_decline",
+      "severity": "high",
+      "severity_score": 91.58,
+      "indicator": "healthcare",
+      "current_value": -11.98,
+      "expected_value": 7.28,
+      "deviation_percent": -264.45,
+      "z_score": -2.86,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Healthcare costs declining at -12.0% YoY, significantly below historical average of 7.3%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.84,
+      "detection_timestamp": "2026-02-02T08:57:37.748357"
+    },
+    {
+      "state": "District of Columbia",
+      "state_code": "DC",
+      "anomaly_type": "sudden_decline",
+      "severity": "high",
+      "severity_score": 91.47,
+      "indicator": "transportation",
+      "current_value": -39.58,
+      "expected_value": -10.22,
+      "deviation_percent": -287.44,
+      "z_score": -2.86,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Transportation costs declining at -39.6% YoY, significantly below historical average of -10.2%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.84,
+      "detection_timestamp": "2026-02-02T08:57:37.755033"
+    },
+    {
+      "state": "Pennsylvania",
+      "state_code": "PA",
+      "anomaly_type": "sudden_decline",
+      "severity": "high",
+      "severity_score": 91.28,
+      "indicator": "utilities",
+      "current_value": -38.67,
+      "expected_value": -22.98,
+      "deviation_percent": -68.23,
+      "z_score": -2.85,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Utilities costs declining at -38.7% YoY, significantly below historical average of -23.0%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.84,
+      "detection_timestamp": "2026-02-02T08:57:37.748428"
+    },
+    {
+      "state": "Iowa",
+      "state_code": "IA",
+      "anomaly_type": "sudden_decline",
+      "severity": "high",
+      "severity_score": 90.48,
+      "indicator": "housing",
+      "current_value": -0.62,
+      "expected_value": 12.43,
+      "deviation_percent": -104.95,
+      "z_score": -2.82,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Housing costs declining at -0.6% YoY, significantly below historical average of 12.4%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.84,
+      "detection_timestamp": "2026-02-02T08:57:37.736171"
+    },
+    {
+      "state": "Minnesota",
+      "state_code": "MN",
+      "anomaly_type": "sudden_decline",
+      "severity": "high",
+      "severity_score": 89.51,
+      "indicator": "transportation",
+      "current_value": -20.31,
+      "expected_value": 4.98,
+      "deviation_percent": -507.56,
+      "z_score": -2.78,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Transportation costs declining at -20.3% YoY, significantly below historical average of 5.0%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.84,
+      "detection_timestamp": "2026-02-02T08:57:37.740556"
+    },
+    {
+      "state": "Arkansas",
+      "state_code": "AR",
+      "anomaly_type": "divergent_from_region",
+      "severity": "high",
+      "severity_score": 89.39,
+      "indicator": "overall_col",
+      "current_value": 12.33,
+      "expected_value": 1.52,
+      "deviation_percent": 713.91,
+      "z_score": 2.98,
+      "time_period": "2024",
+      "region_context": {
+        "region": "South"
+      },
+      "neighbor_comparison": {
+        "neighbors": [
+          "OK",
+          "MO",
+          "TN",
+          "MS",
+          "LA",
+          "TX"
+        ],
+        "neighbor_mean_change": 1.52,
+        "neighbor_std": 3.64,
+        "neighbor_values": {
+          "OK": -1.4071573230983399,
+          "MO": 6.310590669177091,
+          "TN": -3.982150149799783,
+          "MS": 0.6749475284914456,
+          "LA": 5.602576701269004,
+          "TX": 1.8940467673061678
+        }
+      },
+      "explanation_hypothesis": "Cost growth (12.3%) significantly exceeds neighbors' average (1.5%)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.9,
+      "detection_timestamp": "2026-02-02T08:57:37.755536"
+    },
+    {
+      "state": "Kentucky",
+      "state_code": "KY",
+      "anomaly_type": "sudden_decline",
+      "severity": "high",
+      "severity_score": 88.59,
+      "indicator": "food",
+      "current_value": 4.03,
+      "expected_value": 11.53,
+      "deviation_percent": -65.04,
+      "z_score": -2.74,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Food costs declining at 4.0% YoY, significantly below historical average of 11.5%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.84,
+      "detection_timestamp": "2026-02-02T08:57:37.737494"
+    },
+    {
+      "state": "Arkansas",
+      "state_code": "AR",
+      "anomaly_type": "sudden_decline",
+      "severity": "high",
+      "severity_score": 88.14,
+      "indicator": "healthcare",
+      "current_value": 9.58,
+      "expected_value": 23.86,
+      "deviation_percent": -59.85,
+      "z_score": -2.73,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Healthcare costs declining at 9.6% YoY, significantly below historical average of 23.9%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.84,
+      "detection_timestamp": "2026-02-02T08:57:37.730375"
+    },
+    {
+      "state": "Maryland",
+      "state_code": "MD",
+      "anomaly_type": "rapid_growth",
+      "severity": "high",
+      "severity_score": 87.25,
+      "indicator": "overall_col",
+      "current_value": 17.0,
+      "expected_value": 5.84,
+      "deviation_percent": 191.19,
+      "z_score": 2.69,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Overall Col costs increasing at 17.0% YoY, significantly above historical average of 5.8%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.83,
+      "detection_timestamp": "2026-02-02T08:57:37.739099"
+    },
+    {
+      "state": "South Dakota",
+      "state_code": "SD",
+      "anomaly_type": "sudden_decline",
+      "severity": "high",
+      "severity_score": 87.02,
+      "indicator": "utilities",
+      "current_value": 9.91,
+      "expected_value": 32.81,
+      "deviation_percent": -69.79,
+      "z_score": -2.68,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Utilities costs declining at 9.9% YoY, significantly below historical average of 32.8%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.83,
+      "detection_timestamp": "2026-02-02T08:57:37.749928"
+    },
+    {
+      "state": "Nebraska",
+      "state_code": "NE",
+      "anomaly_type": "sudden_decline",
+      "severity": "high",
+      "severity_score": 86.91,
+      "indicator": "overall_col",
+      "current_value": 0.75,
+      "expected_value": 8.32,
+      "deviation_percent": -90.96,
+      "z_score": -2.68,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Overall Col costs declining at 0.8% YoY, significantly below historical average of 8.3%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.83,
+      "detection_timestamp": "2026-02-02T08:57:37.742689"
+    },
+    {
+      "state": "Massachusetts",
+      "state_code": "MA",
+      "anomaly_type": "sudden_decline",
+      "severity": "high",
+      "severity_score": 86.88,
+      "indicator": "overall_col",
+      "current_value": -8.38,
+      "expected_value": -0.75,
+      "deviation_percent": -1024.62,
+      "z_score": -2.68,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Overall Col costs declining at -8.4% YoY, significantly below historical average of -0.7%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.83,
+      "detection_timestamp": "2026-02-02T08:57:37.739607"
+    },
+    {
+      "state": "Utah",
+      "state_code": "UT",
+      "anomaly_type": "rapid_growth",
+      "severity": "high",
+      "severity_score": 84.76,
+      "indicator": "overall_col",
+      "current_value": 18.62,
+      "expected_value": -1.37,
+      "deviation_percent": 1459.32,
+      "z_score": 2.59,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Overall Col costs increasing at 18.6% YoY, significantly above historical average of -1.4%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.83,
+      "detection_timestamp": "2026-02-02T08:57:37.751613"
+    },
+    {
+      "state": "Indiana",
+      "state_code": "IN",
+      "anomaly_type": "sudden_decline",
+      "severity": "high",
+      "severity_score": 84.69,
+      "indicator": "overall_col",
+      "current_value": -6.88,
+      "expected_value": 2.99,
+      "deviation_percent": -330.21,
+      "z_score": -2.59,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Overall Col costs declining at -6.9% YoY, significantly below historical average of 3.0%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.83,
+      "detection_timestamp": "2026-02-02T08:57:37.735755"
+    },
+    {
+      "state": "North Carolina",
+      "state_code": "NC",
+      "anomaly_type": "rapid_growth",
+      "severity": "high",
+      "severity_score": 84.08,
+      "indicator": "utilities",
+      "current_value": 26.11,
+      "expected_value": 1.02,
+      "deviation_percent": 2450.56,
+      "z_score": 2.56,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Utilities costs increasing at 26.1% YoY, significantly above historical average of 1.0%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.83,
+      "detection_timestamp": "2026-02-02T08:57:37.745806"
+    },
+    {
+      "state": "North Dakota",
+      "state_code": "ND",
+      "anomaly_type": "sudden_decline",
+      "severity": "high",
+      "severity_score": 84.03,
+      "indicator": "overall_col",
+      "current_value": -7.91,
+      "expected_value": -1.86,
+      "deviation_percent": -326.43,
+      "z_score": -2.56,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Overall Col costs declining at -7.9% YoY, significantly below historical average of -1.9%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.83,
+      "detection_timestamp": "2026-02-02T08:57:37.746451"
+    },
+    {
+      "state": "Minnesota",
+      "state_code": "MN",
+      "anomaly_type": "sudden_decline",
+      "severity": "high",
+      "severity_score": 83.81,
+      "indicator": "overall_col",
+      "current_value": 9.31,
+      "expected_value": 21.19,
+      "deviation_percent": -56.05,
+      "z_score": -2.55,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Overall Col costs declining at 9.3% YoY, significantly below historical average of 21.2%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.83,
+      "detection_timestamp": "2026-02-02T08:57:37.740637"
+    },
+    {
+      "state": "Minnesota",
+      "state_code": "MN",
+      "anomaly_type": "sudden_decline",
+      "severity": "high",
+      "severity_score": 83.46,
+      "indicator": "healthcare",
+      "current_value": 2.38,
+      "expected_value": 15.48,
+      "deviation_percent": -84.6,
+      "z_score": -2.54,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Healthcare costs declining at 2.4% YoY, significantly below historical average of 15.5%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.83,
+      "detection_timestamp": "2026-02-02T08:57:37.740513"
+    },
+    {
+      "state": "Utah",
+      "state_code": "UT",
+      "anomaly_type": "rapid_growth",
+      "severity": "high",
+      "severity_score": 83.44,
+      "indicator": "food",
+      "current_value": 15.52,
+      "expected_value": 0.43,
+      "deviation_percent": 3510.77,
+      "z_score": 2.54,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Food costs increasing at 15.5% YoY, significantly above historical average of 0.4%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.83,
+      "detection_timestamp": "2026-02-02T08:57:37.751484"
+    },
+    {
+      "state": "Michigan",
+      "state_code": "MI",
+      "anomaly_type": "sudden_decline",
+      "severity": "high",
+      "severity_score": 82.78,
+      "indicator": "healthcare",
+      "current_value": -4.68,
+      "expected_value": 7.95,
+      "deviation_percent": -158.93,
+      "z_score": -2.51,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Healthcare costs declining at -4.7% YoY, significantly below historical average of 7.9%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.83,
+      "detection_timestamp": "2026-02-02T08:57:37.739996"
+    },
+    {
+      "state": "Maryland",
+      "state_code": "MD",
+      "anomaly_type": "divergent_from_region",
+      "severity": "high",
+      "severity_score": 82.67,
+      "indicator": "overall_col",
+      "current_value": 17.0,
+      "expected_value": -2.52,
+      "deviation_percent": 774.21,
+      "z_score": 2.71,
+      "time_period": "2024",
+      "region_context": {
+        "region": "South"
+      },
+      "neighbor_comparison": {
+        "neighbors": [
+          "DE",
+          "PA",
+          "WV",
+          "VA"
+        ],
+        "neighbor_mean_change": -2.52,
+        "neighbor_std": 7.21,
+        "neighbor_values": {
+          "DE": 8.986689397127696,
+          "PA": -10.93971503724498,
+          "WV": -4.129956563958441,
+          "VA": -4.0042989331218335
+        }
+      },
+      "explanation_hypothesis": "Cost growth (17.0%) significantly exceeds neighbors' average (-2.5%)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.85,
+      "detection_timestamp": "2026-02-02T08:57:37.756172"
+    },
+    {
+      "state": "Texas",
+      "state_code": "TX",
+      "anomaly_type": "sudden_decline",
+      "severity": "medium",
+      "severity_score": 80.93,
+      "indicator": "food",
+      "current_value": -11.74,
+      "expected_value": 1.66,
+      "deviation_percent": -806.9,
+      "z_score": -2.44,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Food costs declining at -11.7% YoY, significantly below historical average of 1.7%",
+      "related_events": [
+        "ERCOT grid investments: $8B planned",
+        "Summer 2024 heat waves driving peak demand",
+        "Natural gas price volatility continues",
+        "Renewable energy integration costs"
+      ],
+      "confidence": 0.82,
+      "detection_timestamp": "2026-02-02T08:57:37.750917"
+    },
+    {
+      "state": "Kansas",
+      "state_code": "KS",
+      "anomaly_type": "rapid_growth",
+      "severity": "medium",
+      "severity_score": 80.93,
+      "indicator": "utilities",
+      "current_value": 16.51,
+      "expected_value": -2.24,
+      "deviation_percent": 836.2,
+      "z_score": 2.44,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Utilities costs increasing at 16.5% YoY, significantly above historical average of -2.2%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.82,
+      "detection_timestamp": "2026-02-02T08:57:37.737080"
+    },
+    {
+      "state": "Wyoming",
+      "state_code": "WY",
+      "anomaly_type": "sudden_decline",
+      "severity": "high",
+      "severity_score": 80,
+      "indicator": "col_rank",
+      "current_value": 45,
+      "expected_value": 37,
+      "deviation_percent": -16,
+      "z_score": -1.6,
+      "time_period": "2024",
+      "region_context": {
+        "region": "West"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Cost of living rank dropped 8 positions (from #37 to #45), indicating relative cost decreases",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.85,
+      "detection_timestamp": "2026-02-02T08:57:37.754617"
+    },
+    {
+      "state": "Texas",
+      "state_code": "TX",
+      "anomaly_type": "rapid_growth",
+      "severity": "medium",
+      "severity_score": 79.45,
+      "indicator": "housing",
+      "current_value": 17.79,
+      "expected_value": -15.73,
+      "deviation_percent": 213.14,
+      "z_score": 2.38,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Texas utilities costs spiking due to: (1) Grid reliability investments, (2) Extreme weather events increasing demand, (3) Natural gas price volatility, (4) Infrastructure modernization costs being passed to consumers.",
+      "related_events": [
+        "ERCOT grid investments: $8B planned",
+        "Summer 2024 heat waves driving peak demand",
+        "Natural gas price volatility continues",
+        "Renewable energy integration costs"
+      ],
+      "confidence": 0.82,
+      "detection_timestamp": "2026-02-02T08:57:37.750874"
+    },
+    {
+      "state": "Indiana",
+      "state_code": "IN",
+      "anomaly_type": "sudden_decline",
+      "severity": "medium",
+      "severity_score": 79.04,
+      "indicator": "food",
+      "current_value": -9.22,
+      "expected_value": 0.73,
+      "deviation_percent": -1358.22,
+      "z_score": -2.36,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Food costs declining at -9.2% YoY, significantly below historical average of 0.7%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.82,
+      "detection_timestamp": "2026-02-02T08:57:37.735559"
+    },
+    {
+      "state": "Vermont",
+      "state_code": "VT",
+      "anomaly_type": "sudden_decline",
+      "severity": "medium",
+      "severity_score": 78.5,
+      "indicator": "utilities",
+      "current_value": -30.56,
+      "expected_value": -8.79,
+      "deviation_percent": -247.7,
+      "z_score": -2.34,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Utilities costs declining at -30.6% YoY, significantly below historical average of -8.8%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.82,
+      "detection_timestamp": "2026-02-02T08:57:37.752110"
+    },
+    {
+      "state": "New Mexico",
+      "state_code": "NM",
+      "anomaly_type": "sudden_decline",
+      "severity": "medium",
+      "severity_score": 77.99,
+      "indicator": "food",
+      "current_value": 5.29,
+      "expected_value": 16.0,
+      "deviation_percent": -66.96,
+      "z_score": -2.32,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Food costs declining at 5.3% YoY, significantly below historical average of 16.0%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.82,
+      "detection_timestamp": "2026-02-02T08:57:37.744718"
+    },
+    {
+      "state": "Connecticut",
+      "state_code": "CT",
+      "anomaly_type": "divergent_from_region",
+      "severity": "high",
+      "severity_score": 77.62,
+      "indicator": "overall_col",
+      "current_value": 18.42,
+      "expected_value": 0.75,
+      "deviation_percent": 2356.53,
+      "z_score": 2.5,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Northeast"
+      },
+      "neighbor_comparison": {
+        "neighbors": [
+          "NY",
+          "MA",
+          "RI"
+        ],
+        "neighbor_mean_change": 0.75,
+        "neighbor_std": 7.06,
+        "neighbor_values": {
+          "NY": 1.836600221654626,
+          "MA": -8.383131858224967,
+          "RI": 8.796427181678801
+        }
+      },
+      "explanation_hypothesis": "Cost growth (18.4%) significantly exceeds neighbors' average (0.7%)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.8,
+      "detection_timestamp": "2026-02-02T08:57:37.755661"
+    },
+    {
+      "state": "South Dakota",
+      "state_code": "SD",
+      "anomaly_type": "sudden_decline",
+      "severity": "medium",
+      "severity_score": 77.56,
+      "indicator": "healthcare",
+      "current_value": 9.11,
+      "expected_value": 17.22,
+      "deviation_percent": -47.08,
+      "z_score": -2.3,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Healthcare costs declining at 9.1% YoY, significantly below historical average of 17.2%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.82,
+      "detection_timestamp": "2026-02-02T08:57:37.749858"
+    },
+    {
+      "state": "Oregon",
+      "state_code": "OR",
+      "anomaly_type": "sudden_decline",
+      "severity": "medium",
+      "severity_score": 77.06,
+      "indicator": "overall_col",
+      "current_value": -2.96,
+      "expected_value": 8.45,
+      "deviation_percent": -135.01,
+      "z_score": -2.28,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Overall Col costs declining at -3.0% YoY, significantly below historical average of 8.5%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.81,
+      "detection_timestamp": "2026-02-02T08:57:37.747944"
+    },
+    {
+      "state": "Tennessee",
+      "state_code": "TN",
+      "anomaly_type": "rapid_growth",
+      "severity": "medium",
+      "severity_score": 77.0,
+      "indicator": "food",
+      "current_value": 1.53,
+      "expected_value": -5.59,
+      "deviation_percent": 127.32,
+      "z_score": 2.28,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Tennessee rank improvement driven by: (1) Nashville/Davidson County rapid appreciation, (2) Corporate relocations (healthcare, tech), (3) No state income tax attracting high earners, (4) Limited housing supply in desirable areas.",
+      "related_events": [
+        "Nashville population growth +2.1%",
+        "Oracle, Amazon expanding operations",
+        "Tourism sector post-pandemic boom",
+        "Housing affordability declining rapidly"
+      ],
+      "confidence": 0.81,
+      "detection_timestamp": "2026-02-02T08:57:37.750402"
+    },
+    {
+      "state": "Texas",
+      "state_code": "TX",
+      "anomaly_type": "rapid_growth",
+      "severity": "medium",
+      "severity_score": 76.65,
+      "indicator": "healthcare",
+      "current_value": 10.88,
+      "expected_value": 1.14,
+      "deviation_percent": 854.74,
+      "z_score": 2.27,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Texas utilities costs spiking due to: (1) Grid reliability investments, (2) Extreme weather events increasing demand, (3) Natural gas price volatility, (4) Infrastructure modernization costs being passed to consumers.",
+      "related_events": [
+        "ERCOT grid investments: $8B planned",
+        "Summer 2024 heat waves driving peak demand",
+        "Natural gas price volatility continues",
+        "Renewable energy integration costs"
+      ],
+      "confidence": 0.81,
+      "detection_timestamp": "2026-02-02T08:57:37.750959"
+    },
+    {
+      "state": "Massachusetts",
+      "state_code": "MA",
+      "anomaly_type": "sudden_decline",
+      "severity": "medium",
+      "severity_score": 76.5,
+      "indicator": "housing",
+      "current_value": -29.21,
+      "expected_value": -13.87,
+      "deviation_percent": -110.66,
+      "z_score": -2.26,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Housing costs declining at -29.2% YoY, significantly below historical average of -13.9%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.81,
+      "detection_timestamp": "2026-02-02T08:57:37.739450"
+    },
+    {
+      "state": "Hawaii",
+      "state_code": "HI",
+      "anomaly_type": "rapid_growth",
+      "severity": "medium",
+      "severity_score": 76.1,
+      "indicator": "healthcare",
+      "current_value": 25.41,
+      "expected_value": 4.85,
+      "deviation_percent": 423.72,
+      "z_score": 2.24,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Healthcare costs increasing at 25.4% YoY, significantly above historical average of 4.9%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.81,
+      "detection_timestamp": "2026-02-02T08:57:37.734088"
+    },
+    {
+      "state": "Wisconsin",
+      "state_code": "WI",
+      "anomaly_type": "sudden_decline",
+      "severity": "medium",
+      "severity_score": 76.06,
+      "indicator": "overall_col",
+      "current_value": -4.57,
+      "expected_value": 3.66,
+      "deviation_percent": -224.89,
+      "z_score": -2.24,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Overall Col costs declining at -4.6% YoY, significantly below historical average of 3.7%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.81,
+      "detection_timestamp": "2026-02-02T08:57:37.754107"
+    },
+    {
+      "state": "Oklahoma",
+      "state_code": "OK",
+      "anomaly_type": "rapid_growth",
+      "severity": "medium",
+      "severity_score": 75.32,
+      "indicator": "utilities",
+      "current_value": 17.92,
+      "expected_value": -4.33,
+      "deviation_percent": 513.81,
+      "z_score": 2.21,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Utilities costs increasing at 17.9% YoY, significantly above historical average of -4.3%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.81,
+      "detection_timestamp": "2026-02-02T08:57:37.747435"
+    },
+    {
+      "state": "Alabama",
+      "state_code": "AL",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "transportation",
+      "current_value": 2.21,
+      "expected_value": 0.75,
+      "deviation_percent": 193.27,
+      "z_score": 2.21,
+      "time_period": "2024",
+      "region_context": {
+        "region": "South"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in transportation costs (CV: 2.21 vs historical 0.75)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.729245"
+    },
+    {
+      "state": "Alabama",
+      "state_code": "AL",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "utilities",
+      "current_value": 6.44,
+      "expected_value": 0.75,
+      "deviation_percent": 757.47,
+      "z_score": 6.44,
+      "time_period": "2024",
+      "region_context": {
+        "region": "South"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in utilities costs (CV: 6.44 vs historical 0.75)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.729318"
+    },
+    {
+      "state": "Arkansas",
+      "state_code": "AR",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "food",
+      "current_value": 3.64,
+      "expected_value": 0.64,
+      "deviation_percent": 470.26,
+      "z_score": 3.64,
+      "time_period": "2024",
+      "region_context": {
+        "region": "South"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in food costs (CV: 3.64 vs historical 0.64)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.730594"
+    },
+    {
+      "state": "Arkansas",
+      "state_code": "AR",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "utilities",
+      "current_value": 3.59,
+      "expected_value": 0.28,
+      "deviation_percent": 1162.58,
+      "z_score": 3.59,
+      "time_period": "2024",
+      "region_context": {
+        "region": "South"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in utilities costs (CV: 3.59 vs historical 0.28)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.730787"
+    },
+    {
+      "state": "California",
+      "state_code": "CA",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "food",
+      "current_value": 4.07,
+      "expected_value": 0.33,
+      "deviation_percent": 1118.37,
+      "z_score": 4.07,
+      "time_period": "2024",
+      "region_context": {
+        "region": "West"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in food costs (CV: 4.07 vs historical 0.33)",
+      "related_events": [
+        "Remote work stabilizing at 30% of workforce",
+        "EV adoption rate: 25% of new vehicle sales",
+        "Public transit ridership recovering",
+        "Gas prices declining from 2022 peaks"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.731109"
+    },
+    {
+      "state": "California",
+      "state_code": "CA",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "transportation",
+      "current_value": 1.14,
+      "expected_value": 0.53,
+      "deviation_percent": 115.38,
+      "z_score": 1.14,
+      "time_period": "2024",
+      "region_context": {
+        "region": "West"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in transportation costs (CV: 1.14 vs historical 0.53)",
+      "related_events": [
+        "Remote work stabilizing at 30% of workforce",
+        "EV adoption rate: 25% of new vehicle sales",
+        "Public transit ridership recovering",
+        "Gas prices declining from 2022 peaks"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.731233"
+    },
+    {
+      "state": "Colorado",
+      "state_code": "CO",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "utilities",
+      "current_value": 1.01,
+      "expected_value": 0.34,
+      "deviation_percent": 192.92,
+      "z_score": 1.01,
+      "time_period": "2024",
+      "region_context": {
+        "region": "West"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in utilities costs (CV: 1.01 vs historical 0.34)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.731968"
+    },
+    {
+      "state": "Connecticut",
+      "state_code": "CT",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "healthcare",
+      "current_value": 0.93,
+      "expected_value": 0.28,
+      "deviation_percent": 229.43,
+      "z_score": 0.93,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Northeast"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in healthcare costs (CV: 0.93 vs historical 0.28)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.732407"
+    },
+    {
+      "state": "Florida",
+      "state_code": "FL",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "food",
+      "current_value": 2.8,
+      "expected_value": 1.4,
+      "deviation_percent": 100.5,
+      "z_score": 2.8,
+      "time_period": "2024",
+      "region_context": {
+        "region": "South"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in food costs (CV: 2.80 vs historical 1.40)",
+      "related_events": [
+        "Population growth of +1.9% leads nation",
+        "Property insurance crisis: major carriers exiting",
+        "Hurricane Ian recovery costs impacting construction",
+        "Short-term rental regulations being debated"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.733312"
+    },
+    {
+      "state": "Georgia",
+      "state_code": "GA",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "utilities",
+      "current_value": 0.67,
+      "expected_value": 0.31,
+      "deviation_percent": 115.82,
+      "z_score": 0.67,
+      "time_period": "2024",
+      "region_context": {
+        "region": "South"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in utilities costs (CV: 0.67 vs historical 0.31)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.733961"
+    },
+    {
+      "state": "Idaho",
+      "state_code": "ID",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "utilities",
+      "current_value": 2.25,
+      "expected_value": 0.34,
+      "deviation_percent": 554.18,
+      "z_score": 2.25,
+      "time_period": "2024",
+      "region_context": {
+        "region": "West"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in utilities costs (CV: 2.25 vs historical 0.34)",
+      "related_events": [
+        "Boise metro area population growth +3.2% (2023-2024)",
+        "Major tech companies establishing remote work hubs",
+        "Housing inventory at historic lows (<1 month supply)",
+        "Median home price increased 35% YoY"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.734963"
+    },
+    {
+      "state": "Illinois",
+      "state_code": "IL",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "healthcare",
+      "current_value": 1.1,
+      "expected_value": 0.3,
+      "deviation_percent": 270.81,
+      "z_score": 1.1,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Midwest"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in healthcare costs (CV: 1.10 vs historical 0.30)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.735373"
+    },
+    {
+      "state": "Indiana",
+      "state_code": "IN",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "healthcare",
+      "current_value": 0.98,
+      "expected_value": 0.24,
+      "deviation_percent": 315.43,
+      "z_score": 0.98,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Midwest"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in healthcare costs (CV: 0.98 vs historical 0.24)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.735942"
+    },
+    {
+      "state": "Indiana",
+      "state_code": "IN",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "transportation",
+      "current_value": 69.52,
+      "expected_value": 0.92,
+      "deviation_percent": 7432.51,
+      "z_score": 69.52,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Midwest"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in transportation costs (CV: 69.52 vs historical 0.92)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.736026"
+    },
+    {
+      "state": "Iowa",
+      "state_code": "IA",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "housing",
+      "current_value": 0.72,
+      "expected_value": 0.19,
+      "deviation_percent": 273.01,
+      "z_score": 0.72,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Midwest"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in housing costs (CV: 0.72 vs historical 0.19)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.736514"
+    },
+    {
+      "state": "Iowa",
+      "state_code": "IA",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "food",
+      "current_value": 2.42,
+      "expected_value": 0.68,
+      "deviation_percent": 256.87,
+      "z_score": 2.42,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Midwest"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in food costs (CV: 2.42 vs historical 0.68)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.736624"
+    },
+    {
+      "state": "Iowa",
+      "state_code": "IA",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "utilities",
+      "current_value": 1.72,
+      "expected_value": 0.74,
+      "deviation_percent": 134.1,
+      "z_score": 1.72,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Midwest"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in utilities costs (CV: 1.72 vs historical 0.74)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.736895"
+    },
+    {
+      "state": "Kansas",
+      "state_code": "KS",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "healthcare",
+      "current_value": 2.87,
+      "expected_value": 0.65,
+      "deviation_percent": 339.38,
+      "z_score": 2.87,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Midwest"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in healthcare costs (CV: 2.87 vs historical 0.65)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.737308"
+    },
+    {
+      "state": "Louisiana",
+      "state_code": "LA",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "food",
+      "current_value": 1.82,
+      "expected_value": 0.27,
+      "deviation_percent": 564.1,
+      "z_score": 1.82,
+      "time_period": "2024",
+      "region_context": {
+        "region": "South"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in food costs (CV: 1.82 vs historical 0.27)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.738236"
+    },
+    {
+      "state": "Louisiana",
+      "state_code": "LA",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "healthcare",
+      "current_value": 12.99,
+      "expected_value": 0.22,
+      "deviation_percent": 5727.91,
+      "z_score": 12.99,
+      "time_period": "2024",
+      "region_context": {
+        "region": "South"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in healthcare costs (CV: 12.99 vs historical 0.22)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.738306"
+    },
+    {
+      "state": "Maryland",
+      "state_code": "MD",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "food",
+      "current_value": 2.4,
+      "expected_value": 0.3,
+      "deviation_percent": 699.38,
+      "z_score": 2.4,
+      "time_period": "2024",
+      "region_context": {
+        "region": "South"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in food costs (CV: 2.40 vs historical 0.30)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.739239"
+    },
+    {
+      "state": "Michigan",
+      "state_code": "MI",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "food",
+      "current_value": 0.95,
+      "expected_value": 0.25,
+      "deviation_percent": 274.22,
+      "z_score": 0.95,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Midwest"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in food costs (CV: 0.95 vs historical 0.25)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.740234"
+    },
+    {
+      "state": "Michigan",
+      "state_code": "MI",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "healthcare",
+      "current_value": 1.94,
+      "expected_value": 0.26,
+      "deviation_percent": 650.12,
+      "z_score": 1.94,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Midwest"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in healthcare costs (CV: 1.94 vs historical 0.26)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.740302"
+    },
+    {
+      "state": "Minnesota",
+      "state_code": "MN",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "transportation",
+      "current_value": 1.87,
+      "expected_value": 0.4,
+      "deviation_percent": 364.51,
+      "z_score": 1.87,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Midwest"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in transportation costs (CV: 1.87 vs historical 0.40)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.740889"
+    },
+    {
+      "state": "Minnesota",
+      "state_code": "MN",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "utilities",
+      "current_value": 0.78,
+      "expected_value": 0.14,
+      "deviation_percent": 455.18,
+      "z_score": 0.78,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Midwest"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in utilities costs (CV: 0.78 vs historical 0.14)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.740956"
+    },
+    {
+      "state": "Mississippi",
+      "state_code": "MS",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "housing",
+      "current_value": 1.82,
+      "expected_value": 0.23,
+      "deviation_percent": 688.31,
+      "z_score": 1.82,
+      "time_period": "2024",
+      "region_context": {
+        "region": "South"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in housing costs (CV: 1.82 vs historical 0.23)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.741220"
+    },
+    {
+      "state": "Mississippi",
+      "state_code": "MS",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "healthcare",
+      "current_value": 7.38,
+      "expected_value": 0.52,
+      "deviation_percent": 1333.4,
+      "z_score": 7.38,
+      "time_period": "2024",
+      "region_context": {
+        "region": "South"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in healthcare costs (CV: 7.38 vs historical 0.52)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.741345"
+    },
+    {
+      "state": "Mississippi",
+      "state_code": "MS",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "transportation",
+      "current_value": 5.9,
+      "expected_value": 0.73,
+      "deviation_percent": 706.95,
+      "z_score": 5.9,
+      "time_period": "2024",
+      "region_context": {
+        "region": "South"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in transportation costs (CV: 5.90 vs historical 0.73)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.741414"
+    },
+    {
+      "state": "Missouri",
+      "state_code": "MO",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "healthcare",
+      "current_value": 1.84,
+      "expected_value": 0.26,
+      "deviation_percent": 596.97,
+      "z_score": 1.84,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Midwest"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in healthcare costs (CV: 1.84 vs historical 0.26)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.741845"
+    },
+    {
+      "state": "Nebraska",
+      "state_code": "NE",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "housing",
+      "current_value": 2.02,
+      "expected_value": 0.43,
+      "deviation_percent": 371.14,
+      "z_score": 2.02,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Midwest"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in housing costs (CV: 2.02 vs historical 0.43)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.742772"
+    },
+    {
+      "state": "Nebraska",
+      "state_code": "NE",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "food",
+      "current_value": 7.78,
+      "expected_value": 1.45,
+      "deviation_percent": 435.75,
+      "z_score": 7.78,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Midwest"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in food costs (CV: 7.78 vs historical 1.45)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.742840"
+    },
+    {
+      "state": "Nebraska",
+      "state_code": "NE",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "healthcare",
+      "current_value": 1.19,
+      "expected_value": 0.21,
+      "deviation_percent": 461.7,
+      "z_score": 1.19,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Midwest"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in healthcare costs (CV: 1.19 vs historical 0.21)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.742908"
+    },
+    {
+      "state": "Nebraska",
+      "state_code": "NE",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "utilities",
+      "current_value": 0.8,
+      "expected_value": 0.14,
+      "deviation_percent": 457.84,
+      "z_score": 0.8,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Midwest"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in utilities costs (CV: 0.80 vs historical 0.14)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.743041"
+    },
+    {
+      "state": "Nevada",
+      "state_code": "NV",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "transportation",
+      "current_value": 0.76,
+      "expected_value": 0.22,
+      "deviation_percent": 245.25,
+      "z_score": 0.76,
+      "time_period": "2024",
+      "region_context": {
+        "region": "West"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in transportation costs (CV: 0.76 vs historical 0.22)",
+      "related_events": [
+        "Las Vegas visitor volume recovering to 2019 levels",
+        "California migration accelerating",
+        "Resort fees and service charges increasing",
+        "Gig economy wage pressures"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.743489"
+    },
+    {
+      "state": "New Hampshire",
+      "state_code": "NH",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "transportation",
+      "current_value": 1.48,
+      "expected_value": 0.73,
+      "deviation_percent": 103.41,
+      "z_score": 1.48,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Northeast"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in transportation costs (CV: 1.48 vs historical 0.73)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.743958"
+    },
+    {
+      "state": "New Hampshire",
+      "state_code": "NH",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "utilities",
+      "current_value": 2.08,
+      "expected_value": 0.23,
+      "deviation_percent": 817.4,
+      "z_score": 2.08,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Northeast"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in utilities costs (CV: 2.08 vs historical 0.23)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.744037"
+    },
+    {
+      "state": "New Jersey",
+      "state_code": "NJ",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "food",
+      "current_value": 0.81,
+      "expected_value": 0.12,
+      "deviation_percent": 569.66,
+      "z_score": 0.81,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Northeast"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in food costs (CV: 0.81 vs historical 0.12)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.744347"
+    },
+    {
+      "state": "New York",
+      "state_code": "NY",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "housing",
+      "current_value": 11.17,
+      "expected_value": 1.35,
+      "deviation_percent": 728.01,
+      "z_score": 11.17,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Northeast"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in housing costs (CV: 11.17 vs historical 1.35)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.745398"
+    },
+    {
+      "state": "New York",
+      "state_code": "NY",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "transportation",
+      "current_value": 1.11,
+      "expected_value": 0.42,
+      "deviation_percent": 166.43,
+      "z_score": 1.11,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Northeast"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in transportation costs (CV: 1.11 vs historical 0.42)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.745590"
+    },
+    {
+      "state": "North Carolina",
+      "state_code": "NC",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "housing",
+      "current_value": 3.15,
+      "expected_value": 1.23,
+      "deviation_percent": 154.99,
+      "z_score": 3.15,
+      "time_period": "2024",
+      "region_context": {
+        "region": "South"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in housing costs (CV: 3.15 vs historical 1.23)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.745923"
+    },
+    {
+      "state": "North Carolina",
+      "state_code": "NC",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "food",
+      "current_value": 1.09,
+      "expected_value": 0.37,
+      "deviation_percent": 191.47,
+      "z_score": 1.09,
+      "time_period": "2024",
+      "region_context": {
+        "region": "South"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in food costs (CV: 1.09 vs historical 0.37)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.746020"
+    },
+    {
+      "state": "North Carolina",
+      "state_code": "NC",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "transportation",
+      "current_value": 1.43,
+      "expected_value": 0.31,
+      "deviation_percent": 361.72,
+      "z_score": 1.43,
+      "time_period": "2024",
+      "region_context": {
+        "region": "South"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in transportation costs (CV: 1.43 vs historical 0.31)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.746170"
+    },
+    {
+      "state": "North Dakota",
+      "state_code": "ND",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "housing",
+      "current_value": 1.06,
+      "expected_value": 0.17,
+      "deviation_percent": 510.23,
+      "z_score": 1.06,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Midwest"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in housing costs (CV: 1.06 vs historical 0.17)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.746528"
+    },
+    {
+      "state": "North Dakota",
+      "state_code": "ND",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "transportation",
+      "current_value": 0.92,
+      "expected_value": 0.34,
+      "deviation_percent": 170.75,
+      "z_score": 0.92,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Midwest"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in transportation costs (CV: 0.92 vs historical 0.34)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.746705"
+    },
+    {
+      "state": "Ohio",
+      "state_code": "OH",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "utilities",
+      "current_value": 0.93,
+      "expected_value": 0.42,
+      "deviation_percent": 124.67,
+      "z_score": 0.93,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Midwest"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in utilities costs (CV: 0.93 vs historical 0.42)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.747259"
+    },
+    {
+      "state": "Oklahoma",
+      "state_code": "OK",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "utilities",
+      "current_value": 1.78,
+      "expected_value": 0.4,
+      "deviation_percent": 342.32,
+      "z_score": 1.78,
+      "time_period": "2024",
+      "region_context": {
+        "region": "South"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in utilities costs (CV: 1.78 vs historical 0.40)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.747756"
+    },
+    {
+      "state": "Oregon",
+      "state_code": "OR",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "healthcare",
+      "current_value": 77.89,
+      "expected_value": 0.39,
+      "deviation_percent": 20034.38,
+      "z_score": 77.89,
+      "time_period": "2024",
+      "region_context": {
+        "region": "West"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in healthcare costs (CV: 77.89 vs historical 0.39)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.748144"
+    },
+    {
+      "state": "Pennsylvania",
+      "state_code": "PA",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "food",
+      "current_value": 2.82,
+      "expected_value": 0.5,
+      "deviation_percent": 467.93,
+      "z_score": 2.82,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Northeast"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in food costs (CV: 2.82 vs historical 0.50)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.748599"
+    },
+    {
+      "state": "Pennsylvania",
+      "state_code": "PA",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "healthcare",
+      "current_value": 118.85,
+      "expected_value": 0.29,
+      "deviation_percent": 40256.46,
+      "z_score": 118.85,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Northeast"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in healthcare costs (CV: 118.85 vs historical 0.29)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.748667"
+    },
+    {
+      "state": "Pennsylvania",
+      "state_code": "PA",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "transportation",
+      "current_value": 1.59,
+      "expected_value": 0.66,
+      "deviation_percent": 139.42,
+      "z_score": 1.59,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Northeast"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in transportation costs (CV: 1.59 vs historical 0.66)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.748734"
+    },
+    {
+      "state": "South Carolina",
+      "state_code": "SC",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "housing",
+      "current_value": 1.36,
+      "expected_value": 0.6,
+      "deviation_percent": 128.86,
+      "z_score": 1.36,
+      "time_period": "2024",
+      "region_context": {
+        "region": "South"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in housing costs (CV: 1.36 vs historical 0.60)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.749498"
+    },
+    {
+      "state": "South Carolina",
+      "state_code": "SC",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "food",
+      "current_value": 31.52,
+      "expected_value": 1.02,
+      "deviation_percent": 3001.14,
+      "z_score": 31.52,
+      "time_period": "2024",
+      "region_context": {
+        "region": "South"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in food costs (CV: 31.52 vs historical 1.02)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.749567"
+    },
+    {
+      "state": "South Carolina",
+      "state_code": "SC",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "transportation",
+      "current_value": 0.59,
+      "expected_value": 0.2,
+      "deviation_percent": 191.65,
+      "z_score": 0.59,
+      "time_period": "2024",
+      "region_context": {
+        "region": "South"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in transportation costs (CV: 0.59 vs historical 0.20)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.749688"
+    },
+    {
+      "state": "South Carolina",
+      "state_code": "SC",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "utilities",
+      "current_value": 2.45,
+      "expected_value": 0.31,
+      "deviation_percent": 697.71,
+      "z_score": 2.45,
+      "time_period": "2024",
+      "region_context": {
+        "region": "South"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in utilities costs (CV: 2.45 vs historical 0.31)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.749755"
+    },
+    {
+      "state": "South Dakota",
+      "state_code": "SD",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "housing",
+      "current_value": 7.41,
+      "expected_value": 0.85,
+      "deviation_percent": 775.34,
+      "z_score": 7.41,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Midwest"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in housing costs (CV: 7.41 vs historical 0.85)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.750063"
+    },
+    {
+      "state": "South Dakota",
+      "state_code": "SD",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "transportation",
+      "current_value": 3.21,
+      "expected_value": 0.43,
+      "deviation_percent": 653.3,
+      "z_score": 3.21,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Midwest"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in transportation costs (CV: 3.21 vs historical 0.43)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.750252"
+    },
+    {
+      "state": "Tennessee",
+      "state_code": "TN",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "housing",
+      "current_value": 2.32,
+      "expected_value": 0.4,
+      "deviation_percent": 475.71,
+      "z_score": 2.32,
+      "time_period": "2024",
+      "region_context": {
+        "region": "South"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in housing costs (CV: 2.32 vs historical 0.40)",
+      "related_events": [
+        "Nashville population growth +2.1%",
+        "Oracle, Amazon expanding operations",
+        "Tourism sector post-pandemic boom",
+        "Housing affordability declining rapidly"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.750608"
+    },
+    {
+      "state": "Texas",
+      "state_code": "TX",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "housing",
+      "current_value": 145.57,
+      "expected_value": 0.32,
+      "deviation_percent": 46021.92,
+      "z_score": 145.57,
+      "time_period": "2024",
+      "region_context": {
+        "region": "South"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in housing costs (CV: 145.57 vs historical 0.32)",
+      "related_events": [
+        "ERCOT grid investments: $8B planned",
+        "Summer 2024 heat waves driving peak demand",
+        "Natural gas price volatility continues",
+        "Renewable energy integration costs"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.751162"
+    },
+    {
+      "state": "Texas",
+      "state_code": "TX",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "food",
+      "current_value": 21.79,
+      "expected_value": 1.37,
+      "deviation_percent": 1494.28,
+      "z_score": 21.79,
+      "time_period": "2024",
+      "region_context": {
+        "region": "South"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in food costs (CV: 21.79 vs historical 1.37)",
+      "related_events": [
+        "ERCOT grid investments: $8B planned",
+        "Summer 2024 heat waves driving peak demand",
+        "Natural gas price volatility continues",
+        "Renewable energy integration costs"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.751232"
+    },
+    {
+      "state": "Texas",
+      "state_code": "TX",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "utilities",
+      "current_value": 1.81,
+      "expected_value": 0.41,
+      "deviation_percent": 342.4,
+      "z_score": 1.81,
+      "time_period": "2024",
+      "region_context": {
+        "region": "South"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in utilities costs (CV: 1.81 vs historical 0.41)",
+      "related_events": [
+        "ERCOT grid investments: $8B planned",
+        "Summer 2024 heat waves driving peak demand",
+        "Natural gas price volatility continues",
+        "Renewable energy integration costs"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.751410"
+    },
+    {
+      "state": "Utah",
+      "state_code": "UT",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "transportation",
+      "current_value": 12.34,
+      "expected_value": 0.66,
+      "deviation_percent": 1768.8,
+      "z_score": 12.34,
+      "time_period": "2024",
+      "region_context": {
+        "region": "West"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in transportation costs (CV: 12.34 vs historical 0.66)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.751851"
+    },
+    {
+      "state": "Utah",
+      "state_code": "UT",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "utilities",
+      "current_value": 133.28,
+      "expected_value": 0.21,
+      "deviation_percent": 62546.41,
+      "z_score": 133.28,
+      "time_period": "2024",
+      "region_context": {
+        "region": "West"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in utilities costs (CV: 133.28 vs historical 0.21)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.751919"
+    },
+    {
+      "state": "Vermont",
+      "state_code": "VT",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "food",
+      "current_value": 0.7,
+      "expected_value": 0.07,
+      "deviation_percent": 960.98,
+      "z_score": 0.7,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Northeast"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in food costs (CV: 0.70 vs historical 0.07)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.752268"
+    },
+    {
+      "state": "Vermont",
+      "state_code": "VT",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "transportation",
+      "current_value": 0.73,
+      "expected_value": 0.33,
+      "deviation_percent": 122.85,
+      "z_score": 0.73,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Northeast"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in transportation costs (CV: 0.73 vs historical 0.33)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.752391"
+    },
+    {
+      "state": "Virginia",
+      "state_code": "VA",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "transportation",
+      "current_value": 0.76,
+      "expected_value": 0.26,
+      "deviation_percent": 190.69,
+      "z_score": 0.76,
+      "time_period": "2024",
+      "region_context": {
+        "region": "South"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in transportation costs (CV: 0.76 vs historical 0.26)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.752855"
+    },
+    {
+      "state": "Washington",
+      "state_code": "WA",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "healthcare",
+      "current_value": 2.7,
+      "expected_value": 0.14,
+      "deviation_percent": 1827.04,
+      "z_score": 2.7,
+      "time_period": "2024",
+      "region_context": {
+        "region": "West"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Washington housing volatility due to: (1) Tech sector layoffs creating uncertainty, (2) Interest rate sensitivity in high-price market, (3) Seattle market cooling while secondary markets heat up, (4) Regulatory changes affecting development.",
+      "related_events": [
+        "Tech sector layoffs: 15,000+ in Seattle area",
+        "Interest rate impacts on jumbo mortgages",
+        "Seattle market cooling, Spokane heating up",
+        "ADU legislation changes affecting supply"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.753281"
+    },
+    {
+      "state": "Washington",
+      "state_code": "WA",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "utilities",
+      "current_value": 2.46,
+      "expected_value": 0.5,
+      "deviation_percent": 392.97,
+      "z_score": 2.46,
+      "time_period": "2024",
+      "region_context": {
+        "region": "West"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Washington housing volatility due to: (1) Tech sector layoffs creating uncertainty, (2) Interest rate sensitivity in high-price market, (3) Seattle market cooling while secondary markets heat up, (4) Regulatory changes affecting development.",
+      "related_events": [
+        "Tech sector layoffs: 15,000+ in Seattle area",
+        "Interest rate impacts on jumbo mortgages",
+        "Seattle market cooling, Spokane heating up",
+        "ADU legislation changes affecting supply"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.753403"
+    },
+    {
+      "state": "Wisconsin",
+      "state_code": "WI",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "transportation",
+      "current_value": 4.09,
+      "expected_value": 0.23,
+      "deviation_percent": 1643.83,
+      "z_score": 4.09,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Midwest"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in transportation costs (CV: 4.09 vs historical 0.23)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.754352"
+    },
+    {
+      "state": "Wisconsin",
+      "state_code": "WI",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "utilities",
+      "current_value": 1.3,
+      "expected_value": 0.34,
+      "deviation_percent": 285.43,
+      "z_score": 1.3,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Midwest"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in utilities costs (CV: 1.30 vs historical 0.34)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.754426"
+    },
+    {
+      "state": "District of Columbia",
+      "state_code": "DC",
+      "anomaly_type": "volatility_spike",
+      "severity": "high",
+      "severity_score": 75,
+      "indicator": "food",
+      "current_value": 0.67,
+      "expected_value": 0.25,
+      "deviation_percent": 168.74,
+      "z_score": 0.67,
+      "time_period": "2024",
+      "region_context": {
+        "region": "South"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in food costs (CV: 0.67 vs historical 0.25)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.755241"
+    },
+    {
+      "state": "North Dakota",
+      "state_code": "ND",
+      "anomaly_type": "sudden_decline",
+      "severity": "medium",
+      "severity_score": 74.87,
+      "indicator": "housing",
+      "current_value": -2.38,
+      "expected_value": 11.78,
+      "deviation_percent": -120.17,
+      "z_score": -2.19,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Housing costs declining at -2.4% YoY, significantly below historical average of 11.8%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.81,
+      "detection_timestamp": "2026-02-02T08:57:37.746279"
+    },
+    {
+      "state": "Connecticut",
+      "state_code": "CT",
+      "anomaly_type": "rapid_growth",
+      "severity": "medium",
+      "severity_score": 74.4,
+      "indicator": "healthcare",
+      "current_value": 14.93,
+      "expected_value": -5.0,
+      "deviation_percent": 398.39,
+      "z_score": 2.18,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Healthcare costs increasing at 14.9% YoY, significantly above historical average of -5.0%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.81,
+      "detection_timestamp": "2026-02-02T08:57:37.732117"
+    },
+    {
+      "state": "Pennsylvania",
+      "state_code": "PA",
+      "anomaly_type": "sudden_decline",
+      "severity": "medium",
+      "severity_score": 74.08,
+      "indicator": "overall_col",
+      "current_value": -10.94,
+      "expected_value": -2.18,
+      "deviation_percent": -402.66,
+      "z_score": -2.16,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Overall Col costs declining at -10.9% YoY, significantly below historical average of -2.2%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.81,
+      "detection_timestamp": "2026-02-02T08:57:37.748469"
+    },
+    {
+      "state": "Nebraska",
+      "state_code": "NE",
+      "anomaly_type": "sudden_decline",
+      "severity": "medium",
+      "severity_score": 73.84,
+      "indicator": "transportation",
+      "current_value": 4.61,
+      "expected_value": 29.14,
+      "deviation_percent": -84.17,
+      "z_score": -2.15,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Transportation costs declining at 4.6% YoY, significantly below historical average of 29.1%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.81,
+      "detection_timestamp": "2026-02-02T08:57:37.742617"
+    },
+    {
+      "state": "Minnesota",
+      "state_code": "MN",
+      "anomaly_type": "divergent_from_region",
+      "severity": "medium",
+      "severity_score": 72.09,
+      "indicator": "overall_col",
+      "current_value": 9.31,
+      "expected_value": -1.9,
+      "deviation_percent": 588.96,
+      "z_score": 2.28,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Midwest"
+      },
+      "neighbor_comparison": {
+        "neighbors": [
+          "ND",
+          "SD",
+          "IA",
+          "WI"
+        ],
+        "neighbor_mean_change": -1.9,
+        "neighbor_std": 4.91,
+        "neighbor_values": {
+          "ND": -7.911999657907232,
+          "SD": 5.233845715723736,
+          "IA": -0.3666894946590148,
+          "WI": -4.574014451741362
+        }
+      },
+      "explanation_hypothesis": "Cost growth (9.3%) significantly exceeds neighbors' average (-1.9%)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.85,
+      "detection_timestamp": "2026-02-02T08:57:37.756289"
+    },
+    {
+      "state": "Nevada",
+      "state_code": "NV",
+      "anomaly_type": "rapid_growth",
+      "severity": "medium",
+      "severity_score": 71.96,
+      "indicator": "overall_col",
+      "current_value": 18.1,
+      "expected_value": 1.39,
+      "deviation_percent": 1199.66,
+      "z_score": 2.08,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Overall Col costs increasing at 18.1% YoY, significantly above historical average of 1.4%",
+      "related_events": [
+        "Las Vegas visitor volume recovering to 2019 levels",
+        "California migration accelerating",
+        "Resort fees and service charges increasing",
+        "Gig economy wage pressures"
+      ],
+      "confidence": 0.8,
+      "detection_timestamp": "2026-02-02T08:57:37.743251"
+    },
+    {
+      "state": "Connecticut",
+      "state_code": "CT",
+      "anomaly_type": "sudden_decline",
+      "severity": "medium",
+      "severity_score": 71.93,
+      "indicator": "housing",
+      "current_value": 15.71,
+      "expected_value": 45.66,
+      "deviation_percent": -65.6,
+      "z_score": -2.08,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Housing costs declining at 15.7% YoY, significantly below historical average of 45.7%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.8,
+      "detection_timestamp": "2026-02-02T08:57:37.732033"
+    },
+    {
+      "state": "Indiana",
+      "state_code": "IN",
+      "anomaly_type": "sudden_decline",
+      "severity": "medium",
+      "severity_score": 71.8,
+      "indicator": "transportation",
+      "current_value": -11.19,
+      "expected_value": 4.19,
+      "deviation_percent": -366.98,
+      "z_score": -2.07,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Transportation costs declining at -11.2% YoY, significantly below historical average of 4.2%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.8,
+      "detection_timestamp": "2026-02-02T08:57:37.735680"
+    },
+    {
+      "state": "Missouri",
+      "state_code": "MO",
+      "anomaly_type": "rapid_growth",
+      "severity": "medium",
+      "severity_score": 71.55,
+      "indicator": "healthcare",
+      "current_value": 3.45,
+      "expected_value": -8.89,
+      "deviation_percent": 138.84,
+      "z_score": 2.06,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Healthcare costs increasing at 3.5% YoY, significantly above historical average of -8.9%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.8,
+      "detection_timestamp": "2026-02-02T08:57:37.741574"
+    },
+    {
+      "state": "Michigan",
+      "state_code": "MI",
+      "anomaly_type": "sudden_decline",
+      "severity": "medium",
+      "severity_score": 71.54,
+      "indicator": "overall_col",
+      "current_value": -0.52,
+      "expected_value": 8.29,
+      "deviation_percent": -106.26,
+      "z_score": -2.06,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Overall Col costs declining at -0.5% YoY, significantly below historical average of 8.3%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.8,
+      "detection_timestamp": "2026-02-02T08:57:37.740105"
+    },
+    {
+      "state": "Alabama",
+      "state_code": "AL",
+      "anomaly_type": "rapid_growth",
+      "severity": "medium",
+      "severity_score": 71.02,
+      "indicator": "utilities",
+      "current_value": 13.11,
+      "expected_value": -9.96,
+      "deviation_percent": 231.64,
+      "z_score": 2.04,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Utilities costs increasing at 13.1% YoY, significantly above historical average of -10.0%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.8,
+      "detection_timestamp": "2026-02-02T08:57:37.728880"
+    },
+    {
+      "state": "Oklahoma",
+      "state_code": "OK",
+      "anomaly_type": "sudden_decline",
+      "severity": "medium",
+      "severity_score": 70.64,
+      "indicator": "food",
+      "current_value": -1.29,
+      "expected_value": 6.15,
+      "deviation_percent": -121.01,
+      "z_score": -2.03,
+      "time_period": "2024",
+      "region_context": {},
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Food costs declining at -1.3% YoY, significantly below historical average of 6.2%",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.8,
+      "detection_timestamp": "2026-02-02T08:57:37.747335"
+    },
+    {
+      "state": "Florida",
+      "state_code": "FL",
+      "anomaly_type": "divergent_from_region",
+      "severity": "medium",
+      "severity_score": 65.26,
+      "indicator": "overall_col",
+      "current_value": 7.67,
+      "expected_value": 0.63,
+      "deviation_percent": 1107.45,
+      "z_score": 2.01,
+      "time_period": "2024",
+      "region_context": {
+        "region": "South"
+      },
+      "neighbor_comparison": {
+        "neighbors": [
+          "GA",
+          "AL"
+        ],
+        "neighbor_mean_change": 0.63,
+        "neighbor_std": 3.5,
+        "neighbor_values": {
+          "GA": 4.132177759849767,
+          "AL": -2.8624535915961413
+        }
+      },
+      "explanation_hypothesis": "Cost growth (7.7%) significantly exceeds neighbors' average (0.6%)",
+      "related_events": [
+        "Population growth of +1.9% leads nation",
+        "Property insurance crisis: major carriers exiting",
+        "Hurricane Ian recovery costs impacting construction",
+        "Short-term rental regulations being debated"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.755749"
+    },
+    {
+      "state": "Colorado",
+      "state_code": "CO",
+      "anomaly_type": "rapid_growth",
+      "severity": "medium",
+      "severity_score": 65,
+      "indicator": "col_rank",
+      "current_value": 22,
+      "expected_value": 27,
+      "deviation_percent": 10,
+      "z_score": 1.0,
+      "time_period": "2024",
+      "region_context": {
+        "region": "West"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Cost of living rank jumped 5 positions (from #27 to #22), indicating rapid cost increases",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.85,
+      "detection_timestamp": "2026-02-02T08:57:37.731670"
+    },
+    {
+      "state": "South Dakota",
+      "state_code": "SD",
+      "anomaly_type": "sudden_decline",
+      "severity": "medium",
+      "severity_score": 65,
+      "indicator": "col_rank",
+      "current_value": 6,
+      "expected_value": 1,
+      "deviation_percent": -10,
+      "z_score": -1.0,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Midwest"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Cost of living rank dropped 5 positions (from #1 to #6), indicating relative cost decreases",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.85,
+      "detection_timestamp": "2026-02-02T08:57:37.749973"
+    },
+    {
+      "state": "Arkansas",
+      "state_code": "AR",
+      "anomaly_type": "volatility_spike",
+      "severity": "medium",
+      "severity_score": 60,
+      "indicator": "healthcare",
+      "current_value": 0.37,
+      "expected_value": 0.1,
+      "deviation_percent": 262.74,
+      "z_score": 0.37,
+      "time_period": "2024",
+      "region_context": {
+        "region": "South"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in healthcare costs (CV: 0.37 vs historical 0.10)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.730664"
+    },
+    {
+      "state": "Connecticut",
+      "state_code": "CT",
+      "anomaly_type": "volatility_spike",
+      "severity": "medium",
+      "severity_score": 60,
+      "indicator": "housing",
+      "current_value": 0.41,
+      "expected_value": 0.14,
+      "deviation_percent": 190.66,
+      "z_score": 0.41,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Northeast"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in housing costs (CV: 0.41 vs historical 0.14)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.732281"
+    },
+    {
+      "state": "Minnesota",
+      "state_code": "MN",
+      "anomaly_type": "volatility_spike",
+      "severity": "medium",
+      "severity_score": 60,
+      "indicator": "healthcare",
+      "current_value": 0.49,
+      "expected_value": 0.19,
+      "deviation_percent": 154.39,
+      "z_score": 0.49,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Midwest"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in healthcare costs (CV: 0.49 vs historical 0.19)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.740821"
+    },
+    {
+      "state": "Montana",
+      "state_code": "MT",
+      "anomaly_type": "volatility_spike",
+      "severity": "medium",
+      "severity_score": 60,
+      "indicator": "food",
+      "current_value": 0.35,
+      "expected_value": 0.16,
+      "deviation_percent": 119.6,
+      "z_score": 0.35,
+      "time_period": "2024",
+      "region_context": {
+        "region": "West"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in food costs (CV: 0.35 vs historical 0.16)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.742283"
+    },
+    {
+      "state": "Montana",
+      "state_code": "MT",
+      "anomaly_type": "volatility_spike",
+      "severity": "medium",
+      "severity_score": 60,
+      "indicator": "transportation",
+      "current_value": 0.41,
+      "expected_value": 0.19,
+      "deviation_percent": 112.74,
+      "z_score": 0.41,
+      "time_period": "2024",
+      "region_context": {
+        "region": "West"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in transportation costs (CV: 0.41 vs historical 0.19)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.742406"
+    },
+    {
+      "state": "New Jersey",
+      "state_code": "NJ",
+      "anomaly_type": "volatility_spike",
+      "severity": "medium",
+      "severity_score": 60,
+      "indicator": "healthcare",
+      "current_value": 0.31,
+      "expected_value": 0.08,
+      "deviation_percent": 277.52,
+      "z_score": 0.31,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Northeast"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in healthcare costs (CV: 0.31 vs historical 0.08)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.744515"
+    },
+    {
+      "state": "New York",
+      "state_code": "NY",
+      "anomaly_type": "volatility_spike",
+      "severity": "medium",
+      "severity_score": 60,
+      "indicator": "food",
+      "current_value": 0.46,
+      "expected_value": 0.17,
+      "deviation_percent": 168.72,
+      "z_score": 0.46,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Northeast"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in food costs (CV: 0.46 vs historical 0.17)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.745467"
+    },
+    {
+      "state": "South Dakota",
+      "state_code": "SD",
+      "anomaly_type": "volatility_spike",
+      "severity": "medium",
+      "severity_score": 60,
+      "indicator": "utilities",
+      "current_value": 0.37,
+      "expected_value": 0.16,
+      "deviation_percent": 129.88,
+      "z_score": 0.37,
+      "time_period": "2024",
+      "region_context": {
+        "region": "Midwest"
+      },
+      "neighbor_comparison": {},
+      "explanation_hypothesis": "Unusual volatility detected in utilities costs (CV: 0.37 vs historical 0.16)",
+      "related_events": [
+        "Economic data monitoring in progress"
+      ],
+      "confidence": 0.75,
+      "detection_timestamp": "2026-02-02T08:57:37.750325"
+    }
+  ],
+  "monitoring_alerts": {
+    "alert_rules": [
+      {
+        "rule_id": "TS-001",
+        "name": "High Z-Score Alert",
+        "condition": "z_score >= 3.0",
+        "severity": "critical",
+        "notification_channels": [
+          "email",
+          "dashboard"
+        ],
+        "cooldown_hours": 24
+      },
+      {
+        "rule_id": "GEO-001",
+        "name": "Geographic Divergence Alert",
+        "condition": "divergence_from_neighbors >= 2.5 std",
+        "severity": "high",
+        "notification_channels": [
+          "dashboard"
+        ],
+        "cooldown_hours": 48
+      },
+      {
+        "rule_id": "MULTI-001",
+        "name": "Multi-Indicator Shift Alert",
+        "condition": "significant_indicators >= 3",
+        "severity": "high",
+        "notification_channels": [
+          "email",
+          "dashboard"
+        ],
+        "cooldown_hours": 72
+      },
+      {
+        "rule_id": "RANK-001",
+        "name": "Rank Jump Alert",
+        "condition": "rank_change >= 5 positions",
+        "severity": "medium",
+        "notification_channels": [
+          "dashboard"
+        ],
+        "cooldown_hours": 168
+      }
+    ],
+    "monitoring_frequency": {
+      "time_series": "daily",
+      "geographic": "weekly",
+      "multi_indicator": "weekly",
+      "rank_tracking": "monthly"
+    },
+    "escalation_policy": {
+      "critical": "immediate_notification",
+      "high": "4_hour_notification",
+      "medium": "24_hour_digest",
+      "low": "weekly_summary"
+    }
+  }
+}

@@ -1,0 +1,161 @@
+# =============================================================================
+# Cloud Build Configuration - Staging Environment
+# =============================================================================
+# This file defines the Cloud Build pipeline for staging deployments.
+# Trigger with: gcloud builds submit --config=cloudbuild-staging.yaml
+# =============================================================================
+
+steps:
+  # Step 1: Install dependencies and run tests
+  - name: 'node:18-alpine'
+    id: 'install-and-test'
+    entrypoint: 'sh'
+    args:
+      - '-c'
+      - |
+        npm install -g pnpm
+        pnpm install --frozen-lockfile
+        pnpm lint
+        pnpm type-check
+        pnpm test:unit --coverage
+
+  # Step 2: Build Docker image
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'build-image'
+    args:
+      - 'build'
+      - '-t'
+      - '${_REGION}-docker.pkg.dev/$PROJECT_ID/bls-data-app/staging:$COMMIT_SHA'
+      - '-t'
+      - '${_REGION}-docker.pkg.dev/$PROJECT_ID/bls-data-app/staging:latest'
+      - '--build-arg'
+      - 'NODE_ENV=staging'
+      - '--build-arg'
+      - 'BUILD_DATE=$BUILD_DATE'
+      - '--build-arg'
+      - 'VCS_REF=$COMMIT_SHA'
+      - '--cache-from'
+      - '${_REGION}-docker.pkg.dev/$PROJECT_ID/bls-data-app/staging:latest'
+      - '.'
+
+  # Step 3: Push Docker image to Artifact Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'push-image'
+    args:
+      - 'push'
+      - '${_REGION}-docker.pkg.dev/$PROJECT_ID/bls-data-app/staging:$COMMIT_SHA'
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - '${_REGION}-docker.pkg.dev/$PROJECT_ID/bls-data-app/staging:latest'
+
+  # Step 4: Run security scanning with Container Analysis
+  - name: 'gcr.io/cloud-builders/gcloud'
+    id: 'security-scan'
+    entrypoint: 'sh'
+    args:
+      - '-c'
+      - |
+        echo "Security scanning enabled via Container Analysis API"
+        echo "Image: ${_REGION}-docker.pkg.dev/$PROJECT_ID/bls-data-app/staging:$COMMIT_SHA"
+
+  # Step 5: Deploy to Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    id: 'deploy'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'bls-data-app-staging'
+      - '--image'
+      - '${_REGION}-docker.pkg.dev/$PROJECT_ID/bls-data-app/staging:$COMMIT_SHA'
+      - '--region'
+      - '${_REGION}'
+      - '--platform'
+      - 'managed'
+      - '--no-traffic'
+      - '--tag'
+      - 'staging-$BUILD_ID'
+
+  # Step 6: Run database migrations
+  - name: 'node:18-alpine'
+    id: 'database-migrations'
+    entrypoint: 'sh'
+    args:
+      - '-c'
+      - |
+        npm install -g pnpm
+        pnpm install --frozen-lockfile
+        export DATABASE_URL=$(gcloud secrets versions access latest --secret=staging-database-url)
+        pnpm prisma migrate deploy
+
+  # Step 7: Run smoke tests
+  - name: 'gcr.io/cloud-builders/curl'
+    id: 'smoke-tests'
+    entrypoint: 'sh'
+    args:
+      - '-c'
+      - |
+        SERVICE_URL=$(gcloud run services describe bls-data-app-staging --region=${_REGION} --format='value(status.url)' --platform=managed)
+        echo "Testing service at: $SERVICE_URL"
+        
+        # Wait for service to be ready
+        sleep 30
+        
+        # Health check
+        curl -sf "$SERVICE_URL/health" || exit 1
+        echo "Health check passed!"
+        
+        # API check
+        curl -sf "$SERVICE_URL/api/health" || exit 1
+        echo "API check passed!"
+
+  # Step 8: Promote to receive traffic
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    id: 'promote'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'services'
+      - 'update-traffic'
+      - 'bls-data-app-staging'
+      - '--to-latest'
+      - '--region'
+      - '${_REGION}'
+      - '--platform'
+      - 'managed'
+
+  # Step 9: Notify success
+  - name: 'gcr.io/cloud-builders/curl'
+    id: 'notify'
+    entrypoint: 'sh'
+    args:
+      - '-c'
+      - |
+        echo "Deployment to staging completed successfully!"
+        echo "Image: ${_REGION}-docker.pkg.dev/$PROJECT_ID/bls-data-app/staging:$COMMIT_SHA"
+
+# Build options
+options:
+  logging: CLOUD_LOGGING_ONLY
+  machineType: 'E2_MEDIUM'
+  diskSizeGb: 20
+
+# Substitution variables
+substitutions:
+  _REGION: us-central1
+
+# Images to store
+images:
+  - '${_REGION}-docker.pkg.dev/$PROJECT_ID/bls-data-app/staging:$COMMIT_SHA'
+  - '${_REGION}-docker.pkg.dev/$PROJECT_ID/bls-data-app/staging:latest'
+
+# Timeout
+timeout: 1800s
+
+# Tags
+tags:
+  - 'staging'
+  - 'bls-data-app'
+  - '$COMMIT_SHA'

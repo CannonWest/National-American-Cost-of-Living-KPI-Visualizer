@@ -1,0 +1,29 @@
+{
+  "name": "rankings-load-tests-artillery",
+  "version": "1.0.0",
+  "description": "Artillery load testing configurations for Rankings Platform",
+  "main": "rankings-test.yml",
+  "scripts": {
+    "test:rankings": "artillery run rankings-test.yml",
+    "test:api": "artillery run api-stress-test.yml",
+    "test:database": "artillery run database-test.yml",
+    "test:clustering": "artillery run clustering-test.yml",
+    "test:all": "npm run test:rankings && npm run test:api && npm run test:database && npm run test:clustering",
+    "test:report": "artillery run --output report.json rankings-test.yml && artillery report report.json",
+    "test:debug": "DEBUG=* artillery run rankings-test.yml"
+  },
+  "keywords": [
+    "artillery",
+    "load-testing",
+    "performance",
+    "rankings",
+    "api-testing"
+  ],
+  "author": "Load Testing Team",
+  "license": "MIT",
+  "dependencies": {
+    "artillery": "^2.0.0",
+    "artillery-plugin-expect": "^2.0.0",
+    "artillery-plugin-publish-metrics": "^2.0.0"
+  }
+}

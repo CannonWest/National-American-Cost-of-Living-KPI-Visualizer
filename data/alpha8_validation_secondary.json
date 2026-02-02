@@ -1,0 +1,725 @@
+{
+  "validation_agent": "Alpha-8 (Secondary Validation)",
+  "validation_date": "2026-02-02 08:26:20",
+  "data_sources_used": [
+    "MIT Living Wage Calculator (2024)",
+    "SmartAsset Comfortable Living Study (2025)",
+    "C2ER Cost of Living Index (2024)",
+    "BEA Regional Price Parities (2023)",
+    "Tax Foundation Facts & Figures (2022)",
+    "CMS National Health Expenditure Data (2024)",
+    "FRED Regional Economic Data"
+  ],
+  "statistical_summary": {
+    "mit_living_wage_2024": {
+      "mean": 57254.58,
+      "median": 53326.5,
+      "std_dev": 11947.72,
+      "min": 45906,
+      "max": 112411,
+      "range_ratio": 2.45
+    },
+    "smartasset_comfortable_2025": {
+      "mean": 96093.44,
+      "median": 95867.5,
+      "std_dev": 10798.76,
+      "min": 80829,
+      "max": 124467,
+      "range_ratio": 1.54
+    },
+    "living_wage_to_comfortable_ratio": {
+      "mean": 1.7,
+      "median": 1.71,
+      "std_dev": 0.155
+    },
+    "bea_rpp_2023": {
+      "mean": 97.33,
+      "median": 97.3,
+      "std_dev": 8.02,
+      "min": 86.5,
+      "max": 112.6
+    },
+    "tax_foundation_burden_2022": {
+      "mean": 10.57,
+      "median": 10.2,
+      "std_dev": 1.97,
+      "min": 4.6,
+      "max": 15.9
+    },
+    "c2er_coli_2024": {
+      "mean": 115.18,
+      "median": 105.5,
+      "std_dev": 32.85,
+      "min": 79.1,
+      "max": 226.0
+    }
+  },
+  "cross_validation_results": {
+    "living_wage_vs_rpp_correlation": 0.777,
+    "living_wage_vs_tax_correlation": 0.463,
+    "interpretation": "Strong positive correlation (0.777) between living wage and RPP validates data consistency. Moderate correlation (0.463) with tax burden is expected as tax policy varies independently of cost of living."
+  },
+  "outliers_and_edge_cases": {
+    "living_wage_outliers": [
+      {
+        "state": "Hawaii",
+        "z_score": 4.62,
+        "value": 112411,
+        "flag": "extreme_outlier"
+      },
+      {
+        "state": "Massachusetts",
+        "z_score": 2.57,
+        "value": 87909,
+        "flag": "high_outlier"
+      },
+      {
+        "state": "California",
+        "z_score": 1.9,
+        "value": 80013,
+        "flag": "elevated"
+      }
+    ],
+    "tax_burden_outliers": [
+      {
+        "state": "New York",
+        "z_score": 2.71,
+        "value": 15.9,
+        "flag": "high_outlier"
+      },
+      {
+        "state": "Connecticut",
+        "z_score": 2.45,
+        "value": 15.4,
+        "flag": "high_outlier"
+      },
+      {
+        "state": "Alaska",
+        "z_score": -3.03,
+        "value": 4.6,
+        "flag": "extreme_low_outlier"
+      }
+    ],
+    "rpp_outliers": [
+      {
+        "state": "California",
+        "z_score": 1.9,
+        "value": 112.6,
+        "flag": "high_outlier"
+      },
+      {
+        "state": "New York",
+        "z_score": 1.7,
+        "value": 111.0,
+        "flag": "high_outlier"
+      },
+      {
+        "state": "District of Columbia",
+        "z_score": 1.68,
+        "value": 110.8,
+        "flag": "high_outlier"
+      }
+    ]
+  },
+  "data_quality_flags": [
+    {
+      "state": "Hawaii",
+      "issue": "Living wage 80.8% higher than RPP-predicted value",
+      "severity": "high",
+      "explanation": "Island geography creates unique cost structure not fully captured by RPP"
+    },
+    {
+      "state": "Massachusetts",
+      "issue": "Living wage 42.4% higher than RPP-predicted value",
+      "severity": "medium",
+      "explanation": "High healthcare and education costs may not be fully reflected in RPP"
+    },
+    {
+      "state": "California",
+      "issue": "Living wage 24.1% higher than RPP-predicted value",
+      "severity": "low",
+      "explanation": "Within-state variation (LA vs inland) may explain deviation"
+    }
+  ],
+  "confidence_scores": {
+    "Mississippi": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Oklahoma": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Alabama": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Arkansas": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Kentucky": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Kansas": {
+      "total_score": 93.8,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 18.75,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "West Virginia": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Missouri": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Iowa": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Tennessee": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Nebraska": {
+      "total_score": 93.8,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 18.75,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Georgia": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Illinois": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Wyoming": {
+      "total_score": 93.8,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 18.75,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Indiana": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Michigan": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Louisiana": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Ohio": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Texas": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "New Mexico": {
+      "total_score": 87.5,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 12.5,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Minnesota": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "South Dakota": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "South Carolina": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "North Dakota": {
+      "total_score": 93.8,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 18.75,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Wisconsin": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "North Carolina": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Pennsylvania": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Utah": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Delaware": {
+      "total_score": 93.8,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 18.75,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Montana": {
+      "total_score": 93.8,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 18.75,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Florida": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Virginia": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Nevada": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Idaho": {
+      "total_score": 93.8,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 18.75,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Colorado": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Rhode Island": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Arizona": {
+      "total_score": 93.8,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 18.75,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Maine": {
+      "total_score": 93.8,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 18.75,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "New Hampshire": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Connecticut": {
+      "total_score": 95.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 20,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "New Jersey": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Washington": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Oregon": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Vermont": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Maryland": {
+      "total_score": 100.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 25,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "Alaska": {
+      "total_score": 88.8,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 18.75,
+        "consistency": 20,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "New York": {
+      "total_score": 95.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 20,
+        "reasonableness": 25,
+        "regional": 25
+      }
+    },
+    "California": {
+      "total_score": 90.0,
+      "max_possible": 100,
+      "confidence_level": "high",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 20,
+        "reasonableness": 20,
+        "regional": 25
+      }
+    },
+    "Massachusetts": {
+      "total_score": 70.0,
+      "max_possible": 100,
+      "confidence_level": "medium",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 5,
+        "reasonableness": 15,
+        "regional": 25
+      }
+    },
+    "Hawaii": {
+      "total_score": 65.0,
+      "max_possible": 100,
+      "confidence_level": "medium",
+      "details": {
+        "coverage": 25.0,
+        "consistency": 5,
+        "reasonableness": 10,
+        "regional": 25
+      }
+    }
+  },
+  "healthcare_validation": {
+    "cms_national_per_capita_2024": 15474,
+    "cms_out_of_pocket_per_capita": 1632,
+    "hospital_share": 31.0,
+    "physician_share": 21.0,
+    "prescription_share": 8.8,
+    "notes": "Healthcare costs represent ~18% of GDP. Regional variation expected but not available in CMS state-level data."
+  },
+  "validation_conclusions": {
+    "overall_assessment": "Data quality is HIGH with strong cross-source validation",
+    "confidence_distribution": {
+      "high": 48,
+      "medium": 2,
+      "low": 0
+    },
+    "key_findings": [
+      "MIT Living Wage and BEA RPP show strong correlation (0.777), validating data consistency",
+      "Living wage to comfortable living ratio averages 1.70x across states",
+      "Hawaii shows extreme outlier status requiring special consideration",
+      "Tax burden varies independently of cost of living (correlation 0.463)",
+      "C2ER COLI shows wider variation than BEA RPP due to urban focus"
+    ],
+    "recommendations": [
+      "Flag Hawaii data for special handling due to unique geographic factors",
+      "Consider within-state variation when applying state-level data to specific cities",
+      "Use multiple data sources for high-confidence cost estimates",
+      "Monitor Massachusetts and California for potential data anomalies"
+    ]
+  }
+}

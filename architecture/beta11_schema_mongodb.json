@@ -1,0 +1,876 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Cost of Living Intelligence Platform - MongoDB Schema",
+  "description": "JSON Schema definitions for MongoDB collections in the COL Intelligence Platform",
+  "version": "1.0.0",
+  "author": "Beta-11 Schema Architect",
+  
+  "definitions": {
+    
+    "_comment_states": "==============================================================",
+    "_comment_states_collection": "COLLECTION: states - State information with geographic data",
+    "_comment_states": "==============================================================",
+    
+    "states": {
+      "type": "object",
+      "required": ["_id", "name", "region", "division"],
+      "properties": {
+        "_id": {
+          "type": "string",
+          "description": "2-letter state code (e.g., 'CA', 'NY') - Primary Key",
+          "pattern": "^[A-Z]{2}$",
+          "examples": ["CA", "NY", "TX"]
+        },
+        "name": {
+          "type": "string",
+          "description": "Full state name",
+          "examples": ["California", "New York", "Texas"]
+        },
+        "region": {
+          "type": "string",
+          "description": "US Census Bureau region",
+          "enum": ["Northeast", "South", "Midwest", "West"]
+        },
+        "division": {
+          "type": "string",
+          "description": "US Census Bureau division",
+          "enum": [
+            "New England",
+            "Middle Atlantic",
+            "East North Central",
+            "West North Central",
+            "South Atlantic",
+            "East South Central",
+            "West South Central",
+            "Mountain",
+            "Pacific"
+          ]
+        },
+        "geojson_boundaries": {
+          "type": "object",
+          "description": "GeoJSON Feature object for map boundaries",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "Feature"
+            },
+            "properties": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string" },
+                "state_id": { "type": "string" }
+              }
+            },
+            "geometry": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": ["Polygon", "MultiPolygon"]
+                },
+                "coordinates": {
+                  "type": "array",
+                  "description": "GeoJSON coordinate arrays"
+                }
+              },
+              "required": ["type", "coordinates"]
+            }
+          },
+          "required": ["type", "geometry"]
+        },
+        "location": {
+          "type": "object",
+          "description": "MongoDB GeoJSON for spatial queries",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "MultiPolygon"
+            },
+            "coordinates": {
+              "type": "array"
+            }
+          }
+        },
+        "population": {
+          "type": "integer",
+          "description": "Latest census or estimated population",
+          "minimum": 0
+        },
+        "population_density": {
+          "type": "number",
+          "description": "Population per square mile",
+          "minimum": 0
+        },
+        "political_leaning": {
+          "type": "string",
+          "description": "Political classification based on voting patterns",
+          "enum": [
+            "Strongly Democratic",
+            "Leaning Democratic",
+            "Swing",
+            "Leaning Republican",
+            "Strongly Republican",
+            "Nonpartisan"
+          ]
+        },
+        "median_income": {
+          "type": "number",
+          "description": "Median household income in USD",
+          "minimum": 0
+        },
+        "capital_city": {
+          "type": "string",
+          "description": "State capital"
+        },
+        "land_area_sq_mi": {
+          "type": "number",
+          "description": "Total land area in square miles",
+          "minimum": 0
+        },
+        "timezones": {
+          "type": "array",
+          "description": "Timezones observed in state",
+          "items": { "type": "string" }
+        },
+        "fips_code": {
+          "type": "string",
+          "description": "Federal Information Processing Standard code",
+          "pattern": "^[0-9]{2}$"
+        },
+        "metadata": {
+          "type": "object",
+          "properties": {
+            "created_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "updated_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "data_quality_score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Overall data completeness score"
+            }
+          }
+        }
+      }
+    },
+
+    "_comment_indicators": "==============================================================",
+    "_comment_indicators_collection": "COLLECTION: indicators - Time-series COL data",
+    "_comment_indicators": "==============================================================",
+    
+    "indicators": {
+      "type": "object",
+      "required": ["state_id", "indicator_type", "value", "unit", "date_collected"],
+      "properties": {
+        "_id": {
+          "type": "string",
+          "description": "MongoDB ObjectId - auto-generated"
+        },
+        "state_id": {
+          "type": "string",
+          "description": "Reference to states collection (2-letter code)",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "indicator_type": {
+          "type": "string",
+          "description": "Category of cost of living metric",
+          "enum": [
+            "housing",
+            "transport",
+            "healthcare",
+            "groceries",
+            "utilities",
+            "taxes",
+            "education",
+            "childcare",
+            "entertainment",
+            "overall_col"
+          ]
+        },
+        "value": {
+          "type": "number",
+          "description": "Normalized indicator value"
+        },
+        "unit": {
+          "type": "string",
+          "description": "Unit of measurement",
+          "examples": ["USD", "index", "percent", "ratio"]
+        },
+        "date_collected": {
+          "type": "string",
+          "format": "date",
+          "description": "Date of data collection/publication (YYYY-MM-DD)"
+        },
+        "source": {
+          "type": "string",
+          "description": "Origin of the data",
+          "enum": [
+            "BLS",
+            "Census",
+            "HUD",
+            "IRS",
+            "BEA",
+            "Private",
+            "UserSubmitted",
+            "ML_Estimated"
+          ]
+        },
+        "confidence_score": {
+          "type": "integer",
+          "description": "Data reliability score 0-100",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "historical_data": {
+          "type": "array",
+          "description": "Array of historical time-series values",
+          "items": {
+            "type": "object",
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date",
+                "description": "Date of historical data point"
+              },
+              "value": {
+                "type": "number",
+                "description": "Historical value"
+              },
+              "confidence": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": ["date", "value"]
+          }
+        },
+        "yoy_change_percent": {
+          "type": "number",
+          "description": "Year-over-year percentage change"
+        },
+        "mom_change_percent": {
+          "type": "number",
+          "description": "Month-over-month percentage change"
+        },
+        "national_average": {
+          "type": "number",
+          "description": "National average at time of collection"
+        },
+        "state_rank": {
+          "type": "integer",
+          "description": "State ranking at collection time (1 = lowest cost)",
+          "minimum": 1
+        },
+        "raw_value": {
+          "type": "number",
+          "description": "Original unprocessed value"
+        },
+        "is_seasonally_adjusted": {
+          "type": "boolean",
+          "default": false
+        },
+        "methodology_notes": {
+          "type": "string",
+          "description": "Notes on data collection method"
+        },
+        "metadata": {
+          "type": "object",
+          "properties": {
+            "created_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "updated_at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      }
+    },
+
+    "_comment_rankings": "==============================================================",
+    "_comment_rankings_collection": "COLLECTION: rankings - Pre-computed percentiles",
+    "_comment_rankings": "==============================================================",
+    
+    "rankings": {
+      "type": "object",
+      "required": ["state_id", "indicator_type", "date_collected"],
+      "properties": {
+        "_id": {
+          "type": "string",
+          "description": "MongoDB ObjectId"
+        },
+        "state_id": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "indicator_type": {
+          "type": "string",
+          "enum": [
+            "housing",
+            "transport",
+            "healthcare",
+            "groceries",
+            "utilities",
+            "taxes",
+            "education",
+            "childcare",
+            "entertainment",
+            "overall_col"
+          ]
+        },
+        "date_collected": {
+          "type": "string",
+          "format": "date"
+        },
+        "value": {
+          "type": "number",
+          "description": "The indicator value"
+        },
+        "percentile_rank": {
+          "type": "number",
+          "description": "Percentile rank 0-100 (higher = more expensive)",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "national_rank": {
+          "type": "integer",
+          "description": "Rank among all states (1 = lowest cost)",
+          "minimum": 1
+        },
+        "cost_rank": {
+          "type": "integer",
+          "description": "Rank among all states (1 = highest cost)",
+          "minimum": 1
+        },
+        "confidence_score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "national_median": {
+          "type": "number",
+          "description": "National median for this indicator at collection time"
+        },
+        "national_mean": {
+          "type": "number",
+          "description": "National mean for this indicator at collection time"
+        },
+        "state_count": {
+          "type": "integer",
+          "description": "Number of states with data for this indicator/date"
+        },
+        "deviation_from_median_pct": {
+          "type": "number",
+          "description": "Percentage deviation from national median"
+        },
+        "last_updated": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+
+    "_comment_composite_index": "==============================================================",
+    "_comment_composite_collection": "COLLECTION: composite_col_index",
+    "_comment_composite_index": "==============================================================",
+    
+    "composite_col_index": {
+      "type": "object",
+      "required": ["state_id", "composite_col_index"],
+      "properties": {
+        "_id": {
+          "type": "string"
+        },
+        "state_id": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "housing_index": {
+          "type": "number",
+          "description": "Housing cost index (weight: 30%)"
+        },
+        "transport_index": {
+          "type": "number",
+          "description": "Transportation cost index (weight: 15%)"
+        },
+        "healthcare_index": {
+          "type": "number",
+          "description": "Healthcare cost index (weight: 15%)"
+        },
+        "groceries_index": {
+          "type": "number",
+          "description": "Groceries cost index (weight: 15%)"
+        },
+        "utilities_index": {
+          "type": "number",
+          "description": "Utilities cost index (weight: 15%)"
+        },
+        "taxes_index": {
+          "type": "number",
+          "description": "Tax burden index (weight: 10%)"
+        },
+        "composite_col_index": {
+          "type": "number",
+          "description": "Weighted composite index value"
+        },
+        "avg_confidence": {
+          "type": "number",
+          "description": "Average confidence score across all components"
+        },
+        "latest_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Date of most recent component data"
+        },
+        "composite_percentile": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "National percentile for composite index"
+        },
+        "overall_rank": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Overall rank (1 = lowest cost)"
+        },
+        "cost_tier_rank": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Cost tier rank (1 = highest cost)"
+        },
+        "cost_tier": {
+          "type": "string",
+          "enum": ["Very Low", "Low", "Moderate", "High", "Very High"],
+          "description": "Human-readable cost classification"
+        },
+        "last_updated": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+
+    "_comment_clusters": "==============================================================",
+    "_comment_clusters_collection": "COLLECTION: clusters - ML cluster assignments",
+    "_comment_clusters": "==============================================================",
+    
+    "clusters": {
+      "type": "object",
+      "required": ["cluster_name", "states_in_cluster", "cluster_characteristics", "elbow_method_k"],
+      "properties": {
+        "_id": {
+          "type": "string",
+          "description": "MongoDB ObjectId"
+        },
+        "cluster_id": {
+          "type": "integer",
+          "description": "Sequential cluster identifier"
+        },
+        "cluster_name": {
+          "type": "string",
+          "description": "Human-readable cluster label",
+          "examples": ["High-Cost Coastal", "Affordable Midwest", "Mountain West"]
+        },
+        "states_in_cluster": {
+          "type": "array",
+          "description": "Array of 2-letter state codes",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          }
+        },
+        "state_count": {
+          "type": "integer",
+          "description": "Number of states in cluster (auto-computed)"
+        },
+        "cluster_characteristics": {
+          "type": "object",
+          "description": "Detailed cluster statistics and traits",
+          "properties": {
+            "avg_housing_index": {
+              "type": "number",
+              "description": "Average housing index in cluster"
+            },
+            "avg_transport_index": {
+              "type": "number"
+            },
+            "avg_healthcare_index": {
+              "type": "number"
+            },
+            "avg_groceries_index": {
+              "type": "number"
+            },
+            "avg_utilities_index": {
+              "type": "number"
+            },
+            "avg_taxes_index": {
+              "type": "number"
+            },
+            "avg_composite_index": {
+              "type": "number"
+            },
+            "dominant_region": {
+              "type": "string",
+              "enum": ["Northeast", "South", "Midwest", "West"]
+            },
+            "common_traits": {
+              "type": "array",
+              "items": { "type": "string" },
+              "examples": [["coastal", "high-income", "urban"], ["rural", "agricultural", "low-cost"]]
+            },
+            "centroid": {
+              "type": "array",
+              "description": "Cluster centroid coordinates in feature space",
+              "items": { "type": "number" }
+            },
+            "variance_explained": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Proportion of variance explained by this cluster"
+            },
+            "feature_importance": {
+              "type": "object",
+              "description": "Importance of each feature in cluster formation",
+              "additionalProperties": { "type": "number" }
+            }
+          }
+        },
+        "elbow_method_k": {
+          "type": "integer",
+          "description": "Optimal k value from elbow method analysis",
+          "minimum": 1
+        },
+        "silhouette_score": {
+          "type": "number",
+          "description": "Cluster quality metric (0-1, higher = better)",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "inertia": {
+          "type": "number",
+          "description": "Within-cluster sum of squares"
+        },
+        "algorithm": {
+          "type": "string",
+          "description": "Clustering algorithm used",
+          "default": "kmeans",
+          "enum": ["kmeans", "hierarchical", "dbscan", "gmm", "spectral"]
+        },
+        "feature_weights": {
+          "type": "object",
+          "description": "Feature importance weights used in clustering",
+          "additionalProperties": { "type": "number" }
+        },
+        "model_params": {
+          "type": "object",
+          "description": "Hyperparameters and model configuration",
+          "properties": {
+            "n_clusters": { "type": "integer" },
+            "max_iter": { "type": "integer" },
+            "random_state": { "type": "integer" },
+            "init": { "type": "string" }
+          }
+        },
+        "is_active": {
+          "type": "boolean",
+          "description": "Whether this is the current best model",
+          "default": true
+        },
+        "trained_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the model was trained"
+        },
+        "training_data_info": {
+          "type": "object",
+          "description": "Metadata about training dataset",
+          "properties": {
+            "record_count": { "type": "integer" },
+            "date_range_start": { "type": "string", "format": "date" },
+            "date_range_end": { "type": "string", "format": "date" },
+            "features_used": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        },
+        "metadata": {
+          "type": "object",
+          "properties": {
+            "created_at": { "type": "string", "format": "date-time" },
+            "updated_at": { "type": "string", "format": "date-time" }
+          }
+        }
+      }
+    }
+  },
+
+  "_comment_indexes": "==============================================================",
+  "_comment_indexes_section": "RECOMMENDED MONGODB INDEXES",
+  "_comment_indexes": "==============================================================",
+  
+  "indexes": {
+    "states": [
+      {
+        "name": "idx_states_region",
+        "key": { "region": 1 },
+        "description": "Index for region queries"
+      },
+      {
+        "name": "idx_states_division",
+        "key": { "division": 1 },
+        "description": "Index for division queries"
+      },
+      {
+        "name": "idx_states_political",
+        "key": { "political_leaning": 1 },
+        "description": "Index for political leaning queries"
+      },
+      {
+        "name": "idx_states_population",
+        "key": { "population": -1 },
+        "description": "Descending index for population ranking"
+      },
+      {
+        "name": "idx_states_location",
+        "key": { "location": "2dsphere" },
+        "description": "Geospatial index for location queries"
+      },
+      {
+        "name": "idx_states_geojson",
+        "key": { "geojson_boundaries.geometry": "2dsphere" },
+        "description": "Geospatial index on GeoJSON geometry"
+      }
+    ],
+    "indicators": [
+      {
+        "name": "idx_indicators_state",
+        "key": { "state_id": 1 },
+        "description": "Index for state lookups"
+      },
+      {
+        "name": "idx_indicators_type",
+        "key": { "indicator_type": 1 },
+        "description": "Index for indicator type queries"
+      },
+      {
+        "name": "idx_indicators_date",
+        "key": { "date_collected": -1 },
+        "description": "Descending index for date queries"
+      },
+      {
+        "name": "idx_indicators_composite",
+        "key": { "state_id": 1, "indicator_type": 1, "date_collected": -1 },
+        "description": "Compound index for common query patterns"
+      },
+      {
+        "name": "idx_indicators_confidence",
+        "key": { "confidence_score": -1 },
+        "description": "Index for high-confidence data filtering"
+      },
+      {
+        "name": "idx_indicators_historical",
+        "key": { "historical_data.date": 1 },
+        "description": "Index for historical data array queries"
+      }
+    ],
+    "rankings": [
+      {
+        "name": "idx_rankings_state_type_date",
+        "key": { "state_id": 1, "indicator_type": 1, "date_collected": -1 },
+        "description": "Unique compound index",
+        "unique": true
+      },
+      {
+        "name": "idx_rankings_percentile",
+        "key": { "indicator_type": 1, "percentile_rank": 1 },
+        "description": "Index for percentile queries"
+      },
+      {
+        "name": "idx_rankings_national_rank",
+        "key": { "indicator_type": 1, "national_rank": 1 },
+        "description": "Index for ranking queries"
+      }
+    ],
+    "composite_col_index": [
+      {
+        "name": "idx_composite_state",
+        "key": { "state_id": 1 },
+        "description": "Primary lookup index",
+        "unique": true
+      },
+      {
+        "name": "idx_composite_rank",
+        "key": { "overall_rank": 1 },
+        "description": "Index for ranking queries"
+      },
+      {
+        "name": "idx_composite_tier",
+        "key": { "cost_tier_rank": 1 },
+        "description": "Index for cost tier queries"
+      },
+      {
+        "name": "idx_composite_index",
+        "key": { "composite_col_index": 1 },
+        "description": "Index for composite index range queries"
+      }
+    ],
+    "clusters": [
+      {
+        "name": "idx_clusters_name",
+        "key": { "cluster_name": 1 },
+        "description": "Index for cluster name lookups"
+      },
+      {
+        "name": "idx_clusters_active",
+        "key": { "is_active": 1 },
+        "description": "Index for active cluster filtering"
+      },
+      {
+        "name": "idx_clusters_silhouette",
+        "key": { "silhouette_score": -1 },
+        "description": "Index for quality-based sorting"
+      },
+      {
+        "name": "idx_clusters_states",
+        "key": { "states_in_cluster": 1 },
+        "description": "Multikey index for state array queries"
+      },
+      {
+        "name": "idx_clusters_characteristics",
+        "key": { "cluster_characteristics.dominant_region": 1 },
+        "description": "Index for characteristic-based queries"
+      }
+    ]
+  },
+
+  "_comment_validation": "==============================================================",
+  "_comment_validation_section": "MONGODB VALIDATION RULES",
+  "_comment_validation": "==============================================================",
+  
+  "validation_rules": {
+    "states": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["_id", "name", "region", "division"],
+        "properties": {
+          "_id": {
+            "bsonType": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "name": {
+            "bsonType": "string"
+          },
+          "region": {
+            "enum": ["Northeast", "South", "Midwest", "West"]
+          },
+          "division": {
+            "enum": [
+              "New England",
+              "Middle Atlantic",
+              "East North Central",
+              "West North Central",
+              "South Atlantic",
+              "East South Central",
+              "West South Central",
+              "Mountain",
+              "Pacific"
+            ]
+          },
+          "population": {
+            "bsonType": "int",
+            "minimum": 0
+          },
+          "median_income": {
+            "bsonType": "double",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "indicators": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["state_id", "indicator_type", "value", "unit", "date_collected"],
+        "properties": {
+          "state_id": {
+            "bsonType": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "indicator_type": {
+            "enum": [
+              "housing",
+              "transport",
+              "healthcare",
+              "groceries",
+              "utilities",
+              "taxes",
+              "education",
+              "childcare",
+              "entertainment",
+              "overall_col"
+            ]
+          },
+          "confidence_score": {
+            "bsonType": "int",
+            "minimum": 0,
+            "maximum": 100
+          }
+        }
+      }
+    }
+  },
+
+  "_comment_sharding": "==============================================================",
+  "_comment_sharding_section": "SHARDING RECOMMENDATIONS",
+  "_comment_sharding": "==============================================================",
+  
+  "sharding": {
+    "states": {
+      "sharded": false,
+      "reason": "Small collection (50 documents), no sharding needed"
+    },
+    "indicators": {
+      "sharded": true,
+      "shard_key": { "state_id": 1, "indicator_type": 1, "date_collected": 1 },
+      "reason": "Time-series data, shard by state and type for even distribution"
+    },
+    "rankings": {
+      "sharded": false,
+      "reason": "Derived data, can be rebuilt from indicators"
+    },
+    "composite_col_index": {
+      "sharded": false,
+      "reason": "Small collection (50 documents), no sharding needed"
+    },
+    "clusters": {
+      "sharded": false,
+      "reason": "Small collection, metadata only"
+    }
+  },
+
+  "_comment_capped": "==============================================================",
+  "_comment_capped_section": "CAPPED COLLECTION OPTIONS",
+  "_comment_capped": "==============================================================",
+  
+  "capped_collections": {
+    "indicators_archive": {
+      "capped": true,
+      "size": 5368709120,
+      "max": 1000000,
+      "description": "5GB cap, max 1M documents for old indicator data"
+    }
+  }
+}

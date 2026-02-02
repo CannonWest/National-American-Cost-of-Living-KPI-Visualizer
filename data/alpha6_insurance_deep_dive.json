@@ -1,0 +1,2148 @@
+{
+  "metadata": {
+    "report_title": "Alpha-6 Insurance Deep Dive - Comprehensive State-Level Insurance Data",
+    "report_date": "2025-01-14",
+    "data_collection_period": "2024-2025",
+    "total_states_covered": 51,
+    "states_included": [
+      "AL",
+      "AK",
+      "AZ",
+      "AR",
+      "CA",
+      "CO",
+      "CT",
+      "DE",
+      "DC",
+      "FL",
+      "GA",
+      "HI",
+      "ID",
+      "IL",
+      "IN",
+      "IA",
+      "KS",
+      "KY",
+      "LA",
+      "ME",
+      "MD",
+      "MA",
+      "MI",
+      "MN",
+      "MS",
+      "MO",
+      "MT",
+      "NE",
+      "NV",
+      "NH",
+      "NJ",
+      "NM",
+      "NY",
+      "NC",
+      "ND",
+      "OH",
+      "OK",
+      "OR",
+      "PA",
+      "RI",
+      "SC",
+      "SD",
+      "TN",
+      "TX",
+      "UT",
+      "VT",
+      "VA",
+      "WA",
+      "WV",
+      "WI",
+      "WY"
+    ],
+    "national_averages": {
+      "renters_insurance": {
+        "annual": 151,
+        "monthly": 13
+      },
+      "auto_insurance_full_coverage": 2671,
+      "auto_insurance_minimum": 806,
+      "homeowners_insurance": 2258,
+      "flood_insurance_nfip": 949,
+      "health_insurance_benchmark_silver": 500
+    }
+  },
+  "state_data": {
+    "AL": {
+      "renters_insurance": {
+        "annual": 203,
+        "monthly": 17,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1860,
+        "liability_only": 639,
+        "state_minimum": 433,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 2989,
+        "monthly": 249,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 805,
+        "risk_based_cost": 2051,
+        "increase_pct": 121,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 526,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "hurricane",
+        "tornado",
+        "severe_weather"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "AK": {
+      "renters_insurance": {
+        "annual": 101,
+        "monthly": 8,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1676,
+        "liability_only": 508,
+        "state_minimum": 398,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 933,
+        "monthly": 78,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 454,
+        "risk_based_cost": 543,
+        "increase_pct": 20,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 1023,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "earthquake",
+        "extreme_cold",
+        "remote_location"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "AZ": {
+      "renters_insurance": {
+        "annual": 176,
+        "monthly": 15,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1812,
+        "liability_only": 764,
+        "state_minimum": 516,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 2245,
+        "monthly": 187,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 826,
+        "risk_based_cost": 1443,
+        "increase_pct": 75,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 410,
+        "source": "KFF/PeopleKeep 2025"
+      },
+      "risk_factors": [
+        "wildfire",
+        "monsoon",
+        "extreme_heat"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "KFF"
+      ]
+    },
+    "AR": {
+      "renters_insurance": {
+        "annual": 178,
+        "monthly": 15,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1957,
+        "liability_only": 589,
+        "state_minimum": 397,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 3151,
+        "monthly": 263,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 847,
+        "risk_based_cost": 1583,
+        "increase_pct": 87,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 450,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "tornado",
+        "flood",
+        "severe_storms"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "CA": {
+      "renters_insurance": {
+        "annual": 155,
+        "monthly": 13,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 2416,
+        "liability_only": 864,
+        "state_minimum": 551,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 1429,
+        "monthly": 119,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 961,
+        "risk_based_cost": 1689,
+        "increase_pct": 87,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 472,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "wildfire",
+        "earthquake",
+        "flood",
+        "drought"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "CO": {
+      "renters_insurance": {
+        "annual": 142,
+        "monthly": 12,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 2337,
+        "liability_only": 717,
+        "state_minimum": 437,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 3167,
+        "monthly": 264,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 861,
+        "risk_based_cost": 1644,
+        "increase_pct": 91,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 485,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "wildfire",
+        "hail",
+        "severe_storms"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "CT": {
+      "renters_insurance": {
+        "annual": 175,
+        "monthly": 15,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1725,
+        "liability_only": 783,
+        "state_minimum": 704,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 1660,
+        "monthly": 138,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 1590,
+        "risk_based_cost": 3000,
+        "increase_pct": 89,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 580,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "coastal_storms",
+        "hurricane",
+        "winter_storms"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "DE": {
+      "renters_insurance": {
+        "annual": 125,
+        "monthly": 10,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 2063,
+        "liability_only": 1022,
+        "state_minimum": 788,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 964,
+        "monthly": 80,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 874,
+        "risk_based_cost": 1497,
+        "increase_pct": 71,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 485,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "coastal_flooding",
+        "hurricane"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "DC": {
+      "renters_insurance": {
+        "annual": 154,
+        "monthly": 13,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 2157,
+        "liability_only": 785,
+        "state_minimum": 558,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 1159,
+        "monthly": 97,
+        "source": "Matic 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 404,
+        "risk_based_cost": 407,
+        "increase_pct": 1,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 385,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "urban_density",
+        "flood"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Matic",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "FL": {
+      "renters_insurance": {
+        "annual": 152,
+        "monthly": 13,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 2694,
+        "liability_only": 1629,
+        "state_minimum": 993,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 5488,
+        "monthly": 457,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 958,
+        "risk_based_cost": 2213,
+        "increase_pct": 131,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 515,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "hurricane",
+        "flood",
+        "tornado",
+        "sinkhole"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "GA": {
+      "renters_insurance": {
+        "annual": 213,
+        "monthly": 18,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1970,
+        "liability_only": 789,
+        "state_minimum": 577,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 1994,
+        "monthly": 166,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 794,
+        "risk_based_cost": 1332,
+        "increase_pct": 68,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 420,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "hurricane",
+        "tornado",
+        "severe_storms"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "HI": {
+      "renters_insurance": {
+        "annual": 150,
+        "monthly": 13,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1517,
+        "liability_only": 572,
+        "state_minimum": 396,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 1224,
+        "monthly": 102,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 1437,
+        "risk_based_cost": 3653,
+        "increase_pct": 154,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 480,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "hurricane",
+        "volcano",
+        "tsunami"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "ID": {
+      "renters_insurance": {
+        "annual": 145,
+        "monthly": 12,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1428,
+        "liability_only": 440,
+        "state_minimum": 357,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 1293,
+        "monthly": 108,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 860,
+        "risk_based_cost": 1633,
+        "increase_pct": 90,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 440,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "wildfire",
+        "earthquake"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "IL": {
+      "renters_insurance": {
+        "annual": 156,
+        "monthly": 13,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1532,
+        "liability_only": 471,
+        "state_minimum": 421,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 2265,
+        "monthly": 189,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 1041,
+        "risk_based_cost": 1697,
+        "increase_pct": 63,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 435,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "tornado",
+        "severe_storms",
+        "flood"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "IN": {
+      "renters_insurance": {
+        "annual": 162,
+        "monthly": 14,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1515,
+        "liability_only": 498,
+        "state_minimum": 417,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 1712,
+        "monthly": 143,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 919,
+        "risk_based_cost": 1361,
+        "increase_pct": 48,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 382,
+        "source": "KFF/PeopleKeep 2025"
+      },
+      "risk_factors": [
+        "tornado",
+        "severe_storms",
+        "flood"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "KFF"
+      ]
+    },
+    "IA": {
+      "renters_insurance": {
+        "annual": 125,
+        "monthly": 10,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1630,
+        "liability_only": 320,
+        "state_minimum": 260,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 2197,
+        "monthly": 183,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 866,
+        "risk_based_cost": 1679,
+        "increase_pct": 94,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 429,
+        "source": "KFF/PeopleKeep 2025"
+      },
+      "risk_factors": [
+        "tornado",
+        "flood",
+        "severe_storms"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "KFF"
+      ]
+    },
+    "KS": {
+      "renters_insurance": {
+        "annual": 174,
+        "monthly": 15,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1900,
+        "liability_only": 471,
+        "state_minimum": 434,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 4287,
+        "monthly": 357,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 871,
+        "risk_based_cost": 1569,
+        "increase_pct": 80,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 465,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "tornado",
+        "hail",
+        "severe_storms"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "KY": {
+      "renters_insurance": {
+        "annual": 141,
+        "monthly": 12,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 2228,
+        "liability_only": 810,
+        "state_minimum": 606,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 3354,
+        "monthly": 280,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 1058,
+        "risk_based_cost": 2201,
+        "increase_pct": 108,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 470,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "flood",
+        "severe_storms",
+        "tornado"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "LA": {
+      "renters_insurance": {
+        "annual": 266,
+        "monthly": 22,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 2883,
+        "liability_only": 1266,
+        "state_minimum": 722,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 4135,
+        "monthly": 345,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 965,
+        "risk_based_cost": 1904,
+        "increase_pct": 134,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 490,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "hurricane",
+        "flood",
+        "severe_storms"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "ME": {
+      "renters_insurance": {
+        "annual": 106,
+        "monthly": 9,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1175,
+        "liability_only": 341,
+        "state_minimum": 335,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 1243,
+        "monthly": 104,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 1080,
+        "risk_based_cost": 2700,
+        "increase_pct": 183,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 495,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "winter_storms",
+        "coastal_flooding"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "MD": {
+      "renters_insurance": {
+        "annual": 161,
+        "monthly": 13,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1746,
+        "liability_only": 756,
+        "state_minimum": 727,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 1671,
+        "monthly": 139,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 608,
+        "risk_based_cost": 742,
+        "increase_pct": 22,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 365,
+        "source": "KFF/PeopleKeep 2025"
+      },
+      "risk_factors": [
+        "hurricane",
+        "flood",
+        "coastal_storms"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "KFF"
+      ]
+    },
+    "MA": {
+      "renters_insurance": {
+        "annual": 133,
+        "monthly": 11,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1726,
+        "liability_only": 655,
+        "state_minimum": 511,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 1703,
+        "monthly": 142,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 1269,
+        "risk_based_cost": 2097,
+        "increase_pct": 65,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 525,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "winter_storms",
+        "coastal_flooding",
+        "hurricane"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "MI": {
+      "renters_insurance": {
+        "annual": 155,
+        "monthly": 13,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 2266,
+        "liability_only": 645,
+        "state_minimum": 604,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 2117,
+        "monthly": 176,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 808,
+        "risk_based_cost": 1068,
+        "increase_pct": 32,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 404,
+        "source": "KFF/PeopleKeep 2025"
+      },
+      "risk_factors": [
+        "severe_storms",
+        "flood",
+        "winter_storms"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "KFF"
+      ]
+    },
+    "MN": {
+      "renters_insurance": {
+        "annual": 150,
+        "monthly": 13,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1911,
+        "liability_only": 512,
+        "state_minimum": 475,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 2628,
+        "monthly": 219,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 944,
+        "risk_based_cost": 1832,
+        "increase_pct": 94,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 363,
+        "source": "KFF/PeopleKeep 2025"
+      },
+      "risk_factors": [
+        "winter_storms",
+        "tornado",
+        "flood"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "KFF"
+      ]
+    },
+    "MS": {
+      "renters_insurance": {
+        "annual": 223,
+        "monthly": 19,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 2008,
+        "liability_only": 637,
+        "state_minimum": 463,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 3339,
+        "monthly": 278,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 859,
+        "risk_based_cost": 2137,
+        "increase_pct": 149,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 480,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "hurricane",
+        "tornado",
+        "flood",
+        "severe_storms"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "MO": {
+      "renters_insurance": {
+        "annual": 167,
+        "monthly": 14,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1982,
+        "liability_only": 582,
+        "state_minimum": 488,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 2302,
+        "monthly": 192,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 981,
+        "risk_based_cost": 2038,
+        "increase_pct": 108,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 455,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "tornado",
+        "severe_storms",
+        "flood"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "MT": {
+      "renters_insurance": {
+        "annual": 189,
+        "monthly": 16,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 2193,
+        "liability_only": 540,
+        "state_minimum": 350,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 2511,
+        "monthly": 209,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 900,
+        "risk_based_cost": 1656,
+        "increase_pct": 84,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 510,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "wildfire",
+        "severe_storms",
+        "winter_storms"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "NE": {
+      "renters_insurance": {
+        "annual": 143,
+        "monthly": 12,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1902,
+        "liability_only": 373,
+        "state_minimum": 331,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 5640,
+        "monthly": 470,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 821,
+        "risk_based_cost": 1323,
+        "increase_pct": 61,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 550,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "tornado",
+        "hail",
+        "severe_storms"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "NV": {
+      "renters_insurance": {
+        "annual": 160,
+        "monthly": 13,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 2060,
+        "liability_only": 1042,
+        "state_minimum": 720,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 1031,
+        "monthly": 86,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 715,
+        "risk_based_cost": 1031,
+        "increase_pct": 44,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 414,
+        "source": "KFF/PeopleKeep 2025"
+      },
+      "risk_factors": [
+        "wildfire",
+        "flood",
+        "extreme_heat"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "KFF"
+      ]
+    },
+    "NH": {
+      "renters_insurance": {
+        "annual": 129,
+        "monthly": 11,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1265,
+        "liability_only": 416,
+        "state_minimum": 397,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 1026,
+        "monthly": 86,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 1216,
+        "risk_based_cost": 2545,
+        "increase_pct": 109,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 325,
+        "source": "KFF/PeopleKeep 2025"
+      },
+      "risk_factors": [
+        "winter_storms",
+        "coastal_flooding"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "KFF"
+      ]
+    },
+    "NJ": {
+      "renters_insurance": {
+        "annual": 125,
+        "monthly": 10,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1902,
+        "liability_only": 915,
+        "state_minimum": 853,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 1194,
+        "monthly": 100,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 1045,
+        "risk_based_cost": 2129,
+        "increase_pct": 97,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 495,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "hurricane",
+        "coastal_flooding",
+        "winter_storms"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "NM": {
+      "renters_insurance": {
+        "annual": 168,
+        "monthly": 14,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 2049,
+        "liability_only": 658,
+        "state_minimum": 421,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 2205,
+        "monthly": 184,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 890,
+        "risk_based_cost": 1344,
+        "increase_pct": 51,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 480,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "wildfire",
+        "flood",
+        "severe_storms"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "NY": {
+      "renters_insurance": {
+        "annual": 125,
+        "monthly": 10,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1870,
+        "liability_only": 827,
+        "state_minimum": 731,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 1752,
+        "monthly": 146,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 1180,
+        "risk_based_cost": 2197,
+        "increase_pct": 86,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 613,
+        "note": "community_rated",
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "winter_storms",
+        "coastal_flooding",
+        "hurricane"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "NC": {
+      "renters_insurance": {
+        "annual": 159,
+        "monthly": 13,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1741,
+        "liability_only": 523,
+        "state_minimum": 476,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 2055,
+        "monthly": 171,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 792,
+        "risk_based_cost": 1363,
+        "increase_pct": 72,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 435,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "hurricane",
+        "tornado",
+        "severe_storms"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "ND": {
+      "renters_insurance": {
+        "annual": 117,
+        "monthly": 10,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1665,
+        "liability_only": 370,
+        "state_minimum": 349,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 2709,
+        "monthly": 226,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 800,
+        "risk_based_cost": 1342,
+        "increase_pct": 68,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 465,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "winter_storms",
+        "flood",
+        "severe_storms"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "OH": {
+      "renters_insurance": {
+        "annual": 122,
+        "monthly": 10,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1417,
+        "liability_only": 446,
+        "state_minimum": 362,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 1303,
+        "monthly": 109,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 880,
+        "risk_based_cost": 1303,
+        "increase_pct": 48,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 425,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "tornado",
+        "severe_storms",
+        "flood"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "OK": {
+      "renters_insurance": {
+        "annual": 179,
+        "monthly": 15,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 2138,
+        "liability_only": 657,
+        "state_minimum": 408,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 4643,
+        "monthly": 387,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 876,
+        "risk_based_cost": 1683,
+        "increase_pct": 92,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 495,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "tornado",
+        "hail",
+        "severe_storms",
+        "earthquake"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "OR": {
+      "renters_insurance": {
+        "annual": 151,
+        "monthly": 13,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1678,
+        "liability_only": 710,
+        "state_minimum": 641,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 1011,
+        "monthly": 84,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 938,
+        "risk_based_cost": 1969,
+        "increase_pct": 110,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 480,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "wildfire",
+        "earthquake",
+        "flood"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "PA": {
+      "renters_insurance": {
+        "annual": 118,
+        "monthly": 10,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1872,
+        "liability_only": 504,
+        "state_minimum": 375,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 1245,
+        "monthly": 104,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 1073,
+        "risk_based_cost": 2060,
+        "increase_pct": 92,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 410,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "flood",
+        "severe_storms",
+        "winter_storms"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "RI": {
+      "renters_insurance": {
+        "annual": 143,
+        "monthly": 12,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 2061,
+        "liability_only": 808,
+        "state_minimum": 646,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 2324,
+        "monthly": 194,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 1065,
+        "risk_based_cost": 1503,
+        "increase_pct": 41,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 425,
+        "source": "KFF/PeopleKeep 2025"
+      },
+      "risk_factors": [
+        "coastal_flooding",
+        "hurricane",
+        "winter_storms"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "KFF"
+      ]
+    },
+    "SC": {
+      "renters_insurance": {
+        "annual": 148,
+        "monthly": 12,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 2009,
+        "liability_only": 925,
+        "state_minimum": 720,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 2374,
+        "monthly": 198,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 797,
+        "risk_based_cost": 1531,
+        "increase_pct": 92,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 465,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "hurricane",
+        "flood",
+        "severe_storms"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "SD": {
+      "renters_insurance": {
+        "annual": 127,
+        "monthly": 11,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 2280,
+        "liability_only": 338,
+        "state_minimum": 307,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 3049,
+        "monthly": 254,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 937,
+        "risk_based_cost": 2062,
+        "increase_pct": 120,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 510,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "winter_storms",
+        "tornado",
+        "severe_storms"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "TN": {
+      "renters_insurance": {
+        "annual": 170,
+        "monthly": 14,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1677,
+        "liability_only": 547,
+        "state_minimum": 442,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 2499,
+        "monthly": 208,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 885,
+        "risk_based_cost": 1664,
+        "increase_pct": 88,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 465,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "tornado",
+        "severe_storms",
+        "flood"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "TX": {
+      "renters_insurance": {
+        "annual": 187,
+        "monthly": 16,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 2043,
+        "liability_only": 774,
+        "state_minimum": 572,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 3973,
+        "monthly": 331,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 776,
+        "risk_based_cost": 1405,
+        "increase_pct": 81,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 480,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "hurricane",
+        "tornado",
+        "hail",
+        "flood",
+        "severe_storms"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "UT": {
+      "renters_insurance": {
+        "annual": 125,
+        "monthly": 10,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1825,
+        "liability_only": 756,
+        "state_minimum": 582,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 1262,
+        "monthly": 105,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 645,
+        "risk_based_cost": 953,
+        "increase_pct": 48,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 495,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "wildfire",
+        "earthquake",
+        "severe_storms"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "VT": {
+      "renters_insurance": {
+        "annual": 102,
+        "monthly": 9,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1319,
+        "liability_only": 324,
+        "state_minimum": 306,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 830,
+        "monthly": 69,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 1197,
+        "risk_based_cost": 2248,
+        "increase_pct": 88,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 972,
+        "note": "community_rated",
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "winter_storms",
+        "flood"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "VA": {
+      "renters_insurance": {
+        "annual": 138,
+        "monthly": 12,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1469,
+        "liability_only": 477,
+        "state_minimum": 428,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 1664,
+        "monthly": 139,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 742,
+        "risk_based_cost": 1077,
+        "increase_pct": 45,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 372,
+        "source": "KFF/PeopleKeep 2025"
+      },
+      "risk_factors": [
+        "hurricane",
+        "flood",
+        "severe_storms"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "KFF"
+      ]
+    },
+    "WA": {
+      "renters_insurance": {
+        "annual": 130,
+        "monthly": 11,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1608,
+        "liability_only": 731,
+        "state_minimum": 438,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 1513,
+        "monthly": 126,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 919,
+        "risk_based_cost": 1782,
+        "increase_pct": 94,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 420,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "wildfire",
+        "earthquake",
+        "flood",
+        "volcano"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "WV": {
+      "renters_insurance": {
+        "annual": 150,
+        "monthly": 13,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 2005,
+        "liability_only": 585,
+        "state_minimum": 510,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 1009,
+        "monthly": 84,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 1134,
+        "risk_based_cost": 3074,
+        "increase_pct": 171,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 937,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "flood",
+        "severe_storms",
+        "winter_storms"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "WI": {
+      "renters_insurance": {
+        "annual": 126,
+        "monthly": 11,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1664,
+        "liability_only": 425,
+        "state_minimum": 365,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 1219,
+        "monthly": 102,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 876,
+        "risk_based_cost": 1331,
+        "increase_pct": 52,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 455,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "winter_storms",
+        "tornado",
+        "flood"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    },
+    "WY": {
+      "renters_insurance": {
+        "annual": 109,
+        "monthly": 9,
+        "source": "NerdWallet 2026"
+      },
+      "auto_insurance": {
+        "full_coverage": 1758,
+        "liability_only": 331,
+        "state_minimum": 288,
+        "source": "Insure.com 2025"
+      },
+      "homeowners_insurance": {
+        "annual": 1306,
+        "monthly": 109,
+        "source": "Ramsey Solutions 2025"
+      },
+      "flood_insurance": {
+        "nfip_average": 907,
+        "risk_based_cost": 1669,
+        "increase_pct": 84,
+        "source": "PolicyGenius/FEMA"
+      },
+      "health_insurance": {
+        "benchmark_silver": 855,
+        "source": "Urban Institute 2025"
+      },
+      "risk_factors": [
+        "winter_storms",
+        "severe_storms",
+        "wildfire"
+      ],
+      "sources": [
+        "NerdWallet",
+        "Insure.com",
+        "Ramsey Solutions",
+        "PolicyGenius",
+        "Urban Institute"
+      ]
+    }
+  },
+  "data_sources": [
+    "NerdWallet (2026)",
+    "Bankrate (2025)",
+    "Insure.com (2025)",
+    "Insurance Information Institute (III)",
+    "NAIC (National Association of Insurance Commissioners)",
+    "FEMA Flood Map Service Center",
+    "PolicyGenius (2024-2025)",
+    "Ramsey Solutions (2025)",
+    "Urban Institute (2025)",
+    "KFF/PeopleKeep (2025)",
+    "Healthcare.gov",
+    "Matic (2025)",
+    "MoneyGeek (2025)"
+  ],
+  "flood_zone_definitions": {
+    "high_risk_zones": "Zones starting with A or V - Special Flood Hazard Areas (SFHA) with 1% annual flood risk",
+    "moderate_low_risk_zones": "Zones B, C, or X - Areas outside SFHA with reduced flood risk",
+    "undetermined_risk": "Zone D - Areas with possible but unstudied flood risk",
+    "average_high_risk_premium": 1031,
+    "average_low_risk_premium": 691,
+    "average_zone_v_premium": 2324,
+    "average_zone_x_premium": 724
+  },
+  "methodology_notes": {
+    "renters_insurance": "Based on HO-4 policy with $30,000 personal property and $100,000 liability coverage",
+    "auto_insurance": "Full coverage includes liability, collision, and comprehensive. Based on 35-40 year old driver with good credit",
+    "homeowners_insurance": "Based on $300,000 dwelling coverage, $150,000 personal property, $500,000 liability, $1,000 deductible",
+    "flood_insurance": "NFIP rates through FEMA. Private flood insurance averages $98/month nationally",
+    "health_insurance": "Benchmark second-lowest cost silver plan for 40-year-old nonsmoker"
+  }
+}

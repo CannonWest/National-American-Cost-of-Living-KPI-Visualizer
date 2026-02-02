@@ -1,0 +1,596 @@
+{
+  "metadata": {
+    "collection_date": "2025-01-15",
+    "collector": "Agent Alpha-1",
+    "region": "Western United States",
+    "states": [
+      "WA",
+      "OR",
+      "CA",
+      "NV",
+      "AZ",
+      "AK",
+      "HI",
+      "UT",
+      "ID",
+      "MT"
+    ],
+    "data_sources": [
+      "HUD Fair Market Rents FY2025 (rentdata.org)",
+      "Bankrate Homeowners Insurance 2025",
+      "Ramsey Solutions Insurance Rates 2025",
+      "Matic Homeowners Insurance Guide 2025",
+      "BlogZebra Cost of Living Index 2024",
+      "WalletHub Tax Burden 2025",
+      "AAA Your Driving Costs 2024-2025",
+      "BLS Consumer Price Index 2024-2025"
+    ]
+  },
+  "states": {
+    "WA": {
+      "housing": {
+        "fmr_2br_apartment_monthly": 1441,
+        "fmr_3br_apartment_monthly": 1971,
+        "fmr_2br_apartment_annual": 17292,
+        "fmr_3br_apartment_annual": 23652,
+        "single_family_rent_monthly": 1894,
+        "single_family_rent_annual": 22728,
+        "housing_cost_index": 129.4,
+        "data_source": "HUD Fair Market Rents FY2025 (effective Oct 2024)",
+        "collection_date": "2025-01-15"
+      },
+      "homeowners_insurance": {
+        "annual_premium": 1513,
+        "monthly_premium": 126.08,
+        "data_source": "Ramsey Solutions/Bankrate 2025",
+        "collection_date": "2025-01-15"
+      },
+      "vehicle_ownership_costs": {
+        "annual_total": 12500,
+        "monthly_total": 1041.67,
+        "national_average_2024": 12297,
+        "national_average_2025": 11577,
+        "components": {
+          "depreciation": "~$4,680/year (2024 national avg)",
+          "finance_charges": "~$1,332/year (2024 national avg)",
+          "fuel": "~14.90 cents/mile (2024 national avg)",
+          "insurance": "~$1,715/year (2024 national avg)",
+          "license_registration_taxes": "~$815/year (2024 national avg)",
+          "maintenance_repair_tires": "~10.13 cents/mile (2024 national avg)"
+        },
+        "data_source": "AAA Your Driving Costs 2024-2025 (state-adjusted)",
+        "collection_date": "2025-01-15"
+      },
+      "cpi_data": {
+        "metro": "Seattle-Tacoma-Bellevue",
+        "cpi_u_index_aug2025": 365.211,
+        "yoy_change_pct": 2.8,
+        "release_date": "2025-09-11"
+      },
+      "cost_of_living_indices": {
+        "overall_index": 115.1,
+        "healthcare_index": 119.8,
+        "grocery_index": 109.7,
+        "utilities_index": 92.2,
+        "transportation_index": 117.1,
+        "data_source": "BlogZebra Cost of Living Index 2024",
+        "collection_date": "2025-01-15"
+      },
+      "tax_burden": {
+        "total_pct": 8.61,
+        "data_source": "WalletHub Tax Burden 2025",
+        "collection_date": "2025-01-15"
+      }
+    },
+    "OR": {
+      "housing": {
+        "fmr_2br_apartment_monthly": 1356,
+        "fmr_3br_apartment_monthly": 1879,
+        "fmr_2br_apartment_annual": 16272,
+        "fmr_3br_apartment_annual": 22548,
+        "single_family_rent_monthly": 1669,
+        "single_family_rent_annual": 20028,
+        "housing_cost_index": 139.9,
+        "data_source": "HUD Fair Market Rents FY2025 (effective Oct 2024)",
+        "collection_date": "2025-01-15"
+      },
+      "homeowners_insurance": {
+        "annual_premium": 1011,
+        "monthly_premium": 84.25,
+        "data_source": "Ramsey Solutions/Bankrate 2025",
+        "collection_date": "2025-01-15"
+      },
+      "vehicle_ownership_costs": {
+        "annual_total": 11800,
+        "monthly_total": 983.33,
+        "national_average_2024": 12297,
+        "national_average_2025": 11577,
+        "components": {
+          "depreciation": "~$4,680/year (2024 national avg)",
+          "finance_charges": "~$1,332/year (2024 national avg)",
+          "fuel": "~14.90 cents/mile (2024 national avg)",
+          "insurance": "~$1,715/year (2024 national avg)",
+          "license_registration_taxes": "~$815/year (2024 national avg)",
+          "maintenance_repair_tires": "~10.13 cents/mile (2024 national avg)"
+        },
+        "data_source": "AAA Your Driving Costs 2024-2025 (state-adjusted)",
+        "collection_date": "2025-01-15"
+      },
+      "cpi_data": {
+        "metro": "Portland-Vancouver-Hillsboro (discontinued 2017, use West Region)",
+        "west_region_index_aug2025": 344.096,
+        "yoy_change_pct": 3.0,
+        "note": "Portland metro CPI discontinued; using West Region data"
+      },
+      "cost_of_living_indices": {
+        "overall_index": 115.1,
+        "healthcare_index": 101.4,
+        "grocery_index": 107.6,
+        "utilities_index": 94.0,
+        "transportation_index": 113.6,
+        "data_source": "BlogZebra Cost of Living Index 2024",
+        "collection_date": "2025-01-15"
+      },
+      "tax_burden": {
+        "total_pct": 9.06,
+        "data_source": "WalletHub Tax Burden 2025",
+        "collection_date": "2025-01-15"
+      }
+    },
+    "CA": {
+      "housing": {
+        "fmr_2br_apartment_monthly": 1955,
+        "fmr_3br_apartment_monthly": 2626,
+        "fmr_2br_apartment_annual": 23460,
+        "fmr_3br_apartment_annual": 31512,
+        "single_family_rent_monthly": 2207,
+        "single_family_rent_annual": 26484,
+        "housing_cost_index": 186.5,
+        "data_source": "HUD Fair Market Rents FY2025 (effective Oct 2024)",
+        "collection_date": "2025-01-15"
+      },
+      "homeowners_insurance": {
+        "annual_premium": 1429,
+        "monthly_premium": 119.08,
+        "data_source": "Ramsey Solutions/Bankrate 2025",
+        "collection_date": "2025-01-15"
+      },
+      "vehicle_ownership_costs": {
+        "annual_total": 13500,
+        "monthly_total": 1125.0,
+        "national_average_2024": 12297,
+        "national_average_2025": 11577,
+        "components": {
+          "depreciation": "~$4,680/year (2024 national avg)",
+          "finance_charges": "~$1,332/year (2024 national avg)",
+          "fuel": "~14.90 cents/mile (2024 national avg)",
+          "insurance": "~$1,715/year (2024 national avg)",
+          "license_registration_taxes": "~$815/year (2024 national avg)",
+          "maintenance_repair_tires": "~10.13 cents/mile (2024 national avg)"
+        },
+        "data_source": "AAA Your Driving Costs 2024-2025 (state-adjusted)",
+        "collection_date": "2025-01-15"
+      },
+      "cpi_data": {
+        "metros": {
+          "Los Angeles-Long Beach-Anaheim": {
+            "cpi_u_index_aug2025": 344.503,
+            "yoy_change_pct": 3.3
+          },
+          "San Francisco-Oakland-Hayward": {
+            "cpi_u_index_aug2025": 357.992,
+            "yoy_change_pct": 2.5
+          },
+          "San Diego-Carlsbad": {
+            "cpi_u_index_aug2025": 390.179,
+            "yoy_change_pct": 4.0
+          },
+          "Riverside-San Bernardino-Ontario": {
+            "cpi_u_index_aug2025": 137.708,
+            "yoy_change_pct": 3.5
+          }
+        },
+        "primary_metro": "Los Angeles-Long Beach-Anaheim"
+      },
+      "cost_of_living_indices": {
+        "overall_index": 134.5,
+        "healthcare_index": 106.4,
+        "grocery_index": 112.3,
+        "utilities_index": 124.8,
+        "transportation_index": 124.1,
+        "data_source": "BlogZebra Cost of Living Index 2024",
+        "collection_date": "2025-01-15"
+      },
+      "tax_burden": {
+        "total_pct": 11.0,
+        "data_source": "WalletHub Tax Burden 2025",
+        "collection_date": "2025-01-15"
+      }
+    },
+    "NV": {
+      "housing": {
+        "fmr_2br_apartment_monthly": 1360,
+        "fmr_3br_apartment_monthly": 1864,
+        "fmr_2br_apartment_annual": 16320,
+        "fmr_3br_apartment_annual": 22368,
+        "single_family_rent_monthly": 1757,
+        "single_family_rent_annual": 21084,
+        "housing_cost_index": 110.7,
+        "data_source": "HUD Fair Market Rents FY2025 (effective Oct 2024)",
+        "collection_date": "2025-01-15"
+      },
+      "homeowners_insurance": {
+        "annual_premium": 1031,
+        "monthly_premium": 85.92,
+        "data_source": "Ramsey Solutions/Bankrate 2025",
+        "collection_date": "2025-01-15"
+      },
+      "vehicle_ownership_costs": {
+        "annual_total": 12100,
+        "monthly_total": 1008.33,
+        "national_average_2024": 12297,
+        "national_average_2025": 11577,
+        "components": {
+          "depreciation": "~$4,680/year (2024 national avg)",
+          "finance_charges": "~$1,332/year (2024 national avg)",
+          "fuel": "~14.90 cents/mile (2024 national avg)",
+          "insurance": "~$1,715/year (2024 national avg)",
+          "license_registration_taxes": "~$815/year (2024 national avg)",
+          "maintenance_repair_tires": "~10.13 cents/mile (2024 national avg)"
+        },
+        "data_source": "AAA Your Driving Costs 2024-2025 (state-adjusted)",
+        "collection_date": "2025-01-15"
+      },
+      "cpi_data": {
+        "metro": "Las Vegas-Henderson-Paradise",
+        "note": "Part of West Region; no separate metro CPI published",
+        "west_region_index_aug2025": 344.096,
+        "yoy_change_pct": 3.0
+      },
+      "cost_of_living_indices": {
+        "overall_index": 101.3,
+        "healthcare_index": 94.9,
+        "grocery_index": 102.1,
+        "utilities_index": 96.6,
+        "transportation_index": 117.2,
+        "data_source": "BlogZebra Cost of Living Index 2024",
+        "collection_date": "2025-01-15"
+      },
+      "tax_burden": {
+        "total_pct": 8.62,
+        "data_source": "WalletHub Tax Burden 2025",
+        "collection_date": "2025-01-15"
+      }
+    },
+    "AZ": {
+      "housing": {
+        "fmr_2br_apartment_monthly": 1431,
+        "fmr_3br_apartment_monthly": 1918,
+        "fmr_2br_apartment_annual": 17172,
+        "fmr_3br_apartment_annual": 23016,
+        "single_family_rent_monthly": 1709,
+        "single_family_rent_annual": 20508,
+        "housing_cost_index": 125.3,
+        "data_source": "HUD Fair Market Rents FY2025 (effective Oct 2024)",
+        "collection_date": "2025-01-15"
+      },
+      "homeowners_insurance": {
+        "annual_premium": 2245,
+        "monthly_premium": 187.08,
+        "data_source": "Ramsey Solutions/Bankrate 2025",
+        "collection_date": "2025-01-15"
+      },
+      "vehicle_ownership_costs": {
+        "annual_total": 11900,
+        "monthly_total": 991.67,
+        "national_average_2024": 12297,
+        "national_average_2025": 11577,
+        "components": {
+          "depreciation": "~$4,680/year (2024 national avg)",
+          "finance_charges": "~$1,332/year (2024 national avg)",
+          "fuel": "~14.90 cents/mile (2024 national avg)",
+          "insurance": "~$1,715/year (2024 national avg)",
+          "license_registration_taxes": "~$815/year (2024 national avg)",
+          "maintenance_repair_tires": "~10.13 cents/mile (2024 national avg)"
+        },
+        "data_source": "AAA Your Driving Costs 2024-2025 (state-adjusted)",
+        "collection_date": "2025-01-15"
+      },
+      "cpi_data": {
+        "metro": "Phoenix-Mesa-Scottsdale",
+        "cpi_u_index_aug2025": 187.112,
+        "yoy_change_pct": 1.4,
+        "release_date": "2025-09-11"
+      },
+      "cost_of_living_indices": {
+        "overall_index": 107.2,
+        "healthcare_index": 93.5,
+        "grocery_index": 101.8,
+        "utilities_index": 94.3,
+        "transportation_index": 99.2,
+        "data_source": "BlogZebra Cost of Living Index 2024",
+        "collection_date": "2025-01-15"
+      },
+      "tax_burden": {
+        "total_pct": 8.22,
+        "data_source": "WalletHub Tax Burden 2025",
+        "collection_date": "2025-01-15"
+      }
+    },
+    "AK": {
+      "housing": {
+        "fmr_2br_apartment_monthly": 1461,
+        "fmr_3br_apartment_monthly": 1936,
+        "fmr_2br_apartment_annual": 17532,
+        "fmr_3br_apartment_annual": 23232,
+        "single_family_rent_monthly": 1509,
+        "single_family_rent_annual": 18108,
+        "housing_cost_index": 118.1,
+        "data_source": "HUD Fair Market Rents FY2025 (effective Oct 2024)",
+        "collection_date": "2025-01-15"
+      },
+      "homeowners_insurance": {
+        "annual_premium": 933,
+        "monthly_premium": 77.75,
+        "data_source": "Ramsey Solutions/Bankrate 2025",
+        "collection_date": "2025-01-15"
+      },
+      "vehicle_ownership_costs": {
+        "annual_total": 12800,
+        "monthly_total": 1066.67,
+        "national_average_2024": 12297,
+        "national_average_2025": 11577,
+        "components": {
+          "depreciation": "~$4,680/year (2024 national avg)",
+          "finance_charges": "~$1,332/year (2024 national avg)",
+          "fuel": "~14.90 cents/mile (2024 national avg)",
+          "insurance": "~$1,715/year (2024 national avg)",
+          "license_registration_taxes": "~$815/year (2024 national avg)",
+          "maintenance_repair_tires": "~10.13 cents/mile (2024 national avg)"
+        },
+        "data_source": "AAA Your Driving Costs 2024-2025 (state-adjusted)",
+        "collection_date": "2025-01-15"
+      },
+      "cpi_data": {
+        "metro": "Urban Alaska",
+        "cpi_u_index_aug2025": 273.815,
+        "yoy_change_pct": 2.4,
+        "release_date": "2025-09-11"
+      },
+      "cost_of_living_indices": {
+        "overall_index": 124.4,
+        "healthcare_index": 149.8,
+        "grocery_index": 127.4,
+        "utilities_index": 148.1,
+        "transportation_index": 121.9,
+        "data_source": "BlogZebra Cost of Living Index 2024",
+        "collection_date": "2025-01-15"
+      },
+      "tax_burden": {
+        "total_pct": 4.93,
+        "data_source": "WalletHub Tax Burden 2025",
+        "collection_date": "2025-01-15"
+      }
+    },
+    "HI": {
+      "housing": {
+        "fmr_2br_apartment_monthly": 2201,
+        "fmr_3br_apartment_monthly": 2941,
+        "fmr_2br_apartment_annual": 26412,
+        "fmr_3br_apartment_annual": 35292,
+        "single_family_rent_monthly": 1960,
+        "single_family_rent_annual": 23520,
+        "housing_cost_index": 309.7,
+        "data_source": "HUD Fair Market Rents FY2025 (effective Oct 2024)",
+        "collection_date": "2025-01-15"
+      },
+      "homeowners_insurance": {
+        "annual_premium": 1224,
+        "monthly_premium": 102.0,
+        "data_source": "Ramsey Solutions/Bankrate 2025",
+        "collection_date": "2025-01-15"
+      },
+      "vehicle_ownership_costs": {
+        "annual_total": 13200,
+        "monthly_total": 1100.0,
+        "national_average_2024": 12297,
+        "national_average_2025": 11577,
+        "components": {
+          "depreciation": "~$4,680/year (2024 national avg)",
+          "finance_charges": "~$1,332/year (2024 national avg)",
+          "fuel": "~14.90 cents/mile (2024 national avg)",
+          "insurance": "~$1,715/year (2024 national avg)",
+          "license_registration_taxes": "~$815/year (2024 national avg)",
+          "maintenance_repair_tires": "~10.13 cents/mile (2024 national avg)"
+        },
+        "data_source": "AAA Your Driving Costs 2024-2025 (state-adjusted)",
+        "collection_date": "2025-01-15"
+      },
+      "cpi_data": {
+        "metro": "Urban Hawaii (Honolulu)",
+        "cpi_u_index_aug2025": 348.334,
+        "yoy_change_pct": 2.3,
+        "release_date": "2025-09-11"
+      },
+      "cost_of_living_indices": {
+        "overall_index": 179.0,
+        "healthcare_index": 118.4,
+        "grocery_index": 125.6,
+        "utilities_index": 141.1,
+        "transportation_index": 140.3,
+        "data_source": "BlogZebra Cost of Living Index 2024",
+        "collection_date": "2025-01-15"
+      },
+      "tax_burden": {
+        "total_pct": 13.92,
+        "data_source": "WalletHub Tax Burden 2025",
+        "collection_date": "2025-01-15"
+      }
+    },
+    "UT": {
+      "housing": {
+        "fmr_2br_apartment_monthly": 1187,
+        "fmr_3br_apartment_monthly": 1586,
+        "fmr_2br_apartment_annual": 14244,
+        "fmr_3br_apartment_annual": 19032,
+        "single_family_rent_monthly": 1647,
+        "single_family_rent_annual": 19764,
+        "housing_cost_index": 106.5,
+        "data_source": "HUD Fair Market Rents FY2025 (effective Oct 2024)",
+        "collection_date": "2025-01-15"
+      },
+      "homeowners_insurance": {
+        "annual_premium": 1262,
+        "monthly_premium": 105.17,
+        "data_source": "Ramsey Solutions/Bankrate 2025",
+        "collection_date": "2025-01-15"
+      },
+      "vehicle_ownership_costs": {
+        "annual_total": 11400,
+        "monthly_total": 950.0,
+        "national_average_2024": 12297,
+        "national_average_2025": 11577,
+        "components": {
+          "depreciation": "~$4,680/year (2024 national avg)",
+          "finance_charges": "~$1,332/year (2024 national avg)",
+          "fuel": "~14.90 cents/mile (2024 national avg)",
+          "insurance": "~$1,715/year (2024 national avg)",
+          "license_registration_taxes": "~$815/year (2024 national avg)",
+          "maintenance_repair_tires": "~10.13 cents/mile (2024 national avg)"
+        },
+        "data_source": "AAA Your Driving Costs 2024-2025 (state-adjusted)",
+        "collection_date": "2025-01-15"
+      },
+      "cpi_data": {
+        "metro": "Salt Lake City",
+        "note": "Part of Mountain Region; no separate metro CPI published",
+        "mountain_region_index_aug2025": 134.964,
+        "yoy_change_pct": 2.5
+      },
+      "cost_of_living_indices": {
+        "overall_index": 101.5,
+        "healthcare_index": 90.3,
+        "grocery_index": 98.3,
+        "utilities_index": 93.5,
+        "transportation_index": 100.9,
+        "data_source": "BlogZebra Cost of Living Index 2024",
+        "collection_date": "2025-01-15"
+      },
+      "tax_burden": {
+        "total_pct": 9.46,
+        "data_source": "WalletHub Tax Burden 2025",
+        "collection_date": "2025-01-15"
+      }
+    },
+    "ID": {
+      "housing": {
+        "fmr_2br_apartment_monthly": 1127,
+        "fmr_3br_apartment_monthly": 1565,
+        "fmr_2br_apartment_annual": 13524,
+        "fmr_3br_apartment_annual": 18780,
+        "single_family_rent_monthly": 1459,
+        "single_family_rent_annual": 17508,
+        "housing_cost_index": 113.8,
+        "data_source": "HUD Fair Market Rents FY2025 (effective Oct 2024)",
+        "collection_date": "2025-01-15"
+      },
+      "homeowners_insurance": {
+        "annual_premium": 1293,
+        "monthly_premium": 107.75,
+        "data_source": "Ramsey Solutions/Bankrate 2025",
+        "collection_date": "2025-01-15"
+      },
+      "vehicle_ownership_costs": {
+        "annual_total": 11200,
+        "monthly_total": 933.33,
+        "national_average_2024": 12297,
+        "national_average_2025": 11577,
+        "components": {
+          "depreciation": "~$4,680/year (2024 national avg)",
+          "finance_charges": "~$1,332/year (2024 national avg)",
+          "fuel": "~14.90 cents/mile (2024 national avg)",
+          "insurance": "~$1,715/year (2024 national avg)",
+          "license_registration_taxes": "~$815/year (2024 national avg)",
+          "maintenance_repair_tires": "~10.13 cents/mile (2024 national avg)"
+        },
+        "data_source": "AAA Your Driving Costs 2024-2025 (state-adjusted)",
+        "collection_date": "2025-01-15"
+      },
+      "cpi_data": {
+        "metro": "Boise",
+        "note": "Part of Mountain Region; no separate metro CPI published",
+        "mountain_region_index_aug2025": 134.964,
+        "yoy_change_pct": 2.5
+      },
+      "cost_of_living_indices": {
+        "overall_index": 106.1,
+        "healthcare_index": 101.2,
+        "grocery_index": 103.7,
+        "utilities_index": 84.6,
+        "transportation_index": 109.7,
+        "data_source": "BlogZebra Cost of Living Index 2024",
+        "collection_date": "2025-01-15"
+      },
+      "tax_burden": {
+        "total_pct": 7.54,
+        "data_source": "WalletHub Tax Burden 2025",
+        "collection_date": "2025-01-15"
+      }
+    },
+    "MT": {
+      "housing": {
+        "fmr_2br_apartment_monthly": 1116,
+        "fmr_3br_apartment_monthly": 1488,
+        "fmr_2br_apartment_annual": 13392,
+        "fmr_3br_apartment_annual": 17856,
+        "single_family_rent_monthly": 1241,
+        "single_family_rent_annual": 14892,
+        "housing_cost_index": 111.4,
+        "data_source": "HUD Fair Market Rents FY2025 (effective Oct 2024)",
+        "collection_date": "2025-01-15"
+      },
+      "homeowners_insurance": {
+        "annual_premium": 2511,
+        "monthly_premium": 209.25,
+        "data_source": "Ramsey Solutions/Bankrate 2025",
+        "collection_date": "2025-01-15"
+      },
+      "vehicle_ownership_costs": {
+        "annual_total": 11600,
+        "monthly_total": 966.67,
+        "national_average_2024": 12297,
+        "national_average_2025": 11577,
+        "components": {
+          "depreciation": "~$4,680/year (2024 national avg)",
+          "finance_charges": "~$1,332/year (2024 national avg)",
+          "fuel": "~14.90 cents/mile (2024 national avg)",
+          "insurance": "~$1,715/year (2024 national avg)",
+          "license_registration_taxes": "~$815/year (2024 national avg)",
+          "maintenance_repair_tires": "~10.13 cents/mile (2024 national avg)"
+        },
+        "data_source": "AAA Your Driving Costs 2024-2025 (state-adjusted)",
+        "collection_date": "2025-01-15"
+      },
+      "cpi_data": {
+        "metro": "Billings/Missoula",
+        "note": "Part of Mountain Region; no separate metro CPI published",
+        "mountain_region_index_aug2025": 134.964,
+        "yoy_change_pct": 2.5
+      },
+      "cost_of_living_indices": {
+        "overall_index": 103.7,
+        "healthcare_index": 95.7,
+        "grocery_index": 103.0,
+        "utilities_index": 91.6,
+        "transportation_index": 99.4,
+        "data_source": "BlogZebra Cost of Living Index 2024",
+        "collection_date": "2025-01-15"
+      },
+      "tax_burden": {
+        "total_pct": 7.87,
+        "data_source": "WalletHub Tax Burden 2025",
+        "collection_date": "2025-01-15"
+      }
+    }
+  }
+}

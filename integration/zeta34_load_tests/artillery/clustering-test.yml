@@ -1,0 +1,182 @@
+# Artillery Clustering Algorithm Load Test Configuration
+# Target: Clustering algorithm performance with full dataset
+#
+# Performance Targets:
+# - Small dataset (< 1000): < 100ms
+# - Medium dataset (1000-10000): < 500ms
+# - Large dataset (10000+): < 2000ms
+
+config:
+  target: "https://api.rankings.example.com"
+  phases:
+    # Phase 1: Small dataset warm-up
+    - duration: 120
+      arrivalRate: 5
+      name: "Small dataset warm-up"
+    
+    # Phase 2: Small dataset sustained
+    - duration: 300
+      arrivalRate: 10
+      name: "Small dataset sustained"
+    
+    # Phase 3: Medium dataset ramp
+    - duration: 180
+      arrivalRate: 10
+      rampTo: 30
+      name: "Medium dataset ramp"
+    
+    # Phase 4: Medium dataset sustained
+    - duration: 300
+      arrivalRate: 30
+      name: "Medium dataset sustained"
+    
+    # Phase 5: Large dataset test
+    - duration: 300
+      arrivalRate: 30
+      rampTo: 50
+      name: "Large dataset test"
+    
+    # Phase 6: Concurrent clustering stress
+    - duration: 300
+      arrivalRate: 50
+      name: "Concurrent clustering stress"
+    
+    # Phase 7: Recovery
+    - duration: 180
+      arrivalRate: 50
+      rampTo: 10
+      name: "Recovery"
+    
+    # Phase 8: Cool down
+    - duration: 60
+      arrivalRate: 10
+      rampTo: 2
+      name: "Cool down"
+
+  defaults:
+    headers:
+      Accept: "application/json"
+      Content-Type: "application/json"
+
+  plugins:
+    ensure:
+      thresholds:
+        - http.response_time.p95: 2000
+        - http.response_time.p99: 5000
+
+  processor: "./functions.js"
+
+scenarios:
+  # K-Means clustering - small dataset
+  - name: "K-Means Small"
+    weight: 30
+    flow:
+      - post:
+          url: "/v1/clustering/kmeans"
+          json:
+            datasetSize: "small"
+            nClusters: 5
+            features:
+              - "ranking"
+              - "research_score"
+            maxIterations: 100
+          expect:
+            - statusCode: 200
+            - responseTime: 100
+
+  # K-Means clustering - medium dataset
+  - name: "K-Means Medium"
+    weight: 25
+    flow:
+      - post:
+          url: "/v1/clustering/kmeans"
+          json:
+            datasetSize: "medium"
+            nClusters: 7
+            features:
+              - "ranking"
+              - "research_score"
+              - "teaching_score"
+            maxIterations: 100
+          expect:
+            - statusCode: 200
+            - responseTime: 500
+
+  # Hierarchical clustering
+  - name: "Hierarchical Clustering"
+    weight: 15
+    flow:
+      - function: "getRandomLinkage"
+      - post:
+          url: "/v1/clustering/hierarchical"
+          json:
+            datasetSize: "medium"
+            linkage: "{{ linkage }}"
+            features:
+              - "all_features"
+            maxClusters: 10
+          expect:
+            - statusCode: 200
+            - responseTime: 2000
+
+  # DBSCAN clustering
+  - name: "DBSCAN Clustering"
+    weight: 10
+    flow:
+      - function: "getRandomDbscanParams"
+      - post:
+          url: "/v1/clustering/dbscan"
+          json:
+            datasetSize: "small"
+            eps: "{{ eps }}"
+            minSamples: "{{ min_samples }}"
+            features:
+              - "ranking"
+              - "research_score"
+          expect:
+            - statusCode: 200
+            - responseTime: 1000
+
+  # Spectral clustering
+  - name: "Spectral Clustering"
+    weight: 8
+    flow:
+      - post:
+          url: "/v1/clustering/spectral"
+          json:
+            datasetSize: "small"
+            nClusters: 5
+            features:
+              - "ranking"
+              - "research_score"
+            affinity: "rbf"
+          expect:
+            - statusCode: 200
+            - responseTime: 3000
+
+  # GMM clustering
+  - name: "GMM Clustering"
+    weight: 7
+    flow:
+      - function: "getRandomGmmParams"
+      - post:
+          url: "/v1/clustering/gmm"
+          json:
+            datasetSize: "medium"
+            nComponents: "{{ n_components }}"
+            features:
+              - "all_features"
+            covarianceType: "full"
+          expect:
+            - statusCode: 200
+            - responseTime: 2000
+
+  # Get clustering results
+  - name: "Get Clustering Results"
+    weight: 5
+    flow:
+      - function: "getRandomJobId"
+      - get:
+          url: "/v1/clustering/results/{{ job_id }}"
+          expect:
+            - statusCode: 200

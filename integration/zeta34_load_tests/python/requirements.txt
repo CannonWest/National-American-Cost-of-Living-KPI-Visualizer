@@ -1,0 +1,43 @@
+# Python Load Testing Dependencies
+# Install with: pip install -r requirements.txt
+
+# HTTP client for async requests
+aiohttp>=3.8.0
+aiohttp-retry>=2.8.0
+
+# System monitoring
+psutil>=5.9.0
+
+# Data processing
+numpy>=1.24.0
+pandas>=2.0.0
+
+# Metrics and statistics
+statistics>=1.0.0
+
+# Async utilities
+asyncio-mqtt>=0.16.0
+
+# CLI utilities
+click>=8.1.0
+tqdm>=4.65.0
+rich>=13.0.0
+
+# Configuration
+pyyaml>=6.0
+python-dotenv>=1.0.0
+
+# Testing utilities
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+
+# Reporting
+jinja2>=3.1.0
+matplotlib>=3.7.0
+
+# Optional: For distributed load testing
+redis>=4.6.0
+celery>=5.3.0
+
+# Optional: For metrics export
+prometheus-client>=0.17.0

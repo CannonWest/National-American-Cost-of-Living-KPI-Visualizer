@@ -1,0 +1,298 @@
+# =============================================================================
+# Data Sync Workflow
+# =============================================================================
+# This workflow syncs BLS data from the API to the database.
+# It can be triggered manually or scheduled to run periodically.
+# =============================================================================
+
+name: Data Sync
+
+on:
+  schedule:
+    # Run weekly on Sundays at 2:00 AM UTC
+    - cron: '0 2 * * 0'
+  workflow_dispatch:
+    inputs:
+      data_source:
+        description: 'Data source to sync (all, cpi, employment, wages)'
+        required: false
+        default: 'all'
+      force_update:
+        description: 'Force update even if data is fresh'
+        required: false
+        default: 'false'
+      dry_run:
+        description: 'Run without making changes'
+        required: false
+        default: 'false'
+
+env:
+  NODE_VERSION: '18.x'
+  PNPM_VERSION: '8'
+
+jobs:
+  # ===========================================================================
+  # Job 1: Sync CPI Data
+  # ===========================================================================
+  sync-cpi:
+    name: Sync CPI Data
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    if: github.event.inputs.data_source == 'all' || github.event.inputs.data_source == 'cpi' || github.event_name == 'schedule'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Sync CPI data
+        env:
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          FORCE_UPDATE: ${{ github.event.inputs.force_update }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          node scripts/sync-bls-data.js \
+            --source=cpi \
+            --force-update=$FORCE_UPDATE \
+            --dry-run=$DRY_RUN
+
+      - name: Upload sync logs
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cpi-sync-logs
+          path: logs/cpi-sync-*.log
+          retention-days: 7
+
+  # ===========================================================================
+  # Job 2: Sync Employment Data
+  # ===========================================================================
+  sync-employment:
+    name: Sync Employment Data
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    if: github.event.inputs.data_source == 'all' || github.event.inputs.data_source == 'employment' || github.event_name == 'schedule'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Sync employment data
+        env:
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          FORCE_UPDATE: ${{ github.event.inputs.force_update }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          node scripts/sync-bls-data.js \
+            --source=employment \
+            --force-update=$FORCE_UPDATE \
+            --dry-run=$DRY_RUN
+
+      - name: Upload sync logs
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: employment-sync-logs
+          path: logs/employment-sync-*.log
+          retention-days: 7
+
+  # ===========================================================================
+  # Job 3: Sync Wage Data
+  # ===========================================================================
+  sync-wages:
+    name: Sync Wage Data
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    if: github.event.inputs.data_source == 'all' || github.event.inputs.data_source == 'wages' || github.event_name == 'schedule'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Sync wage data
+        env:
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          FORCE_UPDATE: ${{ github.event.inputs.force_update }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          node scripts/sync-bls-data.js \
+            --source=wages \
+            --force-update=$FORCE_UPDATE \
+            --dry-run=$DRY_RUN
+
+      - name: Upload sync logs
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wages-sync-logs
+          path: logs/wages-sync-*.log
+          retention-days: 7
+
+  # ===========================================================================
+  # Job 4: Validate Sync Results
+  # ===========================================================================
+  validate-sync:
+    name: Validate Sync Results
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: [sync-cpi, sync-employment, sync-wages]
+    if: always()
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run data quality validation
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          node scripts/validate-data-quality.js --output=sync-validation-report.json
+
+      - name: Upload validation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: sync-validation-report
+          path: sync-validation-report.json
+          retention-days: 30
+
+      - name: Check validation results
+        run: |
+          STATUS=$(jq -r '.overallStatus' sync-validation-report.json)
+          if [ "$STATUS" != "passed" ]; then
+            echo "Data quality validation failed!"
+            exit 1
+          fi
+          echo "Data quality validation passed!"
+
+  # ===========================================================================
+  # Job 5: Notify Results
+  # ===========================================================================
+  notify-results:
+    name: Notify Results
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: [sync-cpi, sync-employment, sync-wages, validate-sync]
+    if: always()
+
+    steps:
+      - name: Send Slack notification
+        uses: slackapi/slack-github-action@v1.24.0
+        with:
+          payload: |
+            {
+              "text": "📊 BLS Data Sync Complete",
+              "blocks": [
+                {
+                  "type": "header",
+                  "text": {
+                    "type": "plain_text",
+                    "text": "📊 BLS Data Sync Complete"
+                  }
+                },
+                {
+                  "type": "section",
+                  "fields": [
+                    {
+                      "type": "mrkdwn",
+                      "text": "*CPI Sync:*\n${{ needs.sync-cpi.result }}"
+                    },
+                    {
+                      "type": "mrkdwn",
+                      "text": "*Employment Sync:*\n${{ needs.sync-employment.result }}"
+                    },
+                    {
+                      "type": "mrkdwn",
+                      "text": "*Wage Sync:*\n${{ needs.sync-wages.result }}"
+                    },
+                    {
+                      "type": "mrkdwn",
+                      "text": "*Validation:*\n${{ needs.validate-sync.result }}"
+                    }
+                  ]
+                },
+                {
+                  "type": "actions",
+                  "elements": [
+                    {
+                      "type": "button",
+                      "text": {
+                        "type": "plain_text",
+                        "text": "View Workflow Run"
+                      },
+                      "url": "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+                    }
+                  ]
+                }
+              ]
+            }
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+
+      - name: Create summary
+        run: |
+          echo "## Data Sync Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Data Source | Status |" >> $GITHUB_STEP_SUMMARY
+          echo "|-------------|--------|" >> $GITHUB_STEP_SUMMARY
+          echo "| CPI | ${{ needs.sync-cpi.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Employment | ${{ needs.sync-employment.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Wages | ${{ needs.sync-wages.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Validation | ${{ needs.validate-sync.result }} |" >> $GITHUB_STEP_SUMMARY

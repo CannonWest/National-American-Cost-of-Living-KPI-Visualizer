@@ -1,0 +1,4373 @@
+{
+  "metadata": {
+    "generated_at": "2026-02-02T08:58:52.681866",
+    "forecast_years": [
+      2026,
+      2027
+    ],
+    "scenarios": [
+      "base",
+      "high_inflation",
+      "recession"
+    ],
+    "model_version": "1.0.0",
+    "models_used": [
+      "LinearRegression",
+      "RandomForest",
+      "ARIMA",
+      "Ensemble"
+    ],
+    "description": "State-level cost forecasts with confidence intervals"
+  },
+  "model_performance": {
+    "linear_regression": {
+      "rmse": 0.0,
+      "mae": 0.0,
+      "r2": 1.0
+    },
+    "random_forest": {
+      "rmse": 2.8511,
+      "mae": 2.0018,
+      "r2": 0.986,
+      "n_estimators": 200,
+      "max_depth": 15
+    },
+    "ensemble": {
+      "weights": {
+        "linear_trend": 0.4,
+        "random_forest": 0.35,
+        "arima": 0.25
+      }
+    }
+  },
+  "feature_importance": [
+    {
+      "feature": "cost_index_ma2",
+      "importance": 0.9823277413792035
+    },
+    {
+      "feature": "cost_index_lag1",
+      "importance": 0.005293112782203138
+    },
+    {
+      "feature": "cost_yoy_change",
+      "importance": 0.0047124720895511596
+    },
+    {
+      "feature": "wage_growth_lag1",
+      "importance": 0.0013359152000392406
+    },
+    {
+      "feature": "housing_yoy_change",
+      "importance": 0.0008802664138944453
+    },
+    {
+      "feature": "population_change_pct",
+      "importance": 0.0008470836652265595
+    },
+    {
+      "feature": "wage_growth_pct",
+      "importance": 0.0007812213158541106
+    },
+    {
+      "feature": "construction_permits_index",
+      "importance": 0.0006925756398462553
+    },
+    {
+      "feature": "tier_encoded",
+      "importance": 0.0006418374762826141
+    },
+    {
+      "feature": "housing_starts_index",
+      "importance": 0.0006066610899942915
+    }
+  ],
+  "scenarios": {
+    "base": {
+      "description": "Moderate economic growth with controlled inflation (2.3-2.5%)",
+      "assumptions": {
+        "cpi_inflation_2026": 2.5,
+        "cpi_inflation_2027": 2.3,
+        "interest_rate_2026": 4.0,
+        "interest_rate_2027": 3.5,
+        "wage_growth_2026": 3.5,
+        "wage_growth_2027": 3.8,
+        "housing_trend": "Slight recovery (+1-2%)"
+      },
+      "forecasts": {
+        "AL": {
+          "2026": {
+            "cost_index": 90.0,
+            "ci_80_lower": 88.18,
+            "ci_80_upper": 91.82,
+            "ci_95_lower": 87.21,
+            "ci_95_upper": 92.79,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 93.93,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.4
+          },
+          "2027": {
+            "cost_index": 91.45,
+            "ci_80_lower": 88.53,
+            "ci_80_upper": 94.37,
+            "ci_95_lower": 88.53,
+            "ci_95_upper": 94.37,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 94.87,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.4
+          }
+        },
+        "AK": {
+          "2026": {
+            "cost_index": 161.78,
+            "ci_80_lower": 159.95,
+            "ci_80_upper": 163.6,
+            "ci_95_lower": 158.98,
+            "ci_95_upper": 164.57,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 90.77,
+            "interest_rate": 4.0,
+            "population_change_pct": -0.3
+          },
+          "2027": {
+            "cost_index": 164.35,
+            "ci_80_lower": 161.43,
+            "ci_80_upper": 167.27,
+            "ci_95_lower": 161.43,
+            "ci_95_upper": 167.27,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 91.68,
+            "interest_rate": 3.5,
+            "population_change_pct": -0.3
+          }
+        },
+        "AZ": {
+          "2026": {
+            "cost_index": 120.72,
+            "ci_80_lower": 118.9,
+            "ci_80_upper": 122.55,
+            "ci_95_lower": 117.93,
+            "ci_95_upper": 123.52,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 93.72,
+            "interest_rate": 4.0,
+            "population_change_pct": 1.3
+          },
+          "2027": {
+            "cost_index": 124.13,
+            "ci_80_lower": 121.2,
+            "ci_80_upper": 127.05,
+            "ci_95_lower": 121.2,
+            "ci_95_upper": 127.05,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 94.65,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.3
+          }
+        },
+        "AR": {
+          "2026": {
+            "cost_index": 81.26,
+            "ci_80_lower": 79.43,
+            "ci_80_upper": 83.08,
+            "ci_95_lower": 78.47,
+            "ci_95_upper": 84.05,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 86.81,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.5
+          },
+          "2027": {
+            "cost_index": 83.37,
+            "ci_80_lower": 80.45,
+            "ci_80_upper": 86.3,
+            "ci_95_lower": 80.45,
+            "ci_95_upper": 86.3,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 87.68,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.5
+          }
+        },
+        "CA": {
+          "2026": {
+            "cost_index": 178.25,
+            "ci_80_lower": 176.42,
+            "ci_80_upper": 180.07,
+            "ci_95_lower": 175.45,
+            "ci_95_upper": 181.04,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 86.11,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.2
+          },
+          "2027": {
+            "cost_index": 181.76,
+            "ci_80_lower": 178.83,
+            "ci_80_upper": 184.68,
+            "ci_95_lower": 178.83,
+            "ci_95_upper": 184.68,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 86.97,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.2
+          }
+        },
+        "CO": {
+          "2026": {
+            "cost_index": 144.16,
+            "ci_80_lower": 142.34,
+            "ci_80_upper": 145.99,
+            "ci_95_lower": 141.37,
+            "ci_95_upper": 146.96,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 98.9,
+            "interest_rate": 4.0,
+            "population_change_pct": 1.0
+          },
+          "2027": {
+            "cost_index": 147.68,
+            "ci_80_lower": 144.76,
+            "ci_80_upper": 150.6,
+            "ci_95_lower": 144.76,
+            "ci_95_upper": 150.6,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 99.89,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.0
+          }
+        },
+        "CT": {
+          "2026": {
+            "cost_index": 147.11,
+            "ci_80_lower": 145.29,
+            "ci_80_upper": 148.93,
+            "ci_95_lower": 144.32,
+            "ci_95_upper": 149.9,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 94.56,
+            "interest_rate": 4.0,
+            "population_change_pct": -0.1
+          },
+          "2027": {
+            "cost_index": 149.33,
+            "ci_80_lower": 146.41,
+            "ci_80_upper": 152.26,
+            "ci_95_lower": 146.41,
+            "ci_95_upper": 152.26,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 95.51,
+            "interest_rate": 3.5,
+            "population_change_pct": -0.1
+          }
+        },
+        "DE": {
+          "2026": {
+            "cost_index": 123.62,
+            "ci_80_lower": 121.8,
+            "ci_80_upper": 125.45,
+            "ci_95_lower": 120.83,
+            "ci_95_upper": 126.42,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 93.05,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.8
+          },
+          "2027": {
+            "cost_index": 125.86,
+            "ci_80_lower": 122.94,
+            "ci_80_upper": 128.78,
+            "ci_95_lower": 122.94,
+            "ci_95_upper": 128.78,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 93.99,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.8
+          }
+        },
+        "FL": {
+          "2026": {
+            "cost_index": 121.33,
+            "ci_80_lower": 119.5,
+            "ci_80_upper": 123.15,
+            "ci_95_lower": 118.53,
+            "ci_95_upper": 124.12,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 85.61,
+            "interest_rate": 4.0,
+            "population_change_pct": 1.5
+          },
+          "2027": {
+            "cost_index": 124.58,
+            "ci_80_lower": 121.66,
+            "ci_80_upper": 127.5,
+            "ci_95_lower": 121.66,
+            "ci_95_upper": 127.5,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 86.46,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.5
+          }
+        },
+        "GA": {
+          "2026": {
+            "cost_index": 116.98,
+            "ci_80_lower": 115.16,
+            "ci_80_upper": 118.81,
+            "ci_95_lower": 114.19,
+            "ci_95_upper": 119.78,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 93.62,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.9
+          },
+          "2027": {
+            "cost_index": 119.9,
+            "ci_80_lower": 116.98,
+            "ci_80_upper": 122.83,
+            "ci_95_lower": 116.98,
+            "ci_95_upper": 122.83,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 94.55,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.9
+          }
+        },
+        "HI": {
+          "2026": {
+            "cost_index": 178.32,
+            "ci_80_lower": 176.5,
+            "ci_80_upper": 180.15,
+            "ci_95_lower": 175.53,
+            "ci_95_upper": 181.11,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 95.85,
+            "interest_rate": 4.0,
+            "population_change_pct": -0.2
+          },
+          "2027": {
+            "cost_index": 181.33,
+            "ci_80_lower": 178.41,
+            "ci_80_upper": 184.25,
+            "ci_95_lower": 178.41,
+            "ci_95_upper": 184.25,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 96.81,
+            "interest_rate": 3.5,
+            "population_change_pct": -0.2
+          }
+        },
+        "ID": {
+          "2026": {
+            "cost_index": 98.09,
+            "ci_80_lower": 96.27,
+            "ci_80_upper": 99.92,
+            "ci_95_lower": 95.3,
+            "ci_95_upper": 100.88,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 90.87,
+            "interest_rate": 4.0,
+            "population_change_pct": 1.8
+          },
+          "2027": {
+            "cost_index": 100.67,
+            "ci_80_lower": 97.75,
+            "ci_80_upper": 103.59,
+            "ci_95_lower": 97.75,
+            "ci_95_upper": 103.59,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 91.78,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.8
+          }
+        },
+        "IL": {
+          "2026": {
+            "cost_index": 126.06,
+            "ci_80_lower": 124.23,
+            "ci_80_upper": 127.88,
+            "ci_95_lower": 123.26,
+            "ci_95_upper": 128.85,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 100.85,
+            "interest_rate": 4.0,
+            "population_change_pct": -0.4
+          },
+          "2027": {
+            "cost_index": 128.85,
+            "ci_80_lower": 125.93,
+            "ci_80_upper": 131.77,
+            "ci_95_lower": 125.93,
+            "ci_95_upper": 131.77,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 101.86,
+            "interest_rate": 3.5,
+            "population_change_pct": -0.4
+          }
+        },
+        "IN": {
+          "2026": {
+            "cost_index": 96.93,
+            "ci_80_lower": 95.11,
+            "ci_80_upper": 98.76,
+            "ci_95_lower": 94.14,
+            "ci_95_upper": 99.73,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 92.73,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.3
+          },
+          "2027": {
+            "cost_index": 98.59,
+            "ci_80_lower": 95.67,
+            "ci_80_upper": 101.51,
+            "ci_95_lower": 95.67,
+            "ci_95_upper": 101.51,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 93.66,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.3
+          }
+        },
+        "IA": {
+          "2026": {
+            "cost_index": 86.54,
+            "ci_80_lower": 84.72,
+            "ci_80_upper": 88.37,
+            "ci_95_lower": 83.75,
+            "ci_95_upper": 89.34,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 87.86,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.3
+          },
+          "2027": {
+            "cost_index": 88.1,
+            "ci_80_lower": 85.18,
+            "ci_80_upper": 91.02,
+            "ci_95_lower": 85.18,
+            "ci_95_upper": 91.02,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 88.74,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.3
+          }
+        },
+        "KS": {
+          "2026": {
+            "cost_index": 83.63,
+            "ci_80_lower": 81.8,
+            "ci_80_upper": 85.45,
+            "ci_95_lower": 80.83,
+            "ci_95_upper": 86.42,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 93.64,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.2
+          },
+          "2027": {
+            "cost_index": 84.82,
+            "ci_80_lower": 81.9,
+            "ci_80_upper": 87.74,
+            "ci_95_lower": 81.9,
+            "ci_95_upper": 87.74,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 94.57,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.2
+          }
+        },
+        "KY": {
+          "2026": {
+            "cost_index": 87.44,
+            "ci_80_lower": 85.62,
+            "ci_80_upper": 89.27,
+            "ci_95_lower": 84.65,
+            "ci_95_upper": 90.24,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 88.22,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.3
+          },
+          "2027": {
+            "cost_index": 88.89,
+            "ci_80_lower": 85.97,
+            "ci_80_upper": 91.82,
+            "ci_95_lower": 85.97,
+            "ci_95_upper": 91.82,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 89.1,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.3
+          }
+        },
+        "LA": {
+          "2026": {
+            "cost_index": 85.61,
+            "ci_80_lower": 83.79,
+            "ci_80_upper": 87.44,
+            "ci_95_lower": 82.82,
+            "ci_95_upper": 88.41,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 90.42,
+            "interest_rate": 4.0,
+            "population_change_pct": -0.2
+          },
+          "2027": {
+            "cost_index": 86.98,
+            "ci_80_lower": 84.06,
+            "ci_80_upper": 89.9,
+            "ci_95_lower": 84.06,
+            "ci_95_upper": 89.9,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 91.33,
+            "interest_rate": 3.5,
+            "population_change_pct": -0.2
+          }
+        },
+        "ME": {
+          "2026": {
+            "cost_index": 110.46,
+            "ci_80_lower": 108.64,
+            "ci_80_upper": 112.29,
+            "ci_95_lower": 107.67,
+            "ci_95_upper": 113.26,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 87.56,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.5
+          },
+          "2027": {
+            "cost_index": 112.94,
+            "ci_80_lower": 110.02,
+            "ci_80_upper": 115.86,
+            "ci_95_lower": 110.02,
+            "ci_95_upper": 115.86,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 88.43,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.5
+          }
+        },
+        "MD": {
+          "2026": {
+            "cost_index": 145.58,
+            "ci_80_lower": 143.76,
+            "ci_80_upper": 147.4,
+            "ci_95_lower": 142.79,
+            "ci_95_upper": 148.37,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 87.69,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.3
+          },
+          "2027": {
+            "cost_index": 148.41,
+            "ci_80_lower": 145.48,
+            "ci_80_upper": 151.33,
+            "ci_95_lower": 145.48,
+            "ci_95_upper": 151.33,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 88.57,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.3
+          }
+        },
+        "MA": {
+          "2026": {
+            "cost_index": 162.8,
+            "ci_80_lower": 160.98,
+            "ci_80_upper": 164.63,
+            "ci_95_lower": 160.01,
+            "ci_95_upper": 165.59,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 91.62,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.3
+          },
+          "2027": {
+            "cost_index": 165.13,
+            "ci_80_lower": 162.2,
+            "ci_80_upper": 168.05,
+            "ci_95_lower": 162.2,
+            "ci_95_upper": 168.05,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 92.53,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.3
+          }
+        },
+        "MI": {
+          "2026": {
+            "cost_index": 101.32,
+            "ci_80_lower": 99.5,
+            "ci_80_upper": 103.15,
+            "ci_95_lower": 98.53,
+            "ci_95_upper": 104.12,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 92.09,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.1
+          },
+          "2027": {
+            "cost_index": 103.26,
+            "ci_80_lower": 100.33,
+            "ci_80_upper": 106.18,
+            "ci_95_lower": 100.33,
+            "ci_95_upper": 106.18,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 93.01,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.1
+          }
+        },
+        "MN": {
+          "2026": {
+            "cost_index": 123.81,
+            "ci_80_lower": 121.98,
+            "ci_80_upper": 125.63,
+            "ci_95_lower": 121.02,
+            "ci_95_upper": 126.6,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 90.47,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.5
+          },
+          "2027": {
+            "cost_index": 126.18,
+            "ci_80_lower": 123.26,
+            "ci_80_upper": 129.11,
+            "ci_95_lower": 123.26,
+            "ci_95_upper": 129.11,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 91.38,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.5
+          }
+        },
+        "MS": {
+          "2026": {
+            "cost_index": 80.41,
+            "ci_80_lower": 78.59,
+            "ci_80_upper": 82.24,
+            "ci_95_lower": 77.62,
+            "ci_95_upper": 83.21,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 92.89,
+            "interest_rate": 4.0,
+            "population_change_pct": -0.1
+          },
+          "2027": {
+            "cost_index": 81.87,
+            "ci_80_lower": 78.95,
+            "ci_80_upper": 84.79,
+            "ci_95_lower": 78.95,
+            "ci_95_upper": 84.79,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 93.82,
+            "interest_rate": 3.5,
+            "population_change_pct": -0.1
+          }
+        },
+        "MO": {
+          "2026": {
+            "cost_index": 94.56,
+            "ci_80_lower": 92.73,
+            "ci_80_upper": 96.38,
+            "ci_95_lower": 91.76,
+            "ci_95_upper": 97.35,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 88.72,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.2
+          },
+          "2027": {
+            "cost_index": 95.95,
+            "ci_80_lower": 93.03,
+            "ci_80_upper": 98.87,
+            "ci_95_lower": 93.03,
+            "ci_95_upper": 98.87,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 89.61,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.2
+          }
+        },
+        "MT": {
+          "2026": {
+            "cost_index": 90.95,
+            "ci_80_lower": 89.13,
+            "ci_80_upper": 92.77,
+            "ci_95_lower": 88.16,
+            "ci_95_upper": 93.74,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 91.06,
+            "interest_rate": 4.0,
+            "population_change_pct": 1.1
+          },
+          "2027": {
+            "cost_index": 92.34,
+            "ci_80_lower": 89.42,
+            "ci_80_upper": 95.26,
+            "ci_95_lower": 89.42,
+            "ci_95_upper": 95.26,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 91.97,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.1
+          }
+        },
+        "NE": {
+          "2026": {
+            "cost_index": 83.3,
+            "ci_80_lower": 81.48,
+            "ci_80_upper": 85.13,
+            "ci_95_lower": 80.51,
+            "ci_95_upper": 86.1,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 89.99,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.4
+          },
+          "2027": {
+            "cost_index": 84.44,
+            "ci_80_lower": 81.52,
+            "ci_80_upper": 87.36,
+            "ci_95_lower": 81.52,
+            "ci_95_upper": 87.36,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 90.89,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.4
+          }
+        },
+        "NV": {
+          "2026": {
+            "cost_index": 125.94,
+            "ci_80_lower": 124.11,
+            "ci_80_upper": 127.76,
+            "ci_95_lower": 123.15,
+            "ci_95_upper": 128.73,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 87.6,
+            "interest_rate": 4.0,
+            "population_change_pct": 1.2
+          },
+          "2027": {
+            "cost_index": 129.14,
+            "ci_80_lower": 126.22,
+            "ci_80_upper": 132.06,
+            "ci_95_lower": 126.22,
+            "ci_95_upper": 132.06,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 88.47,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.2
+          }
+        },
+        "NH": {
+          "2026": {
+            "cost_index": 137.32,
+            "ci_80_lower": 135.5,
+            "ci_80_upper": 139.15,
+            "ci_95_lower": 134.53,
+            "ci_95_upper": 140.12,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 93.74,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.6
+          },
+          "2027": {
+            "cost_index": 140.68,
+            "ci_80_lower": 137.75,
+            "ci_80_upper": 143.6,
+            "ci_95_lower": 137.75,
+            "ci_95_upper": 143.6,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 94.68,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.6
+          }
+        },
+        "NJ": {
+          "2026": {
+            "cost_index": 154.96,
+            "ci_80_lower": 153.13,
+            "ci_80_upper": 156.78,
+            "ci_95_lower": 152.16,
+            "ci_95_upper": 157.75,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 92.88,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.1
+          },
+          "2027": {
+            "cost_index": 157.65,
+            "ci_80_lower": 154.72,
+            "ci_80_upper": 160.57,
+            "ci_95_lower": 154.72,
+            "ci_95_upper": 160.57,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 93.81,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.1
+          }
+        },
+        "NM": {
+          "2026": {
+            "cost_index": 91.14,
+            "ci_80_lower": 89.31,
+            "ci_80_upper": 92.96,
+            "ci_95_lower": 88.34,
+            "ci_95_upper": 93.93,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 93.94,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.3
+          },
+          "2027": {
+            "cost_index": 92.31,
+            "ci_80_lower": 89.39,
+            "ci_80_upper": 95.24,
+            "ci_95_lower": 89.39,
+            "ci_95_upper": 95.24,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 94.88,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.3
+          }
+        },
+        "NY": {
+          "2026": {
+            "cost_index": 171.46,
+            "ci_80_lower": 169.64,
+            "ci_80_upper": 173.29,
+            "ci_95_lower": 168.67,
+            "ci_95_upper": 174.26,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 94.31,
+            "interest_rate": 4.0,
+            "population_change_pct": -0.3
+          },
+          "2027": {
+            "cost_index": 175.34,
+            "ci_80_lower": 172.42,
+            "ci_80_upper": 178.26,
+            "ci_95_lower": 172.42,
+            "ci_95_upper": 178.26,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 95.25,
+            "interest_rate": 3.5,
+            "population_change_pct": -0.3
+          }
+        },
+        "NC": {
+          "2026": {
+            "cost_index": 114.87,
+            "ci_80_lower": 113.05,
+            "ci_80_upper": 116.7,
+            "ci_95_lower": 112.08,
+            "ci_95_upper": 117.66,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 96.25,
+            "interest_rate": 4.0,
+            "population_change_pct": 1.1
+          },
+          "2027": {
+            "cost_index": 116.92,
+            "ci_80_lower": 113.99,
+            "ci_80_upper": 119.84,
+            "ci_95_lower": 113.99,
+            "ci_95_upper": 119.84,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 97.21,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.1
+          }
+        },
+        "ND": {
+          "2026": {
+            "cost_index": 79.5,
+            "ci_80_lower": 77.67,
+            "ci_80_upper": 81.32,
+            "ci_95_lower": 76.71,
+            "ci_95_upper": 82.29,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 89.97,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.4
+          },
+          "2027": {
+            "cost_index": 81.05,
+            "ci_80_lower": 78.13,
+            "ci_80_upper": 83.98,
+            "ci_95_lower": 78.13,
+            "ci_95_upper": 83.98,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 90.87,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.4
+          }
+        },
+        "OH": {
+          "2026": {
+            "cost_index": 103.54,
+            "ci_80_lower": 101.72,
+            "ci_80_upper": 105.37,
+            "ci_95_lower": 100.75,
+            "ci_95_upper": 106.34,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 84.94,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.0
+          },
+          "2027": {
+            "cost_index": 105.96,
+            "ci_80_lower": 103.04,
+            "ci_80_upper": 108.89,
+            "ci_95_lower": 103.04,
+            "ci_95_upper": 108.89,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 85.78,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.0
+          }
+        },
+        "OK": {
+          "2026": {
+            "cost_index": 83.99,
+            "ci_80_lower": 82.17,
+            "ci_80_upper": 85.81,
+            "ci_95_lower": 81.2,
+            "ci_95_upper": 86.78,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 90.23,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.5
+          },
+          "2027": {
+            "cost_index": 85.26,
+            "ci_80_lower": 82.34,
+            "ci_80_upper": 88.18,
+            "ci_95_lower": 82.34,
+            "ci_95_upper": 88.18,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 91.13,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.5
+          }
+        },
+        "OR": {
+          "2026": {
+            "cost_index": 134.61,
+            "ci_80_lower": 132.79,
+            "ci_80_upper": 136.44,
+            "ci_95_lower": 131.82,
+            "ci_95_upper": 137.41,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 87.34,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.7
+          },
+          "2027": {
+            "cost_index": 136.94,
+            "ci_80_lower": 134.02,
+            "ci_80_upper": 139.86,
+            "ci_95_lower": 134.02,
+            "ci_95_upper": 139.86,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 88.22,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.7
+          }
+        },
+        "PA": {
+          "2026": {
+            "cost_index": 111.64,
+            "ci_80_lower": 109.81,
+            "ci_80_upper": 113.46,
+            "ci_95_lower": 108.84,
+            "ci_95_upper": 114.43,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 86.54,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.0
+          },
+          "2027": {
+            "cost_index": 114.11,
+            "ci_80_lower": 111.18,
+            "ci_80_upper": 117.03,
+            "ci_95_lower": 111.18,
+            "ci_95_upper": 117.03,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 87.4,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.0
+          }
+        },
+        "RI": {
+          "2026": {
+            "cost_index": 147.45,
+            "ci_80_lower": 145.63,
+            "ci_80_upper": 149.28,
+            "ci_95_lower": 144.66,
+            "ci_95_upper": 150.25,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 94.8,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.2
+          },
+          "2027": {
+            "cost_index": 152.82,
+            "ci_80_lower": 149.89,
+            "ci_80_upper": 155.74,
+            "ci_95_lower": 149.89,
+            "ci_95_upper": 155.74,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 95.75,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.2
+          }
+        },
+        "SC": {
+          "2026": {
+            "cost_index": 95.71,
+            "ci_80_lower": 93.88,
+            "ci_80_upper": 97.53,
+            "ci_95_lower": 92.91,
+            "ci_95_upper": 98.5,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 94.75,
+            "interest_rate": 4.0,
+            "population_change_pct": 1.1
+          },
+          "2027": {
+            "cost_index": 98.28,
+            "ci_80_lower": 95.36,
+            "ci_80_upper": 101.2,
+            "ci_95_lower": 95.36,
+            "ci_95_upper": 101.2,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 95.7,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.1
+          }
+        },
+        "SD": {
+          "2026": {
+            "cost_index": 79.49,
+            "ci_80_lower": 77.66,
+            "ci_80_upper": 81.31,
+            "ci_95_lower": 76.69,
+            "ci_95_upper": 82.28,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 91.52,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.7
+          },
+          "2027": {
+            "cost_index": 81.29,
+            "ci_80_lower": 78.37,
+            "ci_80_upper": 84.22,
+            "ci_95_lower": 78.37,
+            "ci_95_upper": 84.22,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 92.44,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.7
+          }
+        },
+        "TN": {
+          "2026": {
+            "cost_index": 96.76,
+            "ci_80_lower": 94.94,
+            "ci_80_upper": 98.59,
+            "ci_95_lower": 93.97,
+            "ci_95_upper": 99.56,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 94.14,
+            "interest_rate": 4.0,
+            "population_change_pct": 1.0
+          },
+          "2027": {
+            "cost_index": 98.66,
+            "ci_80_lower": 95.74,
+            "ci_80_upper": 101.59,
+            "ci_95_lower": 95.74,
+            "ci_95_upper": 101.59,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 95.08,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.0
+          }
+        },
+        "TX": {
+          "2026": {
+            "cost_index": 112.98,
+            "ci_80_lower": 111.16,
+            "ci_80_upper": 114.81,
+            "ci_95_lower": 110.19,
+            "ci_95_upper": 115.78,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 94.54,
+            "interest_rate": 4.0,
+            "population_change_pct": 1.2
+          },
+          "2027": {
+            "cost_index": 115.61,
+            "ci_80_lower": 112.69,
+            "ci_80_upper": 118.54,
+            "ci_95_lower": 112.69,
+            "ci_95_upper": 118.54,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 95.49,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.2
+          }
+        },
+        "UT": {
+          "2026": {
+            "cost_index": 114.31,
+            "ci_80_lower": 112.49,
+            "ci_80_upper": 116.14,
+            "ci_95_lower": 111.52,
+            "ci_95_upper": 117.1,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 90.79,
+            "interest_rate": 4.0,
+            "population_change_pct": 1.6
+          },
+          "2027": {
+            "cost_index": 116.96,
+            "ci_80_lower": 114.04,
+            "ci_80_upper": 119.89,
+            "ci_95_lower": 114.04,
+            "ci_95_upper": 119.89,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 91.7,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.6
+          }
+        },
+        "VT": {
+          "2026": {
+            "cost_index": 114.46,
+            "ci_80_lower": 112.64,
+            "ci_80_upper": 116.29,
+            "ci_95_lower": 111.67,
+            "ci_95_upper": 117.26,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 96.5,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.3
+          },
+          "2027": {
+            "cost_index": 116.37,
+            "ci_80_lower": 113.45,
+            "ci_80_upper": 119.29,
+            "ci_95_lower": 113.45,
+            "ci_95_upper": 119.29,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 97.47,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.3
+          }
+        },
+        "VA": {
+          "2026": {
+            "cost_index": 128.92,
+            "ci_80_lower": 127.1,
+            "ci_80_upper": 130.75,
+            "ci_95_lower": 126.13,
+            "ci_95_upper": 131.72,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 96.99,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.6
+          },
+          "2027": {
+            "cost_index": 131.88,
+            "ci_80_lower": 128.95,
+            "ci_80_upper": 134.8,
+            "ci_95_lower": 128.95,
+            "ci_95_upper": 134.8,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 97.96,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.6
+          }
+        },
+        "WA": {
+          "2026": {
+            "cost_index": 159.03,
+            "ci_80_lower": 157.21,
+            "ci_80_upper": 160.86,
+            "ci_95_lower": 156.24,
+            "ci_95_upper": 161.83,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 99.12,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.8
+          },
+          "2027": {
+            "cost_index": 163.58,
+            "ci_80_lower": 160.66,
+            "ci_80_upper": 166.5,
+            "ci_95_lower": 160.66,
+            "ci_95_upper": 166.5,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 100.11,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.8
+          }
+        },
+        "WV": {
+          "2026": {
+            "cost_index": 77.1,
+            "ci_80_lower": 75.28,
+            "ci_80_upper": 78.93,
+            "ci_95_lower": 74.31,
+            "ci_95_upper": 79.89,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 99.61,
+            "interest_rate": 4.0,
+            "population_change_pct": -0.4
+          },
+          "2027": {
+            "cost_index": 78.1,
+            "ci_80_lower": 75.18,
+            "ci_80_upper": 81.02,
+            "ci_95_lower": 75.18,
+            "ci_95_upper": 81.02,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 100.61,
+            "interest_rate": 3.5,
+            "population_change_pct": -0.4
+          }
+        },
+        "WI": {
+          "2026": {
+            "cost_index": 104.93,
+            "ci_80_lower": 103.11,
+            "ci_80_upper": 106.76,
+            "ci_95_lower": 102.14,
+            "ci_95_upper": 107.73,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 94.02,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.2
+          },
+          "2027": {
+            "cost_index": 107.42,
+            "ci_80_lower": 104.5,
+            "ci_80_upper": 110.34,
+            "ci_95_lower": 104.5,
+            "ci_95_upper": 110.34,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 94.96,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.2
+          }
+        },
+        "WY": {
+          "2026": {
+            "cost_index": 88.32,
+            "ci_80_lower": 86.49,
+            "ci_80_upper": 90.14,
+            "ci_95_lower": 85.52,
+            "ci_95_upper": 91.11,
+            "cpi_inflation": 2.5,
+            "wage_growth_pct": 3.5,
+            "housing_starts_index": 97.77,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.2
+          },
+          "2027": {
+            "cost_index": 90.63,
+            "ci_80_lower": 87.7,
+            "ci_80_upper": 93.55,
+            "ci_95_lower": 87.7,
+            "ci_95_upper": 93.55,
+            "cpi_inflation": 2.3,
+            "wage_growth_pct": 3.8,
+            "housing_starts_index": 98.74,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.2
+          }
+        }
+      }
+    },
+    "high_inflation": {
+      "description": "Elevated inflation requiring tighter monetary policy (3.5-3.8%)",
+      "assumptions": {
+        "cpi_inflation_2026": 3.75,
+        "cpi_inflation_2027": 3.45,
+        "interest_rate_2026": 5.5,
+        "interest_rate_2027": 5.0,
+        "wage_growth_2026": 4.2,
+        "wage_growth_2027": 4.6,
+        "housing_trend": "Constrained (-15% from base)"
+      },
+      "forecasts": {
+        "AL": {
+          "2026": {
+            "cost_index": 90.22,
+            "ci_80_lower": 88.4,
+            "ci_80_upper": 92.05,
+            "ci_95_lower": 87.43,
+            "ci_95_upper": 93.02,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 93.93,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.4
+          },
+          "2027": {
+            "cost_index": 91.92,
+            "ci_80_lower": 89.0,
+            "ci_80_upper": 94.84,
+            "ci_95_lower": 89.0,
+            "ci_95_upper": 94.84,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 94.87,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.4
+          }
+        },
+        "AK": {
+          "2026": {
+            "cost_index": 162.62,
+            "ci_80_lower": 160.8,
+            "ci_80_upper": 164.45,
+            "ci_95_lower": 159.83,
+            "ci_95_upper": 165.42,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 90.77,
+            "interest_rate": 4.0,
+            "population_change_pct": -0.3
+          },
+          "2027": {
+            "cost_index": 165.65,
+            "ci_80_lower": 162.73,
+            "ci_80_upper": 168.57,
+            "ci_95_lower": 162.73,
+            "ci_95_upper": 168.57,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 91.68,
+            "interest_rate": 3.5,
+            "population_change_pct": -0.3
+          }
+        },
+        "AZ": {
+          "2026": {
+            "cost_index": 121.29,
+            "ci_80_lower": 119.47,
+            "ci_80_upper": 123.12,
+            "ci_95_lower": 118.5,
+            "ci_95_upper": 124.09,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 93.72,
+            "interest_rate": 4.0,
+            "population_change_pct": 1.3
+          },
+          "2027": {
+            "cost_index": 125.33,
+            "ci_80_lower": 122.41,
+            "ci_80_upper": 128.26,
+            "ci_95_lower": 122.41,
+            "ci_95_upper": 128.26,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 94.65,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.3
+          }
+        },
+        "AR": {
+          "2026": {
+            "cost_index": 81.48,
+            "ci_80_lower": 79.65,
+            "ci_80_upper": 83.3,
+            "ci_95_lower": 78.68,
+            "ci_95_upper": 84.27,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 86.81,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.5
+          },
+          "2027": {
+            "cost_index": 83.76,
+            "ci_80_lower": 80.84,
+            "ci_80_upper": 86.69,
+            "ci_95_lower": 80.84,
+            "ci_95_upper": 86.69,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 87.68,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.5
+          }
+        },
+        "CA": {
+          "2026": {
+            "cost_index": 178.66,
+            "ci_80_lower": 176.84,
+            "ci_80_upper": 180.49,
+            "ci_95_lower": 175.87,
+            "ci_95_upper": 181.46,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 86.11,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.2
+          },
+          "2027": {
+            "cost_index": 182.68,
+            "ci_80_lower": 179.76,
+            "ci_80_upper": 185.6,
+            "ci_95_lower": 179.76,
+            "ci_95_upper": 185.6,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 86.97,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.2
+          }
+        },
+        "CO": {
+          "2026": {
+            "cost_index": 144.54,
+            "ci_80_lower": 142.72,
+            "ci_80_upper": 146.37,
+            "ci_95_lower": 141.75,
+            "ci_95_upper": 147.34,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 98.9,
+            "interest_rate": 4.0,
+            "population_change_pct": 1.0
+          },
+          "2027": {
+            "cost_index": 148.67,
+            "ci_80_lower": 145.74,
+            "ci_80_upper": 151.59,
+            "ci_95_lower": 145.74,
+            "ci_95_upper": 151.59,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 99.89,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.0
+          }
+        },
+        "CT": {
+          "2026": {
+            "cost_index": 147.48,
+            "ci_80_lower": 145.66,
+            "ci_80_upper": 149.3,
+            "ci_95_lower": 144.69,
+            "ci_95_upper": 150.27,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 94.56,
+            "interest_rate": 4.0,
+            "population_change_pct": -0.1
+          },
+          "2027": {
+            "cost_index": 150.18,
+            "ci_80_lower": 147.25,
+            "ci_80_upper": 153.1,
+            "ci_95_lower": 147.25,
+            "ci_95_upper": 153.1,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 95.51,
+            "interest_rate": 3.5,
+            "population_change_pct": -0.1
+          }
+        },
+        "DE": {
+          "2026": {
+            "cost_index": 124.08,
+            "ci_80_lower": 122.26,
+            "ci_80_upper": 125.91,
+            "ci_95_lower": 121.29,
+            "ci_95_upper": 126.87,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 93.05,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.8
+          },
+          "2027": {
+            "cost_index": 126.88,
+            "ci_80_lower": 123.96,
+            "ci_80_upper": 129.8,
+            "ci_95_lower": 123.96,
+            "ci_95_upper": 129.8,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 93.99,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.8
+          }
+        },
+        "FL": {
+          "2026": {
+            "cost_index": 121.86,
+            "ci_80_lower": 120.04,
+            "ci_80_upper": 123.68,
+            "ci_95_lower": 119.07,
+            "ci_95_upper": 124.65,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 85.61,
+            "interest_rate": 4.0,
+            "population_change_pct": 1.5
+          },
+          "2027": {
+            "cost_index": 125.71,
+            "ci_80_lower": 122.79,
+            "ci_80_upper": 128.64,
+            "ci_95_lower": 122.79,
+            "ci_95_upper": 128.64,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 86.46,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.5
+          }
+        },
+        "GA": {
+          "2026": {
+            "cost_index": 117.36,
+            "ci_80_lower": 115.53,
+            "ci_80_upper": 119.18,
+            "ci_95_lower": 114.56,
+            "ci_95_upper": 120.15,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 93.62,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.9
+          },
+          "2027": {
+            "cost_index": 120.76,
+            "ci_80_lower": 117.84,
+            "ci_80_upper": 123.68,
+            "ci_95_lower": 117.84,
+            "ci_95_upper": 123.68,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 94.55,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.9
+          }
+        },
+        "HI": {
+          "2026": {
+            "cost_index": 178.72,
+            "ci_80_lower": 176.89,
+            "ci_80_upper": 180.54,
+            "ci_95_lower": 175.93,
+            "ci_95_upper": 181.51,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 95.85,
+            "interest_rate": 4.0,
+            "population_change_pct": -0.2
+          },
+          "2027": {
+            "cost_index": 182.18,
+            "ci_80_lower": 179.26,
+            "ci_80_upper": 185.1,
+            "ci_95_lower": 179.26,
+            "ci_95_upper": 185.1,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 96.81,
+            "interest_rate": 3.5,
+            "population_change_pct": -0.2
+          }
+        },
+        "ID": {
+          "2026": {
+            "cost_index": 98.6,
+            "ci_80_lower": 96.77,
+            "ci_80_upper": 100.42,
+            "ci_95_lower": 95.8,
+            "ci_95_upper": 101.39,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 90.87,
+            "interest_rate": 4.0,
+            "population_change_pct": 1.8
+          },
+          "2027": {
+            "cost_index": 101.77,
+            "ci_80_lower": 98.85,
+            "ci_80_upper": 104.69,
+            "ci_95_lower": 98.85,
+            "ci_95_upper": 104.69,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 91.78,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.8
+          }
+        },
+        "IL": {
+          "2026": {
+            "cost_index": 126.54,
+            "ci_80_lower": 124.71,
+            "ci_80_upper": 128.36,
+            "ci_95_lower": 123.74,
+            "ci_95_upper": 129.33,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 100.85,
+            "interest_rate": 4.0,
+            "population_change_pct": -0.4
+          },
+          "2027": {
+            "cost_index": 129.77,
+            "ci_80_lower": 126.84,
+            "ci_80_upper": 132.69,
+            "ci_95_lower": 126.84,
+            "ci_95_upper": 132.69,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 101.86,
+            "interest_rate": 3.5,
+            "population_change_pct": -0.4
+          }
+        },
+        "IN": {
+          "2026": {
+            "cost_index": 97.15,
+            "ci_80_lower": 95.33,
+            "ci_80_upper": 98.97,
+            "ci_95_lower": 94.36,
+            "ci_95_upper": 99.94,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 92.73,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.3
+          },
+          "2027": {
+            "cost_index": 99.08,
+            "ci_80_lower": 96.16,
+            "ci_80_upper": 102.0,
+            "ci_95_lower": 96.16,
+            "ci_95_upper": 102.0,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 93.66,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.3
+          }
+        },
+        "IA": {
+          "2026": {
+            "cost_index": 86.89,
+            "ci_80_lower": 85.06,
+            "ci_80_upper": 88.71,
+            "ci_95_lower": 84.09,
+            "ci_95_upper": 89.68,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 87.86,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.3
+          },
+          "2027": {
+            "cost_index": 88.67,
+            "ci_80_lower": 85.75,
+            "ci_80_upper": 91.59,
+            "ci_95_lower": 85.75,
+            "ci_95_upper": 91.59,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 88.74,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.3
+          }
+        },
+        "KS": {
+          "2026": {
+            "cost_index": 83.87,
+            "ci_80_lower": 82.05,
+            "ci_80_upper": 85.7,
+            "ci_95_lower": 81.08,
+            "ci_95_upper": 86.67,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 93.64,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.2
+          },
+          "2027": {
+            "cost_index": 85.25,
+            "ci_80_lower": 82.33,
+            "ci_80_upper": 88.17,
+            "ci_95_lower": 82.33,
+            "ci_95_upper": 88.17,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 94.57,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.2
+          }
+        },
+        "KY": {
+          "2026": {
+            "cost_index": 87.73,
+            "ci_80_lower": 85.9,
+            "ci_80_upper": 89.55,
+            "ci_95_lower": 84.93,
+            "ci_95_upper": 90.52,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 88.22,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.3
+          },
+          "2027": {
+            "cost_index": 89.39,
+            "ci_80_lower": 86.47,
+            "ci_80_upper": 92.31,
+            "ci_95_lower": 86.47,
+            "ci_95_upper": 92.31,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 89.1,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.3
+          }
+        },
+        "LA": {
+          "2026": {
+            "cost_index": 85.84,
+            "ci_80_lower": 84.01,
+            "ci_80_upper": 87.66,
+            "ci_95_lower": 83.04,
+            "ci_95_upper": 88.63,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 90.42,
+            "interest_rate": 4.0,
+            "population_change_pct": -0.2
+          },
+          "2027": {
+            "cost_index": 87.41,
+            "ci_80_lower": 84.48,
+            "ci_80_upper": 90.33,
+            "ci_95_lower": 84.48,
+            "ci_95_upper": 90.33,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 91.33,
+            "interest_rate": 3.5,
+            "population_change_pct": -0.2
+          }
+        },
+        "ME": {
+          "2026": {
+            "cost_index": 110.8,
+            "ci_80_lower": 108.97,
+            "ci_80_upper": 112.62,
+            "ci_95_lower": 108.0,
+            "ci_95_upper": 113.59,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 87.56,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.5
+          },
+          "2027": {
+            "cost_index": 113.44,
+            "ci_80_lower": 110.52,
+            "ci_80_upper": 116.37,
+            "ci_95_lower": 110.52,
+            "ci_95_upper": 116.37,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 88.43,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.5
+          }
+        },
+        "MD": {
+          "2026": {
+            "cost_index": 145.91,
+            "ci_80_lower": 144.09,
+            "ci_80_upper": 147.73,
+            "ci_95_lower": 143.12,
+            "ci_95_upper": 148.7,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 87.69,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.3
+          },
+          "2027": {
+            "cost_index": 149.16,
+            "ci_80_lower": 146.23,
+            "ci_80_upper": 152.08,
+            "ci_95_lower": 146.23,
+            "ci_95_upper": 152.08,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 88.57,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.3
+          }
+        },
+        "MA": {
+          "2026": {
+            "cost_index": 164.04,
+            "ci_80_lower": 162.22,
+            "ci_80_upper": 165.87,
+            "ci_95_lower": 161.25,
+            "ci_95_upper": 166.83,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 91.62,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.3
+          },
+          "2027": {
+            "cost_index": 166.99,
+            "ci_80_lower": 164.07,
+            "ci_80_upper": 169.91,
+            "ci_95_lower": 164.07,
+            "ci_95_upper": 169.91,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 92.53,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.3
+          }
+        },
+        "MI": {
+          "2026": {
+            "cost_index": 101.59,
+            "ci_80_lower": 99.77,
+            "ci_80_upper": 103.42,
+            "ci_95_lower": 98.8,
+            "ci_95_upper": 104.39,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 92.09,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.1
+          },
+          "2027": {
+            "cost_index": 103.75,
+            "ci_80_lower": 100.82,
+            "ci_80_upper": 106.67,
+            "ci_95_lower": 100.82,
+            "ci_95_upper": 106.67,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 93.01,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.1
+          }
+        },
+        "MN": {
+          "2026": {
+            "cost_index": 124.26,
+            "ci_80_lower": 122.43,
+            "ci_80_upper": 126.08,
+            "ci_95_lower": 121.46,
+            "ci_95_upper": 127.05,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 90.47,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.5
+          },
+          "2027": {
+            "cost_index": 127.16,
+            "ci_80_lower": 124.24,
+            "ci_80_upper": 130.08,
+            "ci_95_lower": 124.24,
+            "ci_95_upper": 130.08,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 91.38,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.5
+          }
+        },
+        "MS": {
+          "2026": {
+            "cost_index": 80.61,
+            "ci_80_lower": 78.79,
+            "ci_80_upper": 82.44,
+            "ci_95_lower": 77.82,
+            "ci_95_upper": 83.41,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 92.89,
+            "interest_rate": 4.0,
+            "population_change_pct": -0.1
+          },
+          "2027": {
+            "cost_index": 82.27,
+            "ci_80_lower": 79.35,
+            "ci_80_upper": 85.2,
+            "ci_95_lower": 79.35,
+            "ci_95_upper": 85.2,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 93.82,
+            "interest_rate": 3.5,
+            "population_change_pct": -0.1
+          }
+        },
+        "MO": {
+          "2026": {
+            "cost_index": 94.85,
+            "ci_80_lower": 93.03,
+            "ci_80_upper": 96.68,
+            "ci_95_lower": 92.06,
+            "ci_95_upper": 97.65,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 88.72,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.2
+          },
+          "2027": {
+            "cost_index": 96.61,
+            "ci_80_lower": 93.69,
+            "ci_80_upper": 99.53,
+            "ci_95_lower": 93.69,
+            "ci_95_upper": 99.53,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 89.61,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.2
+          }
+        },
+        "MT": {
+          "2026": {
+            "cost_index": 91.22,
+            "ci_80_lower": 89.4,
+            "ci_80_upper": 93.05,
+            "ci_95_lower": 88.43,
+            "ci_95_upper": 94.02,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 91.06,
+            "interest_rate": 4.0,
+            "population_change_pct": 1.1
+          },
+          "2027": {
+            "cost_index": 92.94,
+            "ci_80_lower": 90.02,
+            "ci_80_upper": 95.86,
+            "ci_95_lower": 90.02,
+            "ci_95_upper": 95.86,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 91.97,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.1
+          }
+        },
+        "NE": {
+          "2026": {
+            "cost_index": 83.56,
+            "ci_80_lower": 81.73,
+            "ci_80_upper": 85.38,
+            "ci_95_lower": 80.77,
+            "ci_95_upper": 86.35,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 89.99,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.4
+          },
+          "2027": {
+            "cost_index": 85.05,
+            "ci_80_lower": 82.12,
+            "ci_80_upper": 87.97,
+            "ci_95_lower": 82.12,
+            "ci_95_upper": 87.97,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 90.89,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.4
+          }
+        },
+        "NV": {
+          "2026": {
+            "cost_index": 126.43,
+            "ci_80_lower": 124.6,
+            "ci_80_upper": 128.25,
+            "ci_95_lower": 123.63,
+            "ci_95_upper": 129.22,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 87.6,
+            "interest_rate": 4.0,
+            "population_change_pct": 1.2
+          },
+          "2027": {
+            "cost_index": 130.15,
+            "ci_80_lower": 127.23,
+            "ci_80_upper": 133.08,
+            "ci_95_lower": 127.23,
+            "ci_95_upper": 133.08,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 88.47,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.2
+          }
+        },
+        "NH": {
+          "2026": {
+            "cost_index": 137.63,
+            "ci_80_lower": 135.8,
+            "ci_80_upper": 139.45,
+            "ci_95_lower": 134.83,
+            "ci_95_upper": 140.42,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 93.74,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.6
+          },
+          "2027": {
+            "cost_index": 141.41,
+            "ci_80_lower": 138.49,
+            "ci_80_upper": 144.34,
+            "ci_95_lower": 138.49,
+            "ci_95_upper": 144.34,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 94.68,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.6
+          }
+        },
+        "NJ": {
+          "2026": {
+            "cost_index": 155.94,
+            "ci_80_lower": 154.12,
+            "ci_80_upper": 157.77,
+            "ci_95_lower": 153.15,
+            "ci_95_upper": 158.74,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 92.88,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.1
+          },
+          "2027": {
+            "cost_index": 159.28,
+            "ci_80_lower": 156.36,
+            "ci_80_upper": 162.2,
+            "ci_95_lower": 156.36,
+            "ci_95_upper": 162.2,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 93.81,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.1
+          }
+        },
+        "NM": {
+          "2026": {
+            "cost_index": 91.36,
+            "ci_80_lower": 89.53,
+            "ci_80_upper": 93.18,
+            "ci_95_lower": 88.56,
+            "ci_95_upper": 94.15,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 93.94,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.3
+          },
+          "2027": {
+            "cost_index": 92.78,
+            "ci_80_lower": 89.86,
+            "ci_80_upper": 95.71,
+            "ci_95_lower": 89.86,
+            "ci_95_upper": 95.71,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 94.88,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.3
+          }
+        },
+        "NY": {
+          "2026": {
+            "cost_index": 171.84,
+            "ci_80_lower": 170.02,
+            "ci_80_upper": 173.67,
+            "ci_95_lower": 169.05,
+            "ci_95_upper": 174.64,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 94.31,
+            "interest_rate": 4.0,
+            "population_change_pct": -0.3
+          },
+          "2027": {
+            "cost_index": 176.15,
+            "ci_80_lower": 173.22,
+            "ci_80_upper": 179.07,
+            "ci_95_lower": 173.22,
+            "ci_95_upper": 179.07,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 95.25,
+            "interest_rate": 3.5,
+            "population_change_pct": -0.3
+          }
+        },
+        "NC": {
+          "2026": {
+            "cost_index": 115.21,
+            "ci_80_lower": 113.39,
+            "ci_80_upper": 117.04,
+            "ci_95_lower": 112.42,
+            "ci_95_upper": 118.01,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 96.25,
+            "interest_rate": 4.0,
+            "population_change_pct": 1.1
+          },
+          "2027": {
+            "cost_index": 117.58,
+            "ci_80_lower": 114.66,
+            "ci_80_upper": 120.5,
+            "ci_95_lower": 114.66,
+            "ci_95_upper": 120.5,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 97.21,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.1
+          }
+        },
+        "ND": {
+          "2026": {
+            "cost_index": 79.75,
+            "ci_80_lower": 77.93,
+            "ci_80_upper": 81.58,
+            "ci_95_lower": 76.96,
+            "ci_95_upper": 82.55,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 89.97,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.4
+          },
+          "2027": {
+            "cost_index": 81.42,
+            "ci_80_lower": 78.5,
+            "ci_80_upper": 84.34,
+            "ci_95_lower": 78.5,
+            "ci_95_upper": 84.34,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 90.87,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.4
+          }
+        },
+        "OH": {
+          "2026": {
+            "cost_index": 103.9,
+            "ci_80_lower": 102.08,
+            "ci_80_upper": 105.73,
+            "ci_95_lower": 101.11,
+            "ci_95_upper": 106.7,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 84.94,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.0
+          },
+          "2027": {
+            "cost_index": 106.57,
+            "ci_80_lower": 103.65,
+            "ci_80_upper": 109.49,
+            "ci_95_lower": 103.65,
+            "ci_95_upper": 109.49,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 85.78,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.0
+          }
+        },
+        "OK": {
+          "2026": {
+            "cost_index": 84.24,
+            "ci_80_lower": 82.41,
+            "ci_80_upper": 86.06,
+            "ci_95_lower": 81.44,
+            "ci_95_upper": 87.03,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 90.23,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.5
+          },
+          "2027": {
+            "cost_index": 86.06,
+            "ci_80_lower": 83.14,
+            "ci_80_upper": 88.99,
+            "ci_95_lower": 83.14,
+            "ci_95_upper": 88.99,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 91.13,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.5
+          }
+        },
+        "OR": {
+          "2026": {
+            "cost_index": 134.97,
+            "ci_80_lower": 133.14,
+            "ci_80_upper": 136.79,
+            "ci_95_lower": 132.17,
+            "ci_95_upper": 137.76,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 87.34,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.7
+          },
+          "2027": {
+            "cost_index": 137.76,
+            "ci_80_lower": 134.84,
+            "ci_80_upper": 140.69,
+            "ci_95_lower": 134.84,
+            "ci_95_upper": 140.69,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 88.22,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.7
+          }
+        },
+        "PA": {
+          "2026": {
+            "cost_index": 111.93,
+            "ci_80_lower": 110.1,
+            "ci_80_upper": 113.75,
+            "ci_95_lower": 109.13,
+            "ci_95_upper": 114.72,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 86.54,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.0
+          },
+          "2027": {
+            "cost_index": 114.59,
+            "ci_80_lower": 111.67,
+            "ci_80_upper": 117.51,
+            "ci_95_lower": 111.67,
+            "ci_95_upper": 117.51,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 87.4,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.0
+          }
+        },
+        "RI": {
+          "2026": {
+            "cost_index": 147.77,
+            "ci_80_lower": 145.95,
+            "ci_80_upper": 149.6,
+            "ci_95_lower": 144.98,
+            "ci_95_upper": 150.57,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 94.8,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.2
+          },
+          "2027": {
+            "cost_index": 154.17,
+            "ci_80_lower": 151.25,
+            "ci_80_upper": 157.09,
+            "ci_95_lower": 151.25,
+            "ci_95_upper": 157.09,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 95.75,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.2
+          }
+        },
+        "SC": {
+          "2026": {
+            "cost_index": 95.98,
+            "ci_80_lower": 94.16,
+            "ci_80_upper": 97.81,
+            "ci_95_lower": 93.19,
+            "ci_95_upper": 98.78,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 94.75,
+            "interest_rate": 4.0,
+            "population_change_pct": 1.1
+          },
+          "2027": {
+            "cost_index": 98.93,
+            "ci_80_lower": 96.01,
+            "ci_80_upper": 101.85,
+            "ci_95_lower": 96.01,
+            "ci_95_upper": 101.85,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 95.7,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.1
+          }
+        },
+        "SD": {
+          "2026": {
+            "cost_index": 79.78,
+            "ci_80_lower": 77.95,
+            "ci_80_upper": 81.6,
+            "ci_95_lower": 76.99,
+            "ci_95_upper": 82.57,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 91.52,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.7
+          },
+          "2027": {
+            "cost_index": 81.7,
+            "ci_80_lower": 78.78,
+            "ci_80_upper": 84.62,
+            "ci_95_lower": 78.78,
+            "ci_95_upper": 84.62,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 92.44,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.7
+          }
+        },
+        "TN": {
+          "2026": {
+            "cost_index": 97.1,
+            "ci_80_lower": 95.27,
+            "ci_80_upper": 98.92,
+            "ci_95_lower": 94.3,
+            "ci_95_upper": 99.89,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 94.14,
+            "interest_rate": 4.0,
+            "population_change_pct": 1.0
+          },
+          "2027": {
+            "cost_index": 99.35,
+            "ci_80_lower": 96.43,
+            "ci_80_upper": 102.27,
+            "ci_95_lower": 96.43,
+            "ci_95_upper": 102.27,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 95.08,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.0
+          }
+        },
+        "TX": {
+          "2026": {
+            "cost_index": 113.37,
+            "ci_80_lower": 111.55,
+            "ci_80_upper": 115.2,
+            "ci_95_lower": 110.58,
+            "ci_95_upper": 116.17,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 94.54,
+            "interest_rate": 4.0,
+            "population_change_pct": 1.2
+          },
+          "2027": {
+            "cost_index": 116.3,
+            "ci_80_lower": 113.37,
+            "ci_80_upper": 119.22,
+            "ci_95_lower": 113.37,
+            "ci_95_upper": 119.22,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 95.49,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.2
+          }
+        },
+        "UT": {
+          "2026": {
+            "cost_index": 114.73,
+            "ci_80_lower": 112.91,
+            "ci_80_upper": 116.56,
+            "ci_95_lower": 111.94,
+            "ci_95_upper": 117.53,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 90.79,
+            "interest_rate": 4.0,
+            "population_change_pct": 1.6
+          },
+          "2027": {
+            "cost_index": 117.73,
+            "ci_80_lower": 114.81,
+            "ci_80_upper": 120.66,
+            "ci_95_lower": 114.81,
+            "ci_95_upper": 120.66,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 91.7,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.6
+          }
+        },
+        "VT": {
+          "2026": {
+            "cost_index": 114.77,
+            "ci_80_lower": 112.94,
+            "ci_80_upper": 116.59,
+            "ci_95_lower": 111.97,
+            "ci_95_upper": 117.56,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 96.5,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.3
+          },
+          "2027": {
+            "cost_index": 116.91,
+            "ci_80_lower": 113.99,
+            "ci_80_upper": 119.83,
+            "ci_95_lower": 113.99,
+            "ci_95_upper": 119.83,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 97.47,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.3
+          }
+        },
+        "VA": {
+          "2026": {
+            "cost_index": 129.26,
+            "ci_80_lower": 127.43,
+            "ci_80_upper": 131.08,
+            "ci_95_lower": 126.46,
+            "ci_95_upper": 132.05,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 96.99,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.6
+          },
+          "2027": {
+            "cost_index": 132.67,
+            "ci_80_lower": 129.75,
+            "ci_80_upper": 135.59,
+            "ci_95_lower": 129.75,
+            "ci_95_upper": 135.59,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 97.96,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.6
+          }
+        },
+        "WA": {
+          "2026": {
+            "cost_index": 159.55,
+            "ci_80_lower": 157.72,
+            "ci_80_upper": 161.37,
+            "ci_95_lower": 156.75,
+            "ci_95_upper": 162.34,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 99.12,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.8
+          },
+          "2027": {
+            "cost_index": 164.59,
+            "ci_80_lower": 161.67,
+            "ci_80_upper": 167.51,
+            "ci_95_lower": 161.67,
+            "ci_95_upper": 167.51,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 100.11,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.8
+          }
+        },
+        "WV": {
+          "2026": {
+            "cost_index": 77.42,
+            "ci_80_lower": 75.59,
+            "ci_80_upper": 79.24,
+            "ci_95_lower": 74.62,
+            "ci_95_upper": 80.21,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 99.61,
+            "interest_rate": 4.0,
+            "population_change_pct": -0.4
+          },
+          "2027": {
+            "cost_index": 78.66,
+            "ci_80_lower": 75.74,
+            "ci_80_upper": 81.59,
+            "ci_95_lower": 75.74,
+            "ci_95_upper": 81.59,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 100.61,
+            "interest_rate": 3.5,
+            "population_change_pct": -0.4
+          }
+        },
+        "WI": {
+          "2026": {
+            "cost_index": 105.38,
+            "ci_80_lower": 103.56,
+            "ci_80_upper": 107.21,
+            "ci_95_lower": 102.59,
+            "ci_95_upper": 108.18,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 94.02,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.2
+          },
+          "2027": {
+            "cost_index": 108.02,
+            "ci_80_lower": 105.1,
+            "ci_80_upper": 110.94,
+            "ci_95_lower": 105.1,
+            "ci_95_upper": 110.94,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 94.96,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.2
+          }
+        },
+        "WY": {
+          "2026": {
+            "cost_index": 88.6,
+            "ci_80_lower": 86.78,
+            "ci_80_upper": 90.43,
+            "ci_95_lower": 85.81,
+            "ci_95_upper": 91.39,
+            "cpi_inflation": 3.75,
+            "wage_growth_pct": 4.2,
+            "housing_starts_index": 97.77,
+            "interest_rate": 4.0,
+            "population_change_pct": 0.2
+          },
+          "2027": {
+            "cost_index": 91.11,
+            "ci_80_lower": 88.19,
+            "ci_80_upper": 94.04,
+            "ci_95_lower": 88.19,
+            "ci_95_upper": 94.04,
+            "cpi_inflation": 3.45,
+            "wage_growth_pct": 4.56,
+            "housing_starts_index": 98.74,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.2
+          }
+        }
+      }
+    },
+    "recession": {
+      "description": "Economic contraction with reduced demand (1.6-1.8%)",
+      "assumptions": {
+        "cpi_inflation_2026": 1.75,
+        "cpi_inflation_2027": 1.6,
+        "interest_rate_2026": 2.5,
+        "interest_rate_2027": 2.0,
+        "wage_growth_2026": 2.1,
+        "wage_growth_2027": 2.3,
+        "housing_trend": "Significant decline (-40% from base)"
+      },
+      "forecasts": {
+        "AL": {
+          "2026": {
+            "cost_index": 89.46,
+            "ci_80_lower": 87.63,
+            "ci_80_upper": 91.28,
+            "ci_95_lower": 86.66,
+            "ci_95_upper": 92.25,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 87.49,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.4
+          },
+          "2027": {
+            "cost_index": 90.49,
+            "ci_80_lower": 87.56,
+            "ci_80_upper": 93.41,
+            "ci_95_lower": 87.56,
+            "ci_95_upper": 93.41,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 80.49,
+            "interest_rate": 3.0,
+            "population_change_pct": 0.4
+          }
+        },
+        "AK": {
+          "2026": {
+            "cost_index": 160.69,
+            "ci_80_lower": 158.87,
+            "ci_80_upper": 162.52,
+            "ci_95_lower": 157.9,
+            "ci_95_upper": 163.49,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 84.54,
+            "interest_rate": 3.5,
+            "population_change_pct": -0.3
+          },
+          "2027": {
+            "cost_index": 162.53,
+            "ci_80_lower": 159.6,
+            "ci_80_upper": 165.45,
+            "ci_95_lower": 159.6,
+            "ci_95_upper": 165.45,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 77.78,
+            "interest_rate": 3.0,
+            "population_change_pct": -0.3
+          }
+        },
+        "AZ": {
+          "2026": {
+            "cost_index": 119.48,
+            "ci_80_lower": 117.65,
+            "ci_80_upper": 121.3,
+            "ci_95_lower": 116.68,
+            "ci_95_upper": 122.27,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 87.29,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.3
+          },
+          "2027": {
+            "cost_index": 121.97,
+            "ci_80_lower": 119.05,
+            "ci_80_upper": 124.9,
+            "ci_95_lower": 119.05,
+            "ci_95_upper": 124.9,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 80.3,
+            "interest_rate": 3.0,
+            "population_change_pct": 1.3
+          }
+        },
+        "AR": {
+          "2026": {
+            "cost_index": 80.62,
+            "ci_80_lower": 78.8,
+            "ci_80_upper": 82.45,
+            "ci_95_lower": 77.83,
+            "ci_95_upper": 83.42,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 80.85,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.5
+          },
+          "2027": {
+            "cost_index": 81.87,
+            "ci_80_lower": 78.94,
+            "ci_80_upper": 84.79,
+            "ci_95_lower": 78.94,
+            "ci_95_upper": 84.79,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 74.39,
+            "interest_rate": 3.0,
+            "population_change_pct": 0.5
+          }
+        },
+        "CA": {
+          "2026": {
+            "cost_index": 177.24,
+            "ci_80_lower": 175.41,
+            "ci_80_upper": 179.06,
+            "ci_95_lower": 174.44,
+            "ci_95_upper": 180.03,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 80.2,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.2
+          },
+          "2027": {
+            "cost_index": 179.88,
+            "ci_80_lower": 176.96,
+            "ci_80_upper": 182.8,
+            "ci_95_lower": 176.96,
+            "ci_95_upper": 182.8,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 73.78,
+            "interest_rate": 3.0,
+            "population_change_pct": 0.2
+          }
+        },
+        "CO": {
+          "2026": {
+            "cost_index": 143.03,
+            "ci_80_lower": 141.21,
+            "ci_80_upper": 144.85,
+            "ci_95_lower": 140.24,
+            "ci_95_upper": 145.82,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 92.11,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.0
+          },
+          "2027": {
+            "cost_index": 145.73,
+            "ci_80_lower": 142.8,
+            "ci_80_upper": 148.65,
+            "ci_95_lower": 142.8,
+            "ci_95_upper": 148.65,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 84.74,
+            "interest_rate": 3.0,
+            "population_change_pct": 1.0
+          }
+        },
+        "CT": {
+          "2026": {
+            "cost_index": 146.23,
+            "ci_80_lower": 144.4,
+            "ci_80_upper": 148.05,
+            "ci_95_lower": 143.44,
+            "ci_95_upper": 149.02,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 88.07,
+            "interest_rate": 3.5,
+            "population_change_pct": -0.1
+          },
+          "2027": {
+            "cost_index": 147.74,
+            "ci_80_lower": 144.82,
+            "ci_80_upper": 150.66,
+            "ci_95_lower": 144.82,
+            "ci_95_upper": 150.66,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 81.03,
+            "interest_rate": 3.0,
+            "population_change_pct": -0.1
+          }
+        },
+        "DE": {
+          "2026": {
+            "cost_index": 122.73,
+            "ci_80_lower": 120.91,
+            "ci_80_upper": 124.56,
+            "ci_95_lower": 119.94,
+            "ci_95_upper": 125.53,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 86.67,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.8
+          },
+          "2027": {
+            "cost_index": 124.5,
+            "ci_80_lower": 121.58,
+            "ci_80_upper": 127.42,
+            "ci_95_lower": 121.58,
+            "ci_95_upper": 127.42,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 79.74,
+            "interest_rate": 3.0,
+            "population_change_pct": 0.8
+          }
+        },
+        "FL": {
+          "2026": {
+            "cost_index": 120.27,
+            "ci_80_lower": 118.44,
+            "ci_80_upper": 122.09,
+            "ci_95_lower": 117.47,
+            "ci_95_upper": 123.06,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 79.73,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.5
+          },
+          "2027": {
+            "cost_index": 122.74,
+            "ci_80_lower": 119.82,
+            "ci_80_upper": 125.66,
+            "ci_95_lower": 119.82,
+            "ci_95_upper": 125.66,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 73.35,
+            "interest_rate": 3.0,
+            "population_change_pct": 1.5
+          }
+        },
+        "GA": {
+          "2026": {
+            "cost_index": 116.15,
+            "ci_80_lower": 114.32,
+            "ci_80_upper": 117.97,
+            "ci_95_lower": 113.35,
+            "ci_95_upper": 118.94,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 87.19,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.9
+          },
+          "2027": {
+            "cost_index": 117.96,
+            "ci_80_lower": 115.04,
+            "ci_80_upper": 120.88,
+            "ci_95_lower": 115.04,
+            "ci_95_upper": 120.88,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 80.22,
+            "interest_rate": 3.0,
+            "population_change_pct": 0.9
+          }
+        },
+        "HI": {
+          "2026": {
+            "cost_index": 177.34,
+            "ci_80_lower": 175.51,
+            "ci_80_upper": 179.16,
+            "ci_95_lower": 174.54,
+            "ci_95_upper": 180.13,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 89.27,
+            "interest_rate": 3.5,
+            "population_change_pct": -0.2
+          },
+          "2027": {
+            "cost_index": 179.62,
+            "ci_80_lower": 176.7,
+            "ci_80_upper": 182.54,
+            "ci_95_lower": 176.7,
+            "ci_95_upper": 182.54,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 82.13,
+            "interest_rate": 3.0,
+            "population_change_pct": -0.2
+          }
+        },
+        "ID": {
+          "2026": {
+            "cost_index": 97.41,
+            "ci_80_lower": 95.59,
+            "ci_80_upper": 99.23,
+            "ci_95_lower": 94.62,
+            "ci_95_upper": 100.2,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 84.64,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.8
+          },
+          "2027": {
+            "cost_index": 99.36,
+            "ci_80_lower": 96.44,
+            "ci_80_upper": 102.29,
+            "ci_95_lower": 96.44,
+            "ci_95_upper": 102.29,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 77.86,
+            "interest_rate": 3.0,
+            "population_change_pct": 1.8
+          }
+        },
+        "IL": {
+          "2026": {
+            "cost_index": 125.07,
+            "ci_80_lower": 123.25,
+            "ci_80_upper": 126.89,
+            "ci_95_lower": 122.28,
+            "ci_95_upper": 127.86,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 93.93,
+            "interest_rate": 3.5,
+            "population_change_pct": -0.4
+          },
+          "2027": {
+            "cost_index": 126.84,
+            "ci_80_lower": 123.92,
+            "ci_80_upper": 129.77,
+            "ci_95_lower": 123.92,
+            "ci_95_upper": 129.77,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 86.41,
+            "interest_rate": 3.0,
+            "population_change_pct": -0.4
+          }
+        },
+        "IN": {
+          "2026": {
+            "cost_index": 96.45,
+            "ci_80_lower": 94.63,
+            "ci_80_upper": 98.27,
+            "ci_95_lower": 93.66,
+            "ci_95_upper": 99.24,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 86.36,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.3
+          },
+          "2027": {
+            "cost_index": 97.66,
+            "ci_80_lower": 94.74,
+            "ci_80_upper": 100.59,
+            "ci_95_lower": 94.74,
+            "ci_95_upper": 100.59,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 79.46,
+            "interest_rate": 3.0,
+            "population_change_pct": 0.3
+          }
+        },
+        "IA": {
+          "2026": {
+            "cost_index": 86.1,
+            "ci_80_lower": 84.28,
+            "ci_80_upper": 87.93,
+            "ci_95_lower": 83.31,
+            "ci_95_upper": 88.9,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 81.83,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.3
+          },
+          "2027": {
+            "cost_index": 87.18,
+            "ci_80_lower": 84.26,
+            "ci_80_upper": 90.1,
+            "ci_95_lower": 84.26,
+            "ci_95_upper": 90.1,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 75.29,
+            "interest_rate": 3.0,
+            "population_change_pct": 0.3
+          }
+        },
+        "KS": {
+          "2026": {
+            "cost_index": 83.22,
+            "ci_80_lower": 81.39,
+            "ci_80_upper": 85.04,
+            "ci_95_lower": 80.42,
+            "ci_95_upper": 86.01,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 87.21,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.2
+          },
+          "2027": {
+            "cost_index": 84.07,
+            "ci_80_lower": 81.15,
+            "ci_80_upper": 86.99,
+            "ci_95_lower": 81.15,
+            "ci_95_upper": 86.99,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 80.23,
+            "interest_rate": 3.0,
+            "population_change_pct": 0.2
+          }
+        },
+        "KY": {
+          "2026": {
+            "cost_index": 86.97,
+            "ci_80_lower": 85.15,
+            "ci_80_upper": 88.8,
+            "ci_95_lower": 84.18,
+            "ci_95_upper": 89.77,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 82.17,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.3
+          },
+          "2027": {
+            "cost_index": 88.0,
+            "ci_80_lower": 85.08,
+            "ci_80_upper": 90.92,
+            "ci_95_lower": 85.08,
+            "ci_95_upper": 90.92,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 75.59,
+            "interest_rate": 3.0,
+            "population_change_pct": 0.3
+          }
+        },
+        "LA": {
+          "2026": {
+            "cost_index": 85.23,
+            "ci_80_lower": 83.41,
+            "ci_80_upper": 87.06,
+            "ci_95_lower": 82.44,
+            "ci_95_upper": 88.03,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 84.22,
+            "interest_rate": 3.5,
+            "population_change_pct": -0.2
+          },
+          "2027": {
+            "cost_index": 86.16,
+            "ci_80_lower": 83.24,
+            "ci_80_upper": 89.09,
+            "ci_95_lower": 83.24,
+            "ci_95_upper": 89.09,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 77.48,
+            "interest_rate": 3.0,
+            "population_change_pct": -0.2
+          }
+        },
+        "ME": {
+          "2026": {
+            "cost_index": 109.86,
+            "ci_80_lower": 108.03,
+            "ci_80_upper": 111.68,
+            "ci_95_lower": 107.06,
+            "ci_95_upper": 112.65,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 81.55,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.5
+          },
+          "2027": {
+            "cost_index": 111.63,
+            "ci_80_lower": 108.7,
+            "ci_80_upper": 114.55,
+            "ci_95_lower": 108.7,
+            "ci_95_upper": 114.55,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 75.02,
+            "interest_rate": 3.0,
+            "population_change_pct": 0.5
+          }
+        },
+        "MD": {
+          "2026": {
+            "cost_index": 144.53,
+            "ci_80_lower": 142.71,
+            "ci_80_upper": 146.36,
+            "ci_95_lower": 141.74,
+            "ci_95_upper": 147.33,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 81.67,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.3
+          },
+          "2027": {
+            "cost_index": 146.57,
+            "ci_80_lower": 143.65,
+            "ci_80_upper": 149.49,
+            "ci_95_lower": 143.65,
+            "ci_95_upper": 149.49,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 75.14,
+            "interest_rate": 3.0,
+            "population_change_pct": 0.3
+          }
+        },
+        "MA": {
+          "2026": {
+            "cost_index": 161.65,
+            "ci_80_lower": 159.83,
+            "ci_80_upper": 163.48,
+            "ci_95_lower": 158.86,
+            "ci_95_upper": 164.45,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 85.33,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.3
+          },
+          "2027": {
+            "cost_index": 163.12,
+            "ci_80_lower": 160.2,
+            "ci_80_upper": 166.04,
+            "ci_95_lower": 160.2,
+            "ci_95_upper": 166.04,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 78.5,
+            "interest_rate": 3.0,
+            "population_change_pct": 0.3
+          }
+        },
+        "MI": {
+          "2026": {
+            "cost_index": 100.81,
+            "ci_80_lower": 98.99,
+            "ci_80_upper": 102.64,
+            "ci_95_lower": 98.02,
+            "ci_95_upper": 103.61,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 85.77,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.1
+          },
+          "2027": {
+            "cost_index": 102.22,
+            "ci_80_lower": 99.3,
+            "ci_80_upper": 105.14,
+            "ci_95_lower": 99.3,
+            "ci_95_upper": 105.14,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 78.9,
+            "interest_rate": 3.0,
+            "population_change_pct": 0.1
+          }
+        },
+        "MN": {
+          "2026": {
+            "cost_index": 122.86,
+            "ci_80_lower": 121.04,
+            "ci_80_upper": 124.69,
+            "ci_95_lower": 120.07,
+            "ci_95_upper": 125.66,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 84.26,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.5
+          },
+          "2027": {
+            "cost_index": 124.82,
+            "ci_80_lower": 121.9,
+            "ci_80_upper": 127.75,
+            "ci_95_lower": 121.9,
+            "ci_95_upper": 127.75,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 77.52,
+            "interest_rate": 3.0,
+            "population_change_pct": 0.5
+          }
+        },
+        "MS": {
+          "2026": {
+            "cost_index": 79.81,
+            "ci_80_lower": 77.98,
+            "ci_80_upper": 81.63,
+            "ci_95_lower": 77.02,
+            "ci_95_upper": 82.6,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 86.52,
+            "interest_rate": 3.5,
+            "population_change_pct": -0.1
+          },
+          "2027": {
+            "cost_index": 80.91,
+            "ci_80_lower": 77.99,
+            "ci_80_upper": 83.83,
+            "ci_95_lower": 77.99,
+            "ci_95_upper": 83.83,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 79.6,
+            "interest_rate": 3.0,
+            "population_change_pct": -0.1
+          }
+        },
+        "MO": {
+          "2026": {
+            "cost_index": 94.05,
+            "ci_80_lower": 92.22,
+            "ci_80_upper": 95.87,
+            "ci_95_lower": 91.25,
+            "ci_95_upper": 96.84,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 82.63,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.2
+          },
+          "2027": {
+            "cost_index": 95.03,
+            "ci_80_lower": 92.1,
+            "ci_80_upper": 97.95,
+            "ci_95_lower": 92.1,
+            "ci_95_upper": 97.95,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 76.02,
+            "interest_rate": 3.0,
+            "population_change_pct": 0.2
+          }
+        },
+        "MT": {
+          "2026": {
+            "cost_index": 90.33,
+            "ci_80_lower": 88.51,
+            "ci_80_upper": 92.16,
+            "ci_95_lower": 87.54,
+            "ci_95_upper": 93.13,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 84.81,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.1
+          },
+          "2027": {
+            "cost_index": 91.21,
+            "ci_80_lower": 88.29,
+            "ci_80_upper": 94.13,
+            "ci_95_lower": 88.29,
+            "ci_95_upper": 94.13,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 78.02,
+            "interest_rate": 3.0,
+            "population_change_pct": 1.1
+          }
+        },
+        "NE": {
+          "2026": {
+            "cost_index": 82.9,
+            "ci_80_lower": 81.07,
+            "ci_80_upper": 84.72,
+            "ci_95_lower": 80.1,
+            "ci_95_upper": 85.69,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 83.82,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.4
+          },
+          "2027": {
+            "cost_index": 83.64,
+            "ci_80_lower": 80.72,
+            "ci_80_upper": 86.57,
+            "ci_95_lower": 80.72,
+            "ci_95_upper": 86.57,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 77.11,
+            "interest_rate": 3.0,
+            "population_change_pct": 0.4
+          }
+        },
+        "NV": {
+          "2026": {
+            "cost_index": 124.87,
+            "ci_80_lower": 123.05,
+            "ci_80_upper": 126.7,
+            "ci_95_lower": 122.08,
+            "ci_95_upper": 127.67,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 81.59,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.2
+          },
+          "2027": {
+            "cost_index": 127.38,
+            "ci_80_lower": 124.46,
+            "ci_80_upper": 130.3,
+            "ci_95_lower": 124.46,
+            "ci_95_upper": 130.3,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 75.06,
+            "interest_rate": 3.0,
+            "population_change_pct": 1.2
+          }
+        },
+        "NH": {
+          "2026": {
+            "cost_index": 136.34,
+            "ci_80_lower": 134.52,
+            "ci_80_upper": 138.17,
+            "ci_95_lower": 133.55,
+            "ci_95_upper": 139.13,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 87.3,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.6
+          },
+          "2027": {
+            "cost_index": 138.06,
+            "ci_80_lower": 135.14,
+            "ci_80_upper": 140.98,
+            "ci_95_lower": 135.14,
+            "ci_95_upper": 140.98,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 80.32,
+            "interest_rate": 3.0,
+            "population_change_pct": 0.6
+          }
+        },
+        "NJ": {
+          "2026": {
+            "cost_index": 154.15,
+            "ci_80_lower": 152.33,
+            "ci_80_upper": 155.98,
+            "ci_95_lower": 151.36,
+            "ci_95_upper": 156.95,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 86.51,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.1
+          },
+          "2027": {
+            "cost_index": 155.93,
+            "ci_80_lower": 153.01,
+            "ci_80_upper": 158.85,
+            "ci_95_lower": 153.01,
+            "ci_95_upper": 158.85,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 79.59,
+            "interest_rate": 3.0,
+            "population_change_pct": 0.1
+          }
+        },
+        "NM": {
+          "2026": {
+            "cost_index": 90.58,
+            "ci_80_lower": 88.76,
+            "ci_80_upper": 92.41,
+            "ci_95_lower": 87.79,
+            "ci_95_upper": 93.38,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 87.49,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.3
+          },
+          "2027": {
+            "cost_index": 91.34,
+            "ci_80_lower": 88.41,
+            "ci_80_upper": 94.26,
+            "ci_95_lower": 88.41,
+            "ci_95_upper": 94.26,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 80.5,
+            "interest_rate": 3.0,
+            "population_change_pct": 0.3
+          }
+        },
+        "NY": {
+          "2026": {
+            "cost_index": 170.63,
+            "ci_80_lower": 168.8,
+            "ci_80_upper": 172.45,
+            "ci_95_lower": 167.83,
+            "ci_95_upper": 173.42,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 87.84,
+            "interest_rate": 3.5,
+            "population_change_pct": -0.3
+          },
+          "2027": {
+            "cost_index": 173.8,
+            "ci_80_lower": 170.88,
+            "ci_80_upper": 176.73,
+            "ci_95_lower": 170.88,
+            "ci_95_upper": 176.73,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 80.81,
+            "interest_rate": 3.0,
+            "population_change_pct": -0.3
+          }
+        },
+        "NC": {
+          "2026": {
+            "cost_index": 114.19,
+            "ci_80_lower": 112.37,
+            "ci_80_upper": 116.01,
+            "ci_95_lower": 111.4,
+            "ci_95_upper": 116.98,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 89.64,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.1
+          },
+          "2027": {
+            "cost_index": 115.72,
+            "ci_80_lower": 112.8,
+            "ci_80_upper": 118.65,
+            "ci_95_lower": 112.8,
+            "ci_95_upper": 118.65,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 82.47,
+            "interest_rate": 3.0,
+            "population_change_pct": 1.1
+          }
+        },
+        "ND": {
+          "2026": {
+            "cost_index": 78.82,
+            "ci_80_lower": 77.0,
+            "ci_80_upper": 80.65,
+            "ci_95_lower": 76.03,
+            "ci_95_upper": 81.62,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 83.8,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.4
+          },
+          "2027": {
+            "cost_index": 79.54,
+            "ci_80_lower": 76.62,
+            "ci_80_upper": 82.46,
+            "ci_95_lower": 76.62,
+            "ci_95_upper": 82.46,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 77.1,
+            "interest_rate": 3.0,
+            "population_change_pct": 0.4
+          }
+        },
+        "OH": {
+          "2026": {
+            "cost_index": 103.06,
+            "ci_80_lower": 101.23,
+            "ci_80_upper": 104.88,
+            "ci_95_lower": 100.26,
+            "ci_95_upper": 105.85,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 79.11,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.0
+          },
+          "2027": {
+            "cost_index": 104.93,
+            "ci_80_lower": 102.01,
+            "ci_80_upper": 107.85,
+            "ci_95_lower": 102.01,
+            "ci_95_upper": 107.85,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 72.78,
+            "interest_rate": 3.0,
+            "population_change_pct": 0.0
+          }
+        },
+        "OK": {
+          "2026": {
+            "cost_index": 83.63,
+            "ci_80_lower": 81.8,
+            "ci_80_upper": 85.45,
+            "ci_95_lower": 80.84,
+            "ci_95_upper": 86.42,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 84.04,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.5
+          },
+          "2027": {
+            "cost_index": 84.52,
+            "ci_80_lower": 81.6,
+            "ci_80_upper": 87.44,
+            "ci_95_lower": 81.6,
+            "ci_95_upper": 87.44,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 77.31,
+            "interest_rate": 3.0,
+            "population_change_pct": 0.5
+          }
+        },
+        "OR": {
+          "2026": {
+            "cost_index": 133.74,
+            "ci_80_lower": 131.91,
+            "ci_80_upper": 135.56,
+            "ci_95_lower": 130.94,
+            "ci_95_upper": 136.53,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 81.35,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.7
+          },
+          "2027": {
+            "cost_index": 135.42,
+            "ci_80_lower": 132.49,
+            "ci_80_upper": 138.34,
+            "ci_95_lower": 132.49,
+            "ci_95_upper": 138.34,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 74.84,
+            "interest_rate": 3.0,
+            "population_change_pct": 0.7
+          }
+        },
+        "PA": {
+          "2026": {
+            "cost_index": 111.04,
+            "ci_80_lower": 109.22,
+            "ci_80_upper": 112.87,
+            "ci_95_lower": 108.25,
+            "ci_95_upper": 113.84,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 80.6,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.0
+          },
+          "2027": {
+            "cost_index": 113.01,
+            "ci_80_lower": 110.09,
+            "ci_80_upper": 115.93,
+            "ci_95_lower": 110.09,
+            "ci_95_upper": 115.93,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 74.15,
+            "interest_rate": 3.0,
+            "population_change_pct": 0.0
+          }
+        },
+        "RI": {
+          "2026": {
+            "cost_index": 146.35,
+            "ci_80_lower": 144.53,
+            "ci_80_upper": 148.18,
+            "ci_95_lower": 143.56,
+            "ci_95_upper": 149.14,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 88.29,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.2
+          },
+          "2027": {
+            "cost_index": 151.09,
+            "ci_80_lower": 148.17,
+            "ci_80_upper": 154.02,
+            "ci_95_lower": 148.17,
+            "ci_95_upper": 154.02,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 81.23,
+            "interest_rate": 3.0,
+            "population_change_pct": 0.2
+          }
+        },
+        "SC": {
+          "2026": {
+            "cost_index": 94.95,
+            "ci_80_lower": 93.12,
+            "ci_80_upper": 96.77,
+            "ci_95_lower": 92.15,
+            "ci_95_upper": 97.74,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 88.25,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.1
+          },
+          "2027": {
+            "cost_index": 97.08,
+            "ci_80_lower": 94.15,
+            "ci_80_upper": 100.0,
+            "ci_95_lower": 94.15,
+            "ci_95_upper": 100.0,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 81.19,
+            "interest_rate": 3.0,
+            "population_change_pct": 1.1
+          }
+        },
+        "SD": {
+          "2026": {
+            "cost_index": 78.76,
+            "ci_80_lower": 76.93,
+            "ci_80_upper": 80.58,
+            "ci_95_lower": 75.96,
+            "ci_95_upper": 81.55,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 85.24,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.7
+          },
+          "2027": {
+            "cost_index": 79.72,
+            "ci_80_lower": 76.8,
+            "ci_80_upper": 82.64,
+            "ci_95_lower": 76.8,
+            "ci_95_upper": 82.64,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 78.42,
+            "interest_rate": 3.0,
+            "population_change_pct": 0.7
+          }
+        },
+        "TN": {
+          "2026": {
+            "cost_index": 96.14,
+            "ci_80_lower": 94.32,
+            "ci_80_upper": 97.97,
+            "ci_95_lower": 93.35,
+            "ci_95_upper": 98.94,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 87.68,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.0
+          },
+          "2027": {
+            "cost_index": 97.42,
+            "ci_80_lower": 94.5,
+            "ci_80_upper": 100.34,
+            "ci_95_lower": 94.5,
+            "ci_95_upper": 100.34,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 80.66,
+            "interest_rate": 3.0,
+            "population_change_pct": 1.0
+          }
+        },
+        "TX": {
+          "2026": {
+            "cost_index": 112.3,
+            "ci_80_lower": 110.47,
+            "ci_80_upper": 114.12,
+            "ci_95_lower": 109.5,
+            "ci_95_upper": 115.09,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 88.06,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.2
+          },
+          "2027": {
+            "cost_index": 114.38,
+            "ci_80_lower": 111.46,
+            "ci_80_upper": 117.3,
+            "ci_95_lower": 111.46,
+            "ci_95_upper": 117.3,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 81.01,
+            "interest_rate": 3.0,
+            "population_change_pct": 1.2
+          }
+        },
+        "UT": {
+          "2026": {
+            "cost_index": 113.59,
+            "ci_80_lower": 111.76,
+            "ci_80_upper": 115.41,
+            "ci_95_lower": 110.79,
+            "ci_95_upper": 116.38,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 84.56,
+            "interest_rate": 3.5,
+            "population_change_pct": 1.6
+          },
+          "2027": {
+            "cost_index": 115.42,
+            "ci_80_lower": 112.5,
+            "ci_80_upper": 118.34,
+            "ci_95_lower": 112.5,
+            "ci_95_upper": 118.34,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 77.79,
+            "interest_rate": 3.0,
+            "population_change_pct": 1.6
+          }
+        },
+        "VT": {
+          "2026": {
+            "cost_index": 113.93,
+            "ci_80_lower": 112.11,
+            "ci_80_upper": 115.76,
+            "ci_95_lower": 111.14,
+            "ci_95_upper": 116.73,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 89.88,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.3
+          },
+          "2027": {
+            "cost_index": 115.4,
+            "ci_80_lower": 112.48,
+            "ci_80_upper": 118.33,
+            "ci_95_lower": 112.48,
+            "ci_95_upper": 118.33,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 82.69,
+            "interest_rate": 3.0,
+            "population_change_pct": 0.3
+          }
+        },
+        "VA": {
+          "2026": {
+            "cost_index": 127.89,
+            "ci_80_lower": 126.06,
+            "ci_80_upper": 129.71,
+            "ci_95_lower": 125.09,
+            "ci_95_upper": 130.68,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 90.34,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.6
+          },
+          "2027": {
+            "cost_index": 130.12,
+            "ci_80_lower": 127.2,
+            "ci_80_upper": 133.04,
+            "ci_95_lower": 127.2,
+            "ci_95_upper": 133.04,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 83.11,
+            "interest_rate": 3.0,
+            "population_change_pct": 0.6
+          }
+        },
+        "WA": {
+          "2026": {
+            "cost_index": 156.91,
+            "ci_80_lower": 155.08,
+            "ci_80_upper": 158.73,
+            "ci_95_lower": 154.11,
+            "ci_95_upper": 159.7,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 92.32,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.8
+          },
+          "2027": {
+            "cost_index": 159.12,
+            "ci_80_lower": 156.2,
+            "ci_80_upper": 162.04,
+            "ci_95_lower": 156.2,
+            "ci_95_upper": 162.04,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 84.94,
+            "interest_rate": 3.0,
+            "population_change_pct": 0.8
+          }
+        },
+        "WV": {
+          "2026": {
+            "cost_index": 76.79,
+            "ci_80_lower": 74.96,
+            "ci_80_upper": 78.61,
+            "ci_95_lower": 73.99,
+            "ci_95_upper": 79.58,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 92.78,
+            "interest_rate": 3.5,
+            "population_change_pct": -0.4
+          },
+          "2027": {
+            "cost_index": 77.48,
+            "ci_80_lower": 74.56,
+            "ci_80_upper": 80.41,
+            "ci_95_lower": 74.56,
+            "ci_95_upper": 80.41,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 85.35,
+            "interest_rate": 3.0,
+            "population_change_pct": -0.4
+          }
+        },
+        "WI": {
+          "2026": {
+            "cost_index": 104.3,
+            "ci_80_lower": 102.48,
+            "ci_80_upper": 106.13,
+            "ci_95_lower": 101.51,
+            "ci_95_upper": 107.1,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 87.57,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.2
+          },
+          "2027": {
+            "cost_index": 106.11,
+            "ci_80_lower": 103.18,
+            "ci_80_upper": 109.03,
+            "ci_95_lower": 103.18,
+            "ci_95_upper": 109.03,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 80.57,
+            "interest_rate": 3.0,
+            "population_change_pct": 0.2
+          }
+        },
+        "WY": {
+          "2026": {
+            "cost_index": 87.81,
+            "ci_80_lower": 85.99,
+            "ci_80_upper": 89.64,
+            "ci_95_lower": 85.02,
+            "ci_95_upper": 90.61,
+            "cpi_inflation": 1.75,
+            "wage_growth_pct": 2.1,
+            "housing_starts_index": 91.06,
+            "interest_rate": 3.5,
+            "population_change_pct": 0.2
+          },
+          "2027": {
+            "cost_index": 89.7,
+            "ci_80_lower": 86.78,
+            "ci_80_upper": 92.62,
+            "ci_95_lower": 86.78,
+            "ci_95_upper": 92.62,
+            "cpi_inflation": 1.61,
+            "wage_growth_pct": 2.28,
+            "housing_starts_index": 83.77,
+            "interest_rate": 3.0,
+            "population_change_pct": 0.2
+          }
+        }
+      }
+    }
+  },
+  "national_aggregates": {
+    "base": {
+      "2026": {
+        "mean_cost_index": 114.99,
+        "median_cost_index": 112.31,
+        "min_cost_index": 77.1,
+        "max_cost_index": 178.32
+      },
+      "2027": {
+        "mean_cost_index": 117.36,
+        "median_cost_index": 114.86,
+        "min_cost_index": 78.1,
+        "max_cost_index": 181.76
+      }
+    },
+    "high_inflation": {
+      "2026": {
+        "mean_cost_index": 115.37,
+        "median_cost_index": 112.65,
+        "min_cost_index": 77.42,
+        "max_cost_index": 178.72
+      },
+      "2027": {
+        "mean_cost_index": 118.13,
+        "median_cost_index": 115.44,
+        "min_cost_index": 78.66,
+        "max_cost_index": 182.68
+      }
+    },
+    "recession": {
+      "2026": {
+        "mean_cost_index": 114.23,
+        "median_cost_index": 111.67,
+        "min_cost_index": 76.79,
+        "max_cost_index": 177.34
+      },
+      "2027": {
+        "mean_cost_index": 115.92,
+        "median_cost_index": 113.7,
+        "min_cost_index": 77.48,
+        "max_cost_index": 179.88
+      }
+    }
+  },
+  "top_growth_states_2026_2027": {
+    "base": [
+      [
+        "RI",
+        3.64
+      ],
+      [
+        "WA",
+        2.86
+      ],
+      [
+        "AZ",
+        2.82
+      ],
+      [
+        "SC",
+        2.69
+      ],
+      [
+        "FL",
+        2.68
+      ],
+      [
+        "ID",
+        2.63
+      ],
+      [
+        "WY",
+        2.62
+      ],
+      [
+        "AR",
+        2.6
+      ],
+      [
+        "NV",
+        2.54
+      ],
+      [
+        "GA",
+        2.5
+      ]
+    ],
+    "high_inflation": [
+      [
+        "RI",
+        4.33
+      ],
+      [
+        "AZ",
+        3.33
+      ],
+      [
+        "ID",
+        3.22
+      ],
+      [
+        "FL",
+        3.16
+      ],
+      [
+        "WA",
+        3.16
+      ],
+      [
+        "SC",
+        3.07
+      ],
+      [
+        "NV",
+        2.94
+      ],
+      [
+        "GA",
+        2.9
+      ],
+      [
+        "CO",
+        2.86
+      ],
+      [
+        "WY",
+        2.83
+      ]
+    ],
+    "recession": [
+      [
+        "RI",
+        3.24
+      ],
+      [
+        "SC",
+        2.24
+      ],
+      [
+        "WY",
+        2.15
+      ],
+      [
+        "AZ",
+        2.08
+      ],
+      [
+        "FL",
+        2.05
+      ],
+      [
+        "NV",
+        2.01
+      ],
+      [
+        "ID",
+        2.0
+      ],
+      [
+        "CO",
+        1.89
+      ],
+      [
+        "NY",
+        1.86
+      ],
+      [
+        "TX",
+        1.85
+      ]
+    ]
+  },
+  "highest_cost_states": {
+    "2026": [
+      [
+        "HI",
+        178.32
+      ],
+      [
+        "CA",
+        178.25
+      ],
+      [
+        "NY",
+        171.46
+      ],
+      [
+        "MA",
+        162.8
+      ],
+      [
+        "AK",
+        161.78
+      ],
+      [
+        "WA",
+        159.03
+      ],
+      [
+        "NJ",
+        154.96
+      ],
+      [
+        "RI",
+        147.45
+      ],
+      [
+        "CT",
+        147.11
+      ],
+      [
+        "MD",
+        145.58
+      ]
+    ],
+    "2027": [
+      [
+        "CA",
+        181.76
+      ],
+      [
+        "HI",
+        181.33
+      ],
+      [
+        "NY",
+        175.34
+      ],
+      [
+        "MA",
+        165.13
+      ],
+      [
+        "AK",
+        164.35
+      ],
+      [
+        "WA",
+        163.58
+      ],
+      [
+        "NJ",
+        157.65
+      ],
+      [
+        "RI",
+        152.82
+      ],
+      [
+        "CT",
+        149.33
+      ],
+      [
+        "MD",
+        148.41
+      ]
+    ]
+  },
+  "lowest_cost_states": {
+    "2026": [
+      [
+        "WV",
+        77.1
+      ],
+      [
+        "SD",
+        79.49
+      ],
+      [
+        "ND",
+        79.5
+      ],
+      [
+        "MS",
+        80.41
+      ],
+      [
+        "AR",
+        81.26
+      ],
+      [
+        "NE",
+        83.3
+      ],
+      [
+        "KS",
+        83.63
+      ],
+      [
+        "OK",
+        83.99
+      ],
+      [
+        "LA",
+        85.61
+      ],
+      [
+        "IA",
+        86.54
+      ]
+    ],
+    "2027": [
+      [
+        "WV",
+        78.1
+      ],
+      [
+        "ND",
+        81.05
+      ],
+      [
+        "SD",
+        81.29
+      ],
+      [
+        "MS",
+        81.87
+      ],
+      [
+        "AR",
+        83.37
+      ],
+      [
+        "NE",
+        84.44
+      ],
+      [
+        "KS",
+        84.82
+      ],
+      [
+        "OK",
+        85.26
+      ],
+      [
+        "LA",
+        86.98
+      ],
+      [
+        "IA",
+        88.1
+      ]
+    ]
+  }
+}

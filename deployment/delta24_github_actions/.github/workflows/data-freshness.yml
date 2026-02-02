@@ -1,0 +1,521 @@
+# =============================================================================
+# Data Freshness Check Workflow
+# =============================================================================
+# This workflow runs daily to verify BLS data freshness and quality.
+# It checks for new data availability, validates data integrity,
+# and sends alerts when issues are detected.
+# =============================================================================
+
+name: Data Freshness Check
+
+on:
+  schedule:
+    # Run daily at 6:00 AM UTC (1:00 AM EST)
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+    inputs:
+      data_source:
+        description: 'Data source to check (all, cpi, employment, wages)'
+        required: false
+        default: 'all'
+      alert_level:
+        description: 'Alert level (info, warning, critical)'
+        required: false
+        default: 'warning'
+
+env:
+  NODE_VERSION: '18.x'
+  PNPM_VERSION: '8'
+
+jobs:
+  # ===========================================================================
+  # Job 1: Check BLS API Availability
+  # ===========================================================================
+  check-bls-api:
+    name: Check BLS API
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      api_status: ${{ steps.api-check.outputs.status }}
+      response_time: ${{ steps.api-check.outputs.response_time }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check BLS API Health
+        id: api-check
+        run: |
+          START_TIME=$(date +%s%N)
+          RESPONSE=$(curl -s -o /dev/null -w "%{http_code}" \
+            "https://api.bls.gov/publicAPI/v2/timeseries/data/" \
+            -H "Content-Type: application/json" \
+            -d '{
+              "seriesid": ["CUUR0000SA0"],
+              "startyear": "2023",
+              "endyear": "2024",
+              "registrationkey": "'${{ secrets.BLS_API_KEY }}'"
+            }' || echo "000")
+          END_TIME=$(date +%s%N)
+          RESPONSE_TIME=$(( (END_TIME - START_TIME) / 1000000 ))
+
+          echo "status=$RESPONSE" >> $GITHUB_OUTPUT
+          echo "response_time=$RESPONSE_TIME" >> $GITHUB_OUTPUT
+
+          if [ "$RESPONSE" == "200" ]; then
+            echo "BLS API is healthy (Response time: ${RESPONSE_TIME}ms)"
+          else
+            echo "BLS API check failed with status: $RESPONSE"
+            exit 1
+          fi
+
+  # ===========================================================================
+  # Job 2: CPI Data Freshness Check
+  # ===========================================================================
+  check-cpi-data:
+    name: CPI Data Freshness
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: check-bls-api
+    if: needs.check-bls-api.outputs.api_status == '200'
+    outputs:
+      last_update: ${{ steps.cpi-check.outputs.last_update }}
+      days_since_update: ${{ steps.cpi-check.outputs.days_since_update }}
+      status: ${{ steps.cpi-check.outputs.status }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check CPI Data Freshness
+        id: cpi-check
+        env:
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          node scripts/check-data-freshness.js --source=cpi --output=json > cpi-result.json
+          
+          LAST_UPDATE=$(jq -r '.lastUpdate' cpi-result.json)
+          DAYS_SINCE=$(jq -r '.daysSinceUpdate' cpi-result.json)
+          STATUS=$(jq -r '.status' cpi-result.json)
+          
+          echo "last_update=$LAST_UPDATE" >> $GITHUB_OUTPUT
+          echo "days_since_update=$DAYS_SINCE" >> $GITHUB_OUTPUT
+          echo "status=$STATUS" >> $GITHUB_OUTPUT
+          
+          echo "CPI Last Update: $LAST_UPDATE"
+          echo "Days Since Update: $DAYS_SINCE"
+          echo "Status: $STATUS"
+
+      - name: Upload CPI check results
+        uses: actions/upload-artifact@v4
+        with:
+          name: cpi-freshness-results
+          path: cpi-result.json
+          retention-days: 30
+
+  # ===========================================================================
+  # Job 3: Employment Data Freshness Check
+  # ===========================================================================
+  check-employment-data:
+    name: Employment Data Freshness
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: check-bls-api
+    if: needs.check-bls-api.outputs.api_status == '200'
+    outputs:
+      last_update: ${{ steps.employment-check.outputs.last_update }}
+      days_since_update: ${{ steps.employment-check.outputs.days_since_update }}
+      status: ${{ steps.employment-check.outputs.status }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check Employment Data Freshness
+        id: employment-check
+        env:
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          node scripts/check-data-freshness.js --source=employment --output=json > employment-result.json
+          
+          LAST_UPDATE=$(jq -r '.lastUpdate' employment-result.json)
+          DAYS_SINCE=$(jq -r '.daysSinceUpdate' employment-result.json)
+          STATUS=$(jq -r '.status' employment-result.json)
+          
+          echo "last_update=$LAST_UPDATE" >> $GITHUB_OUTPUT
+          echo "days_since_update=$DAYS_SINCE" >> $GITHUB_OUTPUT
+          echo "status=$STATUS" >> $GITHUB_OUTPUT
+          
+          echo "Employment Last Update: $LAST_UPDATE"
+          echo "Days Since Update: $DAYS_SINCE"
+          echo "Status: $STATUS"
+
+      - name: Upload employment check results
+        uses: actions/upload-artifact@v4
+        with:
+          name: employment-freshness-results
+          path: employment-result.json
+          retention-days: 30
+
+  # ===========================================================================
+  # Job 4: Wage Data Freshness Check
+  # ===========================================================================
+  check-wage-data:
+    name: Wage Data Freshness
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: check-bls-api
+    if: needs.check-bls-api.outputs.api_status == '200'
+    outputs:
+      last_update: ${{ steps.wage-check.outputs.last_update }}
+      days_since_update: ${{ steps.wage-check.outputs.days_since_update }}
+      status: ${{ steps.wage-check.outputs.status }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check Wage Data Freshness
+        id: wage-check
+        env:
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          node scripts/check-data-freshness.js --source=wages --output=json > wage-result.json
+          
+          LAST_UPDATE=$(jq -r '.lastUpdate' wage-result.json)
+          DAYS_SINCE=$(jq -r '.daysSinceUpdate' wage-result.json)
+          STATUS=$(jq -r '.status' wage-result.json)
+          
+          echo "last_update=$LAST_UPDATE" >> $GITHUB_OUTPUT
+          echo "days_since_update=$DAYS_SINCE" >> $GITHUB_OUTPUT
+          echo "status=$STATUS" >> $GITHUB_OUTPUT
+          
+          echo "Wage Last Update: $LAST_UPDATE"
+          echo "Days Since Update: $DAYS_SINCE"
+          echo "Status: $STATUS"
+
+      - name: Upload wage check results
+        uses: actions/upload-artifact@v4
+        with:
+          name: wage-freshness-results
+          path: wage-result.json
+          retention-days: 30
+
+  # ===========================================================================
+  # Job 5: Data Quality Validation
+  # ===========================================================================
+  data-quality-check:
+    name: Data Quality Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: [check-cpi-data, check-employment-data, check-wage-data]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Download all freshness results
+        uses: actions/download-artifact@v4
+        with:
+          path: freshness-results
+          pattern: '*-freshness-results'
+
+      - name: Run Data Quality Checks
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+        run: |
+          node scripts/validate-data-quality.js \
+            --cpi=freshness-results/cpi-freshness-results/cpi-result.json \
+            --employment=freshness-results/employment-freshness-results/employment-result.json \
+            --wages=freshness-results/wage-freshness-results/wage-result.json \
+            --output=quality-report.json
+
+      - name: Upload quality report
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-quality-report
+          path: quality-report.json
+          retention-days: 30
+
+  # ===========================================================================
+  # Job 6: Trigger Data Update (if needed)
+  # ===========================================================================
+  trigger-data-update:
+    name: Trigger Data Update
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: [check-cpi-data, check-employment-data, check-wage-data]
+    if: |
+      needs.check-cpi-data.outputs.status == 'stale' ||
+      needs.check-employment-data.outputs.status == 'stale' ||
+      needs.check-wage-data.outputs.status == 'stale'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Trigger Data Sync Workflow
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run data-sync.yml \
+            --ref ${{ github.ref }} \
+            -f force_update=true
+
+      - name: Log data update trigger
+        run: |
+          echo "Data update triggered due to stale data detected"
+          echo "CPI Status: ${{ needs.check-cpi-data.outputs.status }}"
+          echo "Employment Status: ${{ needs.check-employment-data.outputs.status }}"
+          echo "Wage Status: ${{ needs.check-wage-data.outputs.status }}"
+
+  # ===========================================================================
+  # Job 7: Send Alerts
+  # ===========================================================================
+  send-alerts:
+    name: Send Alerts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: [check-bls-api, check-cpi-data, check-employment-data, check-wage-data, data-quality-check]
+    if: always() && (failure() || needs.check-cpi-data.outputs.status == 'stale' || needs.check-employment-data.outputs.status == 'stale' || needs.check-wage-data.outputs.status == 'stale')
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Send Slack Alert
+        if: failure() || needs.check-cpi-data.outputs.status == 'stale' || needs.check-employment-data.outputs.status == 'stale' || needs.check-wage-data.outputs.status == 'stale'
+        uses: slackapi/slack-github-action@v1.24.0
+        with:
+          payload: |
+            {
+              "text": "🚨 Data Freshness Alert",
+              "blocks": [
+                {
+                  "type": "header",
+                  "text": {
+                    "type": "plain_text",
+                    "text": "🚨 Data Freshness Alert"
+                  }
+                },
+                {
+                  "type": "section",
+                  "fields": [
+                    {
+                      "type": "mrkdwn",
+                      "text": "*Repository:*\n${{ github.repository }}"
+                    },
+                    {
+                      "type": "mrkdwn",
+                      "text": "*Workflow:*\n${{ github.workflow }}"
+                    },
+                    {
+                      "type": "mrkdwn",
+                      "text": "*BLS API Status:*\n${{ needs.check-bls-api.result }}"
+                    },
+                    {
+                      "type": "mrkdwn",
+                      "text": "*CPI Status:*\n${{ needs.check-cpi-data.outputs.status }} ({{ needs.check-cpi-data.outputs.days_since_update }} days old)"
+                    },
+                    {
+                      "type": "mrkdwn",
+                      "text": "*Employment Status:*\n${{ needs.check-employment-data.outputs.status }} ({{ needs.check-employment-data.outputs.days_since_update }} days old)"
+                    },
+                    {
+                      "type": "mrkdwn",
+                      "text": "*Wage Status:*\n${{ needs.check-wage-data.outputs.status }} ({{ needs.check-wage-data.outputs.days_since_update }} days old)"
+                    }
+                  ]
+                },
+                {
+                  "type": "actions",
+                  "elements": [
+                    {
+                      "type": "button",
+                      "text": {
+                        "type": "plain_text",
+                        "text": "View Workflow Run"
+                      },
+                      "url": "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+                    }
+                  ]
+                }
+              ]
+            }
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          SLACK_WEBHOOK_TYPE: INCOMING_WEBHOOK
+
+      - name: Send PagerDuty Alert (Critical only)
+        if: failure()
+        uses: Entle/action-pagerduty-alert@0.2.0
+        with:
+          pagerduty-integration-key: ${{ secrets.PAGERDUTY_INTEGRATION_KEY }}
+          pagerduty-dedup-key: data-freshness-check-failure
+          severity: critical
+          summary: "Data Freshness Check Failed"
+
+      - name: Create GitHub Issue (if critical)
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = `🚨 Data Freshness Check Failed - ${new Date().toISOString().split('T')[0]}`;
+            const body = `
+            ## Data Freshness Check Failure
+            
+            **Workflow:** ${{ github.workflow }}
+            **Run ID:** ${{ github.run_id }}
+            **Date:** ${new Date().toISOString()}
+            
+            ### Status Summary
+            - BLS API: ${{ needs.check-bls-api.result }}
+            - CPI Data: ${{ needs.check-cpi-data.outputs.status }}
+            - Employment Data: ${{ needs.check-employment-data.outputs.status }}
+            - Wage Data: ${{ needs.check-wage-data.outputs.status }}
+            
+            ### Action Required
+            Please investigate the data freshness issue and take appropriate action.
+            
+            [View Workflow Run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
+            `;
+            
+            github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: title,
+              body: body,
+              labels: ['alert', 'data-freshness', 'automated']
+            });
+
+  # ===========================================================================
+  # Job 8: Generate Freshness Report
+  # ===========================================================================
+  generate-report:
+    name: Generate Freshness Report
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: [check-cpi-data, check-employment-data, check-wage-data, data-quality-check]
+    if: always()
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: all-results
+          pattern: '*-results'
+
+      - name: Generate Markdown Report
+        run: |
+          cat > data-freshness-report.md << 'EOF'
+          # Data Freshness Report
+          
+          **Generated:** $(date -u +"%Y-%m-%d %H:%M:%S UTC")
+          **Workflow Run:** ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          
+          ## Summary
+          
+          | Data Source | Status | Last Update | Days Since Update |
+          |------------|--------|-------------|-------------------|
+          | CPI | ${{ needs.check-cpi-data.outputs.status }} | ${{ needs.check-cpi-data.outputs.last_update }} | ${{ needs.check-cpi-data.outputs.days_since_update }} |
+          | Employment | ${{ needs.check-employment-data.outputs.status }} | ${{ needs.check-employment-data.outputs.last_update }} | ${{ needs.check-employment-data.outputs.days_since_update }} |
+          | Wages | ${{ needs.check-wage-data.outputs.status }} | ${{ needs.check-wage-data.outputs.last_update }} | ${{ needs.check-wage-data.outputs.days_since_update }} |
+          
+          ## Thresholds
+          
+          - **Fresh:** Data updated within 7 days
+          - **Warning:** Data updated 7-14 days ago
+          - **Stale:** Data updated more than 14 days ago
+          
+          ## Next Steps
+          
+          EOF
+          
+          if [ "${{ needs.check-cpi-data.outputs.status }}" == "stale" ] || \
+             [ "${{ needs.check-employment-data.outputs.status }}" == "stale" ] || \
+             [ "${{ needs.check-wage-data.outputs.status }}" == "stale" ]; then
+            echo "- ⚠️ Stale data detected. Automatic data sync has been triggered." >> data-freshness-report.md
+          else
+            echo "- ✅ All data sources are up to date." >> data-freshness-report.md
+          fi
+
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-freshness-report
+          path: data-freshness-report.md
+          retention-days: 90
+
+      - name: Commit report to repository
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          mkdir -p reports
+          cp data-freshness-report.md reports/data-freshness-$(date +%Y%m%d).md
+          git add reports/
+          git commit -m "Add data freshness report for $(date +%Y-%m-%d)" || echo "No changes to commit"
+          git push || echo "Nothing to push"

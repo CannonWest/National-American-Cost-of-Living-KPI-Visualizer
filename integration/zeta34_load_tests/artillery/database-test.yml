@@ -1,0 +1,140 @@
+# Artillery Database Load Test Configuration
+# Target: Database query performance under load
+#
+# Performance Targets:
+# - Simple queries: < 10ms (p95)
+# - Complex queries: < 100ms (p95)
+# - Connection pool: No exhaustion
+
+config:
+  target: "https://api.rankings.example.com"
+  phases:
+    # Phase 1: Connection pool warm-up
+    - duration: 60
+      arrivalRate: 5
+      name: "Pool warm-up"
+    
+    # Phase 2: Normal query load
+    - duration: 180
+      arrivalRate: 5
+      rampTo: 50
+      name: "Normal query load"
+    
+    # Phase 3: High query load
+    - duration: 300
+      arrivalRate: 50
+      rampTo: 150
+      name: "High query load"
+    
+    # Phase 4: Connection pool stress
+    - duration: 300
+      arrivalRate: 150
+      rampTo: 300
+      name: "Pool stress test"
+    
+    # Phase 5: Sustained high load
+    - duration: 600
+      arrivalRate: 300
+      name: "Sustained high load"
+    
+    # Phase 6: Recovery
+    - duration: 180
+      arrivalRate: 300
+      rampTo: 50
+      name: "Recovery"
+    
+    # Phase 7: Cool down
+    - duration: 60
+      arrivalRate: 50
+      rampTo: 5
+      name: "Cool down"
+
+  defaults:
+    headers:
+      Accept: "application/json"
+
+  plugins:
+    ensure:
+      thresholds:
+        - http.response_time.p95: 100
+        - http.response_time.p99: 200
+
+  processor: "./functions.js"
+
+scenarios:
+  # Simple SELECT - should be < 10ms
+  - name: "Simple SELECT"
+    weight: 40
+    flow:
+      - get:
+          url: "/v1/db-test/simple-select?limit=10"
+          expect:
+            - statusCode: 200
+            - responseTime: 10
+
+  # Index lookup - should be < 5ms
+  - name: "Index Lookup"
+    weight: 20
+    flow:
+      - function: "getRandomUniversityId"
+      - get:
+          url: "/v1/db-test/index-lookup?id={{ university_id }}"
+          expect:
+            - statusCode: 200
+            - responseTime: 5
+
+  # Complex JOIN - should be < 100ms
+  - name: "Complex JOIN"
+    weight: 15
+    flow:
+      - get:
+          url: "/v1/db-test/complex-join?limit=100"
+          expect:
+            - statusCode: 200
+            - responseTime: 100
+
+  # Aggregation - should be < 200ms
+  - name: "Aggregation Query"
+    weight: 10
+    flow:
+      - get:
+          url: "/v1/db-test/aggregation?groupBy=country"
+          expect:
+            - statusCode: 200
+            - responseTime: 200
+
+  # Full-text search - should be < 100ms
+  - name: "Full-Text Search"
+    weight: 8
+    flow:
+      - function: "generateSearchTerm"
+      - get:
+          url: "/v1/db-test/search?q={{ searchTerm }}"
+          expect:
+            - statusCode: 200
+            - responseTime: 100
+
+  # Write operation - should be < 50ms
+  - name: "Write Operation"
+    weight: 5
+    flow:
+      - function: "generateWritePayload"
+      - post:
+          url: "/v1/db-test/write"
+          json:
+            universityId: "{{ university_id }}"
+            metric: "{{ metric }}"
+            value: "{{ value }}"
+          expect:
+            - statusCode: 201
+            - responseTime: 50
+
+  # Cache test
+  - name: "Cache Test"
+    weight: 2
+    flow:
+      - function: "getRandomCacheKey"
+      - get:
+          url: "/v1/cache-test?key={{ cache_key }}"
+          expect:
+            - statusCode: 200

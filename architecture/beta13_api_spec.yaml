@@ -1,0 +1,1575 @@
+openapi: 3.0.3
+info:
+  title: Cost of Living Platform API
+  description: |
+    Comprehensive API for US state-level cost of living data, economic indicators, 
+    ML-generated clusters, and trend analysis. Supports RESTful endpoints with 
+    pagination, filtering, and caching.
+  version: 1.0.0
+  contact:
+    name: Cost of Living Platform Team
+    email: api@costofliving.platform
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+
+servers:
+  - url: https://api.costofliving.platform
+    description: Production server
+  - url: https://staging-api.costofliving.platform
+    description: Staging server
+  - url: http://localhost:8080
+    description: Local development
+
+security:
+  - ApiKeyAuth: []
+  - BearerAuth: []
+
+paths:
+  # ============================================================================
+  # STATE ENDPOINTS
+  # ============================================================================
+  /api/v1/states:
+    get:
+      summary: List all states
+      description: |
+        Retrieve a paginated list of all US states with basic information.
+        Supports filtering by region, population, and political leaning.
+      operationId: listStates
+      tags:
+        - States
+      parameters:
+        - name: limit
+          in: query
+          description: Number of results per page (max 100)
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+        - name: cursor
+          in: query
+          description: Pagination cursor for next page
+          schema:
+            type: string
+        - name: region
+          in: query
+          description: Filter by geographic region
+          schema:
+            type: string
+            enum: [northeast, southeast, midwest, southwest, west, pacific, mountain]
+        - name: min_population
+          in: query
+          description: Minimum population filter
+          schema:
+            type: integer
+            minimum: 0
+        - name: max_population
+          in: query
+          description: Maximum population filter
+          schema:
+            type: integer
+        - name: political_leaning
+          in: query
+          description: Filter by political leaning
+          schema:
+            type: string
+            enum: [strong_democrat, lean_democrat, swing, lean_republican, strong_republican]
+        - name: sort_by
+          in: query
+          description: Sort field
+          schema:
+            type: string
+            enum: [name, population, cost_index, median_income, quality_of_life]
+            default: name
+        - name: sort_order
+          in: query
+          description: Sort direction
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: asc
+        - name: include_metadata
+          in: query
+          description: Include additional metadata
+          schema:
+            type: boolean
+            default: false
+      responses:
+        '200':
+          description: Successful response with list of states
+          headers:
+            X-RateLimit-Limit:
+              description: Request limit per hour
+              schema:
+                type: integer
+            X-RateLimit-Remaining:
+              description: Remaining requests in current window
+              schema:
+                type: integer
+            X-RateLimit-Reset:
+              description: Unix timestamp when limit resets
+              schema:
+                type: integer
+            Cache-Control:
+              description: Caching directives
+              schema:
+                type: string
+                default: "public, max-age=3600"
+            ETag:
+              description: Entity tag for caching
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StateListResponse'
+              example:
+                data:
+                  - id: "CA"
+                    name: "California"
+                    region: "west"
+                    population: 39538223
+                    cost_index: 142.2
+                    median_income: 84907
+                    quality_of_life_score: 7.8
+                    political_leaning: "strong_democrat"
+                    cluster_id: "cluster_high_cost_coastal"
+                  - id: "TX"
+                    name: "Texas"
+                    region: "southwest"
+                    population: 29145505
+                    cost_index: 92.7
+                    median_income: 67444
+                    quality_of_life_score: 7.2
+                    political_leaning: "lean_republican"
+                    cluster_id: "cluster_affordable_growth"
+                pagination:
+                  limit: 20
+                  cursor: "eyJpZCI6IlRYIn0="
+                  has_more: true
+                  total_count: 50
+                meta:
+                  request_id: "req_123456789"
+                  timestamp: "2025-01-15T10:30:00Z"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/states/{id}:
+    get:
+      summary: Get detailed state information
+      description: |
+        Retrieve comprehensive data for a specific state including all indicators,
+        historical trends, and cluster membership.
+      operationId: getState
+      tags:
+        - States
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: State FIPS code or abbreviation (e.g., CA, TX)
+          schema:
+            type: string
+            pattern: '^[A-Z]{2}$'
+        - name: include_history
+          in: query
+          description: Include historical data
+          schema:
+            type: boolean
+            default: false
+        - name: years
+          in: query
+          description: Number of years of history (if include_history=true)
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 20
+            default: 5
+      responses:
+        '200':
+          description: Successful response with state details
+          headers:
+            X-RateLimit-Limit:
+              schema:
+                type: integer
+            X-RateLimit-Remaining:
+              schema:
+                type: integer
+            Cache-Control:
+              schema:
+                type: string
+                default: "public, max-age=1800"
+            ETag:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StateDetailResponse'
+              example:
+                data:
+                  id: "CA"
+                  name: "California"
+                  fips_code: "06"
+                  region: "west"
+                  division: "pacific"
+                  population: 39538223
+                  population_density: 253.7
+                  median_age: 36.5
+                  cost_index: 142.2
+                  cost_rank: 3
+                  median_income: 84907
+                  income_rank: 5
+                  unemployment_rate: 4.2
+                  quality_of_life_score: 7.8
+                  political_leaning: "strong_democrat"
+                  cluster:
+                    id: "cluster_high_cost_coastal"
+                    name: "High Cost Coastal States"
+                    description: "States with high cost of living and coastal access"
+                  indicators:
+                    housing:
+                      median_home_price: 774700
+                      median_rent: 2845
+                      price_to_income_ratio: 9.1
+                      affordability_index: 48.3
+                    taxes:
+                      state_tax_rate: 9.3
+                      property_tax_rate: 0.75
+                      sales_tax_rate: 7.25
+                      overall_tax_burden: 10.4
+                    healthcare:
+                      healthcare_index: 110.5
+                      uninsured_rate: 7.2
+                      physicians_per_100k: 285
+                    education:
+                      high_school_graduation_rate: 83.0
+                      bachelors_degree_rate: 35.2
+                      avg_test_scores: 1050
+                  history:
+                    - year: 2024
+                      cost_index: 142.2
+                      median_income: 84907
+                    - year: 2023
+                      cost_index: 140.8
+                      median_income: 81575
+                    - year: 2022
+                      cost_index: 138.5
+                      median_income: 78960
+                meta:
+                  request_id: "req_987654321"
+                  timestamp: "2025-01-15T10:30:00Z"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/states/compare:
+    get:
+      summary: Compare multiple states
+      description: |
+        Side-by-side comparison of multiple states across all indicators.
+        Returns normalized scores and percentile rankings for easy comparison.
+      operationId: compareStates
+      tags:
+        - States
+      parameters:
+        - name: states
+          in: query
+          required: true
+          description: Comma-separated list of state codes (2-10 states)
+          schema:
+            type: string
+            pattern: '^[A-Z]{2}(,[A-Z]{2}){1,9}$'
+        - name: indicators
+          in: query
+          description: Specific indicators to compare (comma-separated)
+          schema:
+            type: string
+            default: "all"
+        - name: normalize
+          in: query
+          description: Return normalized scores (0-100)
+          schema:
+            type: boolean
+            default: true
+      responses:
+        '200':
+          description: Successful comparison response
+          headers:
+            X-RateLimit-Limit:
+              schema:
+                type: integer
+            X-RateLimit-Remaining:
+              schema:
+                type: integer
+            Cache-Control:
+              schema:
+                type: string
+                default: "public, max-age=3600"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StateComparisonResponse'
+              example:
+                data:
+                  states:
+                    - id: "CA"
+                      name: "California"
+                      scores:
+                        cost_index: 
+                          value: 142.2
+                          percentile: 97
+                          normalized: 97
+                        median_income:
+                          value: 84907
+                          percentile: 85
+                          normalized: 85
+                        quality_of_life:
+                          value: 7.8
+                          percentile: 78
+                          normalized: 78
+                    - id: "TX"
+                      name: "Texas"
+                      scores:
+                        cost_index:
+                          value: 92.7
+                          percentile: 32
+                          normalized: 32
+                        median_income:
+                          value: 67444
+                          percentile: 45
+                          normalized: 45
+                        quality_of_life:
+                          value: 7.2
+                          percentile: 62
+                          normalized: 62
+                  summary:
+                    best_value: "TX"
+                    highest_income: "CA"
+                    best_quality_of_life: "CA"
+                    most_affordable: "TX"
+                meta:
+                  request_id: "req_compare_001"
+                  timestamp: "2025-01-15T10:30:00Z"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  # ============================================================================
+  # INDICATOR ENDPOINTS
+  # ============================================================================
+  /api/v1/indicators:
+    get:
+      summary: List all available indicators
+      description: |
+        Retrieve metadata for all available economic and demographic indicators
+        including descriptions, units, and update frequencies.
+      operationId: listIndicators
+      tags:
+        - Indicators
+      parameters:
+        - name: category
+          in: query
+          description: Filter by indicator category
+          schema:
+            type: string
+            enum: [cost, income, housing, taxes, healthcare, education, employment, quality_of_life]
+        - name: include_description
+          in: query
+          description: Include detailed descriptions
+          schema:
+            type: boolean
+            default: true
+      responses:
+        '200':
+          description: Successful response with indicator list
+          headers:
+            X-RateLimit-Limit:
+              schema:
+                type: integer
+            X-RateLimit-Remaining:
+              schema:
+                type: integer
+            Cache-Control:
+              schema:
+                type: string
+                default: "public, max-age=86400"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IndicatorListResponse'
+              example:
+                data:
+                  - id: "cost_index"
+                    name: "Cost of Living Index"
+                    category: "cost"
+                    description: "Overall cost of living relative to national average (100)"
+                    unit: "index"
+                    source: "C2ER"
+                    update_frequency: "quarterly"
+                    min_value: 84.5
+                    max_value: 185.0
+                    national_average: 100.0
+                  - id: "median_income"
+                    name: "Median Household Income"
+                    category: "income"
+                    description: "Median annual household income"
+                    unit: "USD"
+                    source: "Census Bureau"
+                    update_frequency: "annual"
+                    min_value: 45000
+                    max_value: 95000
+                    national_average: 70784
+                meta:
+                  request_id: "req_ind_001"
+                  timestamp: "2025-01-15T10:30:00Z"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/indicators/{type}/rank:
+    get:
+      summary: Get ranked list for specific indicator
+      description: |
+        Retrieve states ranked by a specific indicator. Supports filtering
+        and sorting for custom rankings.
+      operationId: getIndicatorRank
+      tags:
+        - Indicators
+      parameters:
+        - name: type
+          in: path
+          required: true
+          description: Indicator type/ID
+          schema:
+            type: string
+            enum: [cost_index, median_income, unemployment_rate, housing_affordability, quality_of_life, education_index, healthcare_index, tax_burden]
+        - name: limit
+          in: query
+          description: Number of results
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 10
+        - name: order
+          in: query
+          description: Sort order (asc=lowest first, desc=highest first)
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: desc
+        - name: region
+          in: query
+          description: Filter by region
+          schema:
+            type: string
+            enum: [northeast, southeast, midwest, southwest, west, pacific, mountain]
+        - name: include_percentile
+          in: query
+          description: Include percentile ranking
+          schema:
+            type: boolean
+            default: true
+      responses:
+        '200':
+          description: Successful ranked list response
+          headers:
+            X-RateLimit-Limit:
+              schema:
+                type: integer
+            X-RateLimit-Remaining:
+              schema:
+                type: integer
+            Cache-Control:
+              schema:
+                type: string
+                default: "public, max-age=3600"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IndicatorRankResponse'
+              example:
+                data:
+                  indicator:
+                    id: "cost_index"
+                    name: "Cost of Living Index"
+                    unit: "index"
+                    national_average: 100.0
+                  rankings:
+                    - rank: 1
+                      state_id: "HI"
+                      state_name: "Hawaii"
+                      value: 185.0
+                      percentile: 100
+                      change_1yr: 2.3
+                    - rank: 2
+                      state_id: "NY"
+                      state_name: "New York"
+                      value: 148.5
+                      percentile: 98
+                      change_1yr: 1.8
+                    - rank: 3
+                      state_id: "CA"
+                      state_name: "California"
+                      value: 142.2
+                      percentile: 97
+                      change_1yr: 1.4
+                meta:
+                  request_id: "req_rank_001"
+                  timestamp: "2025-01-15T10:30:00Z"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  # ============================================================================
+  # CLUSTER ENDPOINTS
+  # ============================================================================
+  /api/v1/clusters:
+    get:
+      summary: List all ML-generated clusters
+      description: |
+        Retrieve all clusters generated by the ML clustering algorithm.
+        Each cluster represents a group of similar states based on multiple indicators.
+      operationId: listClusters
+      tags:
+        - Clusters
+      parameters:
+        - name: include_stats
+          in: query
+          description: Include cluster statistics
+          schema:
+            type: boolean
+            default: true
+        - name: include_states
+          in: query
+          description: Include member states in response
+          schema:
+            type: boolean
+            default: false
+      responses:
+        '200':
+          description: Successful cluster list response
+          headers:
+            X-RateLimit-Limit:
+              schema:
+                type: integer
+            X-RateLimit-Remaining:
+              schema:
+                type: integer
+            Cache-Control:
+              schema:
+                type: string
+                default: "public, max-age=7200"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClusterListResponse'
+              example:
+                data:
+                  - id: "cluster_high_cost_coastal"
+                    name: "High Cost Coastal States"
+                    description: "States with high cost of living and coastal access"
+                    member_count: 5
+                    centroid:
+                      cost_index: 145.0
+                      median_income: 82000
+                      quality_of_life: 7.9
+                    characteristics:
+                      - "High cost of living"
+                      - "High median income"
+                      - "Coastal location"
+                      - "Strong job markets"
+                    states: ["CA", "NY", "MA", "WA", "NJ"]
+                  - id: "cluster_affordable_growth"
+                    name: "Affordable Growth States"
+                    description: "States with affordable living and strong economic growth"
+                    member_count: 8
+                    centroid:
+                      cost_index: 92.0
+                      median_income: 65000
+                      quality_of_life: 7.1
+                    characteristics:
+                      - "Affordable housing"
+                      - "Strong job growth"
+                      - "Business friendly"
+                      - "In-migration"
+                    states: ["TX", "FL", "TN", "NC", "AZ", "GA", "SC", "ID"]
+                meta:
+                  request_id: "req_cluster_001"
+                  timestamp: "2025-01-15T10:30:00Z"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /api/v1/clusters/{id}/similar:
+    get:
+      summary: Find similar states within a cluster
+      description: |
+        Given a state and cluster, find the most similar states based on
+        Euclidean distance in the feature space.
+      operationId: getSimilarStates
+      tags:
+        - Clusters
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Cluster ID
+          schema:
+            type: string
+            pattern: '^cluster_[a-z_]+$'
+        - name: state_id
+          in: query
+          required: true
+          description: Reference state ID
+          schema:
+            type: string
+            pattern: '^[A-Z]{2}$'
+        - name: limit
+          in: query
+          description: Number of similar states to return
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 20
+            default: 5
+        - name: include_distance
+          in: query
+          description: Include similarity distance metric
+          schema:
+            type: boolean
+            default: true
+      responses:
+        '200':
+          description: Successful similar states response
+          headers:
+            X-RateLimit-Limit:
+              schema:
+                type: integer
+            X-RateLimit-Remaining:
+              schema:
+                type: integer
+            Cache-Control:
+              schema:
+                type: string
+                default: "public, max-age=3600"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SimilarStatesResponse'
+              example:
+                data:
+                  reference_state:
+                    id: "CA"
+                    name: "California"
+                  cluster:
+                    id: "cluster_high_cost_coastal"
+                    name: "High Cost Coastal States"
+                  similar_states:
+                    - state_id: "NY"
+                      state_name: "New York"
+                      similarity_score: 0.92
+                      distance: 0.08
+                      common_factors:
+                        - "High cost of living"
+                        - "High median income"
+                        - "Urban centers"
+                    - state_id: "MA"
+                      state_name: "Massachusetts"
+                      similarity_score: 0.88
+                      distance: 0.12
+                      common_factors:
+                        - "High education levels"
+                        - "Strong tech sector"
+                        - "High cost of living"
+                    - state_id: "WA"
+                      state_name: "Washington"
+                      similarity_score: 0.85
+                      distance: 0.15
+                      common_factors:
+                        - "Tech hub"
+                        - "No state income tax"
+                        - "High cost of living"
+                meta:
+                  request_id: "req_similar_001"
+                  timestamp: "2025-01-15T10:30:00Z"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  # ============================================================================
+  # TIMELINE/TRENDS ENDPOINTS
+  # ============================================================================
+  /api/v1/timeline/trends:
+    get:
+      summary: Get time series trend data
+      description: |
+        Retrieve historical trend data for specified states and indicators
+        over a date range. Supports multiple indicators and aggregation.
+      operationId: getTrends
+      tags:
+        - Timeline
+      parameters:
+        - name: states
+          in: query
+          required: true
+          description: Comma-separated state codes
+          schema:
+            type: string
+            pattern: '^[A-Z]{2}(,[A-Z]{2}){0,9}$'
+        - name: indicators
+          in: query
+          required: true
+          description: Comma-separated indicator IDs
+          schema:
+            type: string
+        - name: start
+          in: query
+          required: true
+          description: Start year (YYYY)
+          schema:
+            type: integer
+            minimum: 2000
+            maximum: 2025
+        - name: end
+          in: query
+          required: true
+          description: End year (YYYY)
+          schema:
+            type: integer
+            minimum: 2000
+            maximum: 2025
+        - name: granularity
+          in: query
+          description: Data granularity
+          schema:
+            type: string
+            enum: [yearly, quarterly, monthly]
+            default: yearly
+        - name: aggregation
+          in: query
+          description: Aggregation method for multiple states
+          schema:
+            type: string
+            enum: [none, average, weighted_average]
+            default: none
+      responses:
+        '200':
+          description: Successful trends response
+          headers:
+            X-RateLimit-Limit:
+              schema:
+                type: integer
+            X-RateLimit-Remaining:
+              schema:
+                type: integer
+            Cache-Control:
+              schema:
+                type: string
+                default: "public, max-age=3600"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TrendsResponse'
+              example:
+                data:
+                  states:
+                    - id: "CA"
+                      name: "California"
+                  indicators:
+                    - id: "cost_index"
+                      name: "Cost of Living Index"
+                  time_range:
+                    start: 2020
+                    end: 2024
+                    granularity: yearly
+                  series:
+                    - state_id: "CA"
+                      indicator_id: "cost_index"
+                      data_points:
+                        - period: "2020"
+                          value: 131.4
+                          change_pct: null
+                        - period: "2021"
+                          value: 135.8
+                          change_pct: 3.35
+                        - period: "2022"
+                          value: 138.5
+                          change_pct: 1.99
+                        - period: "2023"
+                          value: 140.8
+                          change_pct: 1.66
+                        - period: "2024"
+                          value: 142.2
+                          change_pct: 0.99
+                  summary:
+                    overall_change_pct: 8.22
+                    cagr: 1.99
+                    volatility: 0.85
+                    trend: "increasing"
+                meta:
+                  request_id: "req_trend_001"
+                  timestamp: "2025-01-15T10:30:00Z"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  # ============================================================================
+  # HEALTH CHECK
+  # ============================================================================
+  /health:
+    get:
+      summary: Health check endpoint
+      description: Check API health and service status
+      operationId: healthCheck
+      tags:
+        - System
+      security: []
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [healthy, degraded, unhealthy]
+                  version:
+                    type: string
+                  timestamp:
+                    type: string
+                    format: date-time
+                  services:
+                    type: object
+                    properties:
+                      database:
+                        type: string
+                        enum: [up, down]
+                      cache:
+                        type: string
+                        enum: [up, down]
+                      ml_service:
+                        type: string
+                        enum: [up, down]
+
+components:
+  # ============================================================================
+  # SECURITY SCHEMES
+  # ============================================================================
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: API key for authentication
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT token for authentication
+
+  # ============================================================================
+  # SCHEMAS
+  # ============================================================================
+  schemas:
+    # -------------------------------------------------------------------------
+    # Base Types
+    # -------------------------------------------------------------------------
+    StateBasic:
+      type: object
+      required:
+        - id
+        - name
+        - region
+        - population
+      properties:
+        id:
+          type: string
+          description: State FIPS code or abbreviation
+          example: "CA"
+        name:
+          type: string
+          description: Full state name
+          example: "California"
+        region:
+          type: string
+          enum: [northeast, southeast, midwest, southwest, west, pacific, mountain]
+          example: "west"
+        population:
+          type: integer
+          description: State population
+          example: 39538223
+        cost_index:
+          type: number
+          format: float
+          description: Cost of living index
+          example: 142.2
+        median_income:
+          type: integer
+          description: Median household income
+          example: 84907
+        quality_of_life_score:
+          type: number
+          format: float
+          description: Quality of life score (0-10)
+          example: 7.8
+        political_leaning:
+          type: string
+          enum: [strong_democrat, lean_democrat, swing, lean_republican, strong_republican]
+          example: "strong_democrat"
+        cluster_id:
+          type: string
+          description: ML cluster membership
+          example: "cluster_high_cost_coastal"
+
+    StateDetail:
+      allOf:
+        - $ref: '#/components/schemas/StateBasic'
+        - type: object
+          properties:
+            fips_code:
+              type: string
+              description: Two-digit FIPS code
+              example: "06"
+            division:
+              type: string
+              example: "pacific"
+            population_density:
+              type: number
+              format: float
+              example: 253.7
+            median_age:
+              type: number
+              format: float
+              example: 36.5
+            cost_rank:
+              type: integer
+              description: National ranking by cost
+              example: 3
+            income_rank:
+              type: integer
+              description: National ranking by income
+              example: 5
+            unemployment_rate:
+              type: number
+              format: float
+              example: 4.2
+            cluster:
+              type: object
+              properties:
+                id:
+                  type: string
+                name:
+                  type: string
+                description:
+                  type: string
+            indicators:
+              $ref: '#/components/schemas/StateIndicators'
+            history:
+              type: array
+              items:
+                $ref: '#/components/schemas/HistoricalDataPoint'
+
+    StateIndicators:
+      type: object
+      properties:
+        housing:
+          type: object
+          properties:
+            median_home_price:
+              type: integer
+            median_rent:
+              type: integer
+            price_to_income_ratio:
+              type: number
+              format: float
+            affordability_index:
+              type: number
+              format: float
+        taxes:
+          type: object
+          properties:
+            state_tax_rate:
+              type: number
+              format: float
+            property_tax_rate:
+              type: number
+              format: float
+            sales_tax_rate:
+              type: number
+              format: float
+            overall_tax_burden:
+              type: number
+              format: float
+        healthcare:
+          type: object
+          properties:
+            healthcare_index:
+              type: number
+              format: float
+            uninsured_rate:
+              type: number
+              format: float
+            physicians_per_100k:
+              type: integer
+        education:
+          type: object
+          properties:
+            high_school_graduation_rate:
+              type: number
+              format: float
+            bachelors_degree_rate:
+              type: number
+              format: float
+            avg_test_scores:
+              type: integer
+
+    HistoricalDataPoint:
+      type: object
+      properties:
+        year:
+          type: integer
+        cost_index:
+          type: number
+          format: float
+        median_income:
+          type: integer
+
+    Indicator:
+      type: object
+      required:
+        - id
+        - name
+        - category
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        category:
+          type: string
+          enum: [cost, income, housing, taxes, healthcare, education, employment, quality_of_life]
+        description:
+          type: string
+        unit:
+          type: string
+        source:
+          type: string
+        update_frequency:
+          type: string
+          enum: [daily, weekly, monthly, quarterly, annual]
+        min_value:
+          type: number
+          format: float
+        max_value:
+          type: number
+          format: float
+        national_average:
+          type: number
+          format: float
+
+    Cluster:
+      type: object
+      required:
+        - id
+        - name
+        - member_count
+      properties:
+        id:
+          type: string
+          pattern: '^cluster_[a-z_]+$'
+        name:
+          type: string
+        description:
+          type: string
+        member_count:
+          type: integer
+        centroid:
+          type: object
+          additionalProperties:
+            type: number
+            format: float
+        characteristics:
+          type: array
+          items:
+            type: string
+        states:
+          type: array
+          items:
+            type: string
+            pattern: '^[A-Z]{2}$'
+
+    SimilarState:
+      type: object
+      properties:
+        state_id:
+          type: string
+        state_name:
+          type: string
+        similarity_score:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 1
+        distance:
+          type: number
+          format: float
+        common_factors:
+          type: array
+          items:
+            type: string
+
+    TrendDataPoint:
+      type: object
+      properties:
+        period:
+          type: string
+        value:
+          type: number
+          format: float
+        change_pct:
+          type: number
+          format: float
+          nullable: true
+
+    # -------------------------------------------------------------------------
+    # Response Wrappers
+    # -------------------------------------------------------------------------
+    PaginationInfo:
+      type: object
+      properties:
+        limit:
+          type: integer
+        cursor:
+          type: string
+          nullable: true
+        has_more:
+          type: boolean
+        total_count:
+          type: integer
+          nullable: true
+
+    ResponseMeta:
+      type: object
+      required:
+        - request_id
+        - timestamp
+      properties:
+        request_id:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+        api_version:
+          type: string
+          default: "1.0.0"
+
+    StateListResponse:
+      type: object
+      required:
+        - data
+        - meta
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/StateBasic'
+        pagination:
+          $ref: '#/components/schemas/PaginationInfo'
+        meta:
+          $ref: '#/components/schemas/ResponseMeta'
+
+    StateDetailResponse:
+      type: object
+      required:
+        - data
+        - meta
+      properties:
+        data:
+          $ref: '#/components/schemas/StateDetail'
+        meta:
+          $ref: '#/components/schemas/ResponseMeta'
+
+    StateComparisonResponse:
+      type: object
+      required:
+        - data
+        - meta
+      properties:
+        data:
+          type: object
+          properties:
+            states:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  name:
+                    type: string
+                  scores:
+                    type: object
+                    additionalProperties:
+                      type: object
+                      properties:
+                        value:
+                          type: number
+                        percentile:
+                          type: integer
+                        normalized:
+                          type: integer
+            summary:
+              type: object
+              additionalProperties:
+                type: string
+        meta:
+          $ref: '#/components/schemas/ResponseMeta'
+
+    IndicatorListResponse:
+      type: object
+      required:
+        - data
+        - meta
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Indicator'
+        meta:
+          $ref: '#/components/schemas/ResponseMeta'
+
+    IndicatorRankResponse:
+      type: object
+      required:
+        - data
+        - meta
+      properties:
+        data:
+          type: object
+          properties:
+            indicator:
+              type: object
+              properties:
+                id:
+                  type: string
+                name:
+                  type: string
+                unit:
+                  type: string
+                national_average:
+                  type: number
+            rankings:
+              type: array
+              items:
+                type: object
+                properties:
+                  rank:
+                    type: integer
+                  state_id:
+                    type: string
+                  state_name:
+                    type: string
+                  value:
+                    type: number
+                  percentile:
+                    type: integer
+                  change_1yr:
+                    type: number
+        meta:
+          $ref: '#/components/schemas/ResponseMeta'
+
+    ClusterListResponse:
+      type: object
+      required:
+        - data
+        - meta
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Cluster'
+        meta:
+          $ref: '#/components/schemas/ResponseMeta'
+
+    SimilarStatesResponse:
+      type: object
+      required:
+        - data
+        - meta
+      properties:
+        data:
+          type: object
+          properties:
+            reference_state:
+              type: object
+              properties:
+                id:
+                  type: string
+                name:
+                  type: string
+            cluster:
+              type: object
+              properties:
+                id:
+                  type: string
+                name:
+                  type: string
+            similar_states:
+              type: array
+              items:
+                $ref: '#/components/schemas/SimilarState'
+        meta:
+          $ref: '#/components/schemas/ResponseMeta'
+
+    TrendsResponse:
+      type: object
+      required:
+        - data
+        - meta
+      properties:
+        data:
+          type: object
+          properties:
+            states:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  name:
+                    type: string
+            indicators:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  name:
+                    type: string
+            time_range:
+              type: object
+              properties:
+                start:
+                  type: integer
+                end:
+                  type: integer
+                granularity:
+                  type: string
+            series:
+              type: array
+              items:
+                type: object
+                properties:
+                  state_id:
+                    type: string
+                  indicator_id:
+                    type: string
+                  data_points:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TrendDataPoint'
+            summary:
+              type: object
+              properties:
+                overall_change_pct:
+                  type: number
+                cagr:
+                  type: number
+                volatility:
+                  type: number
+                trend:
+                  type: string
+                  enum: [increasing, decreasing, stable, volatile]
+        meta:
+          $ref: '#/components/schemas/ResponseMeta'
+
+    Error:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: object
+          required:
+            - code
+            - message
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+            details:
+              type: array
+              items:
+                type: object
+                properties:
+                  field:
+                    type: string
+                  message:
+                    type: string
+        meta:
+          $ref: '#/components/schemas/ResponseMeta'
+
+  # ============================================================================
+  # RESPONSES
+  # ============================================================================
+  responses:
+    BadRequest:
+      description: Bad request - invalid parameters
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error:
+              code: "INVALID_PARAMETER"
+              message: "Invalid request parameters"
+              details:
+                - field: "states"
+                  message: "Maximum 10 states allowed for comparison"
+            meta:
+              request_id: "req_err_001"
+              timestamp: "2025-01-15T10:30:00Z"
+
+    Unauthorized:
+      description: Unauthorized - invalid or missing API key
+      headers:
+        WWW-Authenticate:
+          schema:
+            type: string
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error:
+              code: "UNAUTHORIZED"
+              message: "Invalid or missing API key"
+            meta:
+              request_id: "req_err_002"
+              timestamp: "2025-01-15T10:30:00Z"
+
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error:
+              code: "NOT_FOUND"
+              message: "State with id 'XX' not found"
+            meta:
+              request_id: "req_err_003"
+              timestamp: "2025-01-15T10:30:00Z"
+
+    RateLimitExceeded:
+      description: Rate limit exceeded
+      headers:
+        X-RateLimit-Limit:
+          schema:
+            type: integer
+        X-RateLimit-Remaining:
+          schema:
+            type: integer
+            default: 0
+        X-RateLimit-Reset:
+          schema:
+            type: integer
+        Retry-After:
+          schema:
+            type: integer
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error:
+              code: "RATE_LIMIT_EXCEEDED"
+              message: "API rate limit exceeded. Please retry after 3600 seconds."
+            meta:
+              request_id: "req_err_004"
+              timestamp: "2025-01-15T10:30:00Z"
+
+    InternalError:
+      description: Internal server error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error:
+              code: "INTERNAL_ERROR"
+              message: "An unexpected error occurred. Please try again later."
+            meta:
+              request_id: "req_err_005"
+              timestamp: "2025-01-15T10:30:00Z"
+
+# ============================================================================
+# TAGS
+# ============================================================================
+tags:
+  - name: States
+    description: State information and comparisons
+  - name: Indicators
+    description: Economic and demographic indicators
+  - name: Clusters
+    description: ML-generated state clusters
+  - name: Timeline
+    description: Historical trends and time series
+  - name: System
+    description: System health and status

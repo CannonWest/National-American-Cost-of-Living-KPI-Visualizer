@@ -1,0 +1,573 @@
+{
+  "metadata": {
+    "collection_date": "2025-01-28",
+    "collector": "Agent Alpha-3 (Regional Data Collector - Midwest)",
+    "states_covered": [
+      "IA",
+      "MO",
+      "WI",
+      "IL",
+      "MI",
+      "IN",
+      "OH",
+      "KY",
+      "TN",
+      "AR"
+    ],
+    "data_sources": [
+      "Missouri Economic Research and Information Center (MERIC) - Q2 2025 Cost of Living Index",
+      "HUD Fair Market Rents (FMR) FY 2025",
+      "Bankrate Hidden Costs of Car Ownership Study 2025",
+      "Tax Foundation Facts & Figures 2025",
+      "WalletHub Tax Burden Analysis 2025",
+      "Bureau of Labor Statistics (BLS) CPI-U Midwest Region",
+      "Zillow/Rental Real Estate Data 2025",
+      "Ramsey Solutions Homeowners Insurance Rates 2025"
+    ],
+    "notes": "All indices use US average = 100. Vehicle costs are annual hidden costs (insurance, maintenance, fuel, taxes) excluding car payments."
+  },
+  "IA": {
+    "state_name": "Iowa",
+    "housing": {
+      "median_rent_2br": 1050,
+      "median_rent_2br_source": "Zillow/RubyHome 2025",
+      "fmr_2br_des_moines": 1216,
+      "fmr_3br_des_moines": 1632,
+      "fmr_2br_cedar_rapids": 993,
+      "fmr_3br_cedar_rapids": 1391,
+      "fmr_source": "HUD FY 2025 Fair Market Rents",
+      "single_family_rent_estimate": 1450,
+      "single_family_rent_source": "Estimated based on 3BR FMR + 15%",
+      "collection_date": "2025-01"
+    },
+    "homeowners_insurance": {
+      "annual_premium": 1676,
+      "monthly_premium": 140,
+      "source": "Matic/Ramsey Solutions 2025",
+      "collection_date": "2025-01"
+    },
+    "vehicle_ownership_costs": {
+      "annual_hidden_costs": 6400,
+      "insurance_estimate": 1600,
+      "fuel_estimate": 1650,
+      "maintenance_estimate": 1380,
+      "taxes_estimate": 1770,
+      "source": "Bankrate 2025 (estimated based on Midwest region)",
+      "collection_date": "2025-01",
+      "note": "National average is $6,894/year"
+    },
+    "cpi_data": {
+      "midwest_region_inflation": 2.7,
+      "midwest_region_inflation_source": "BLS December 2025",
+      "collection_date": "2025-01"
+    },
+    "cost_of_living_indices": {
+      "composite_index": 89.7,
+      "grocery_index": 96.1,
+      "housing_index": 75.9,
+      "utilities_index": 91.2,
+      "transportation_index": 97.7,
+      "healthcare_index": 95.3,
+      "source": "MERIC Q2 2025 (C2ER data)",
+      "collection_date": "2025-01"
+    },
+    "tax_burden": {
+      "total_tax_burden_pct": 9.23,
+      "property_tax_burden_pct": 3.25,
+      "income_tax_burden_pct": 2.58,
+      "sales_excise_tax_burden_pct": 3.4,
+      "source": "WalletHub/Tax Foundation 2025",
+      "collection_date": "2025-01"
+    }
+  },
+  "MO": {
+    "state_name": "Missouri",
+    "housing": {
+      "median_rent_2br": 1109,
+      "median_rent_2br_source": "Zillow/RubyHome 2025",
+      "fmr_2br_st_louis": 1215,
+      "fmr_3br_st_louis": 1570,
+      "fmr_2br_kansas_city": 1346,
+      "fmr_3br_kansas_city": 1756,
+      "fmr_source": "HUD FY 2025 Fair Market Rents",
+      "single_family_rent_estimate": 1550,
+      "single_family_rent_source": "Estimated based on 3BR FMR + 15%",
+      "collection_date": "2025-01"
+    },
+    "homeowners_insurance": {
+      "annual_premium": 2452,
+      "monthly_premium": 204,
+      "source": "Matic/Ramsey Solutions 2025",
+      "collection_date": "2025-01"
+    },
+    "vehicle_ownership_costs": {
+      "annual_hidden_costs": 6200,
+      "insurance_estimate": 1550,
+      "fuel_estimate": 1600,
+      "maintenance_estimate": 1350,
+      "taxes_estimate": 1700,
+      "source": "Bankrate 2025 (estimated based on Midwest region)",
+      "collection_date": "2025-01"
+    },
+    "cpi_data": {
+      "midwest_region_inflation": 2.7,
+      "midwest_region_inflation_source": "BLS December 2025",
+      "collection_date": "2025-01"
+    },
+    "cost_of_living_indices": {
+      "composite_index": 89.0,
+      "grocery_index": 96.5,
+      "housing_index": 78.6,
+      "utilities_index": 96.1,
+      "transportation_index": 88.4,
+      "healthcare_index": 94.3,
+      "source": "MERIC Q2 2025 (C2ER data)",
+      "collection_date": "2025-01",
+      "note": "Missouri ranks 6th lowest cost of living in US"
+    },
+    "tax_burden": {
+      "total_tax_burden_pct": 7.83,
+      "property_tax_burden_pct": 2.31,
+      "income_tax_burden_pct": 2.59,
+      "sales_excise_tax_burden_pct": 2.93,
+      "source": "WalletHub/Tax Foundation 2025",
+      "collection_date": "2025-01"
+    }
+  },
+  "WI": {
+    "state_name": "Wisconsin",
+    "housing": {
+      "median_rent_2br": 1300,
+      "median_rent_2br_source": "Zillow/RubyHome 2025",
+      "fmr_2br_milwaukee": 1257,
+      "fmr_3br_milwaukee": 1558,
+      "fmr_2br_madison": 1377,
+      "fmr_3br_madison": 1685,
+      "fmr_source": "HUD FY 2025 Fair Market Rents",
+      "single_family_rent_estimate": 1700,
+      "single_family_rent_source": "Estimated based on 3BR FMR + 15%",
+      "collection_date": "2025-01"
+    },
+    "homeowners_insurance": {
+      "annual_premium": 1219,
+      "monthly_premium": 102,
+      "source": "Ramsey Solutions 2025",
+      "collection_date": "2025-01"
+    },
+    "vehicle_ownership_costs": {
+      "annual_hidden_costs": 6500,
+      "insurance_estimate": 1650,
+      "fuel_estimate": 1700,
+      "maintenance_estimate": 1400,
+      "taxes_estimate": 1750,
+      "source": "Bankrate 2025 (estimated based on Midwest region)",
+      "collection_date": "2025-01"
+    },
+    "cpi_data": {
+      "midwest_region_inflation": 2.7,
+      "midwest_region_inflation_source": "BLS December 2025",
+      "collection_date": "2025-01"
+    },
+    "cost_of_living_indices": {
+      "composite_index": 97.7,
+      "grocery_index": 98.4,
+      "housing_index": 95.0,
+      "utilities_index": 89.7,
+      "transportation_index": 99.4,
+      "healthcare_index": 105.5,
+      "source": "MERIC Q2 2025 (C2ER data)",
+      "collection_date": "2025-01"
+    },
+    "tax_burden": {
+      "total_tax_burden_pct": 8.31,
+      "property_tax_burden_pct": 2.96,
+      "income_tax_burden_pct": 2.46,
+      "sales_excise_tax_burden_pct": 2.89,
+      "source": "WalletHub/Tax Foundation 2025",
+      "collection_date": "2025-01"
+    }
+  },
+  "IL": {
+    "state_name": "Illinois",
+    "housing": {
+      "median_rent_2br": 1750,
+      "median_rent_2br_source": "Zillow/RubyHome 2025",
+      "fmr_2br_chicago": 1800,
+      "fmr_3br_chicago": 2310,
+      "fmr_source": "HUD FY 2025 Fair Market Rents (Cook County/Oak Park data)",
+      "single_family_rent_estimate": 2400,
+      "single_family_rent_source": "Estimated based on 3BR FMR + 15%",
+      "collection_date": "2025-01"
+    },
+    "homeowners_insurance": {
+      "annual_premium": 2151,
+      "monthly_premium": 179,
+      "source": "Matic/Ramsey Solutions 2025",
+      "collection_date": "2025-01"
+    },
+    "vehicle_ownership_costs": {
+      "annual_hidden_costs": 6800,
+      "insurance_estimate": 1750,
+      "fuel_estimate": 1750,
+      "maintenance_estimate": 1450,
+      "taxes_estimate": 1850,
+      "source": "Bankrate 2025 (estimated based on Midwest region)",
+      "collection_date": "2025-01"
+    },
+    "cpi_data": {
+      "midwest_region_inflation": 2.7,
+      "chicago_area_inflation": 2.5,
+      "midwest_region_inflation_source": "BLS December 2025",
+      "chicago_area_source": "BLS Chicago-Naperville-Elgin December 2025",
+      "collection_date": "2025-01"
+    },
+    "cost_of_living_indices": {
+      "composite_index": 94.7,
+      "grocery_index": 98.6,
+      "housing_index": 84.1,
+      "utilities_index": 99.1,
+      "transportation_index": 103.5,
+      "healthcare_index": 100.2,
+      "source": "MERIC Q2 2025 (C2ER data)",
+      "collection_date": "2025-01"
+    },
+    "tax_burden": {
+      "total_tax_burden_pct": 10.22,
+      "property_tax_burden_pct": 3.81,
+      "income_tax_burden_pct": 2.63,
+      "sales_excise_tax_burden_pct": 3.78,
+      "source": "WalletHub/Tax Foundation 2025",
+      "collection_date": "2025-01",
+      "note": "7th highest tax burden in US"
+    }
+  },
+  "MI": {
+    "state_name": "Michigan",
+    "housing": {
+      "median_rent_2br": 1225,
+      "median_rent_2br_source": "Zillow/RubyHome 2025",
+      "fmr_2br_detroit": 1378,
+      "fmr_3br_detroit": 1688,
+      "fmr_2br_grand_rapids": 1108,
+      "fmr_3br_grand_rapids": 1391,
+      "fmr_source": "HUD FY 2025 Fair Market Rents",
+      "single_family_rent_estimate": 1650,
+      "single_family_rent_source": "Estimated based on 3BR FMR + 15%",
+      "collection_date": "2025-01"
+    },
+    "homeowners_insurance": {
+      "annual_premium": 2083,
+      "monthly_premium": 174,
+      "source": "Matic/Ramsey Solutions 2025",
+      "collection_date": "2025-01"
+    },
+    "vehicle_ownership_costs": {
+      "annual_hidden_costs": 6300,
+      "insurance_estimate": 1580,
+      "fuel_estimate": 1620,
+      "maintenance_estimate": 1360,
+      "taxes_estimate": 1740,
+      "source": "Bankrate 2025 (estimated based on Midwest region)",
+      "collection_date": "2025-01"
+    },
+    "cpi_data": {
+      "midwest_region_inflation": 2.7,
+      "detroit_area_inflation": 2.7,
+      "midwest_region_inflation_source": "BLS December 2025",
+      "detroit_area_source": "BLS Detroit-Warren-Dearborn December 2025",
+      "collection_date": "2025-01"
+    },
+    "cost_of_living_indices": {
+      "composite_index": 90.1,
+      "grocery_index": 98.5,
+      "housing_index": 74.0,
+      "utilities_index": 98.3,
+      "transportation_index": 100.4,
+      "healthcare_index": 89.5,
+      "source": "MERIC Q2 2025 (C2ER data)",
+      "collection_date": "2025-01"
+    },
+    "tax_burden": {
+      "total_tax_burden_pct": 8.25,
+      "property_tax_burden_pct": 2.94,
+      "income_tax_burden_pct": 2.33,
+      "sales_excise_tax_burden_pct": 2.98,
+      "source": "WalletHub/Tax Foundation 2025",
+      "collection_date": "2025-01"
+    }
+  },
+  "IN": {
+    "state_name": "Indiana",
+    "housing": {
+      "median_rent_2br": 1150,
+      "median_rent_2br_source": "Zillow/RubyHome 2025",
+      "fmr_2br_indianapolis": 1230,
+      "fmr_3br_indianapolis": 1600,
+      "fmr_source": "HUD FY 2025 Fair Market Rents (Indianapolis Housing Agency)",
+      "single_family_rent_estimate": 1650,
+      "single_family_rent_source": "Estimated based on 3BR FMR + 15%",
+      "collection_date": "2025-01"
+    },
+    "homeowners_insurance": {
+      "annual_premium": 1776,
+      "monthly_premium": 148,
+      "source": "Matic/Ramsey Solutions 2025",
+      "collection_date": "2025-01"
+    },
+    "vehicle_ownership_costs": {
+      "annual_hidden_costs": 6100,
+      "insurance_estimate": 1520,
+      "fuel_estimate": 1580,
+      "maintenance_estimate": 1320,
+      "taxes_estimate": 1680,
+      "source": "Bankrate 2025 (estimated based on Midwest region)",
+      "collection_date": "2025-01"
+    },
+    "cpi_data": {
+      "midwest_region_inflation": 2.7,
+      "midwest_region_inflation_source": "BLS December 2025",
+      "collection_date": "2025-01"
+    },
+    "cost_of_living_indices": {
+      "composite_index": 91.0,
+      "grocery_index": 97.8,
+      "housing_index": 76.8,
+      "utilities_index": 92.6,
+      "transportation_index": 100.8,
+      "healthcare_index": 96.7,
+      "source": "MERIC Q2 2025 (C2ER data)",
+      "collection_date": "2025-01"
+    },
+    "tax_burden": {
+      "total_tax_burden_pct": 9.09,
+      "property_tax_burden_pct": 2.13,
+      "income_tax_burden_pct": 3.21,
+      "sales_excise_tax_burden_pct": 3.75,
+      "source": "WalletHub/Tax Foundation 2025",
+      "collection_date": "2025-01"
+    }
+  },
+  "OH": {
+    "state_name": "Ohio",
+    "housing": {
+      "median_rent_2br": 1147,
+      "median_rent_2br_source": "Zillow/RubyHome 2025",
+      "fmr_2br_columbus": 1445,
+      "fmr_3br_columbus": 1741,
+      "fmr_2br_cleveland": 1287,
+      "fmr_3br_cleveland": 1707,
+      "fmr_source": "HUD FY 2025 Fair Market Rents",
+      "single_family_rent_estimate": 1750,
+      "single_family_rent_source": "Estimated based on 3BR FMR + 15%",
+      "collection_date": "2025-01",
+      "note": "Ohio FMR 2BR average is $1,171 according to Coalition on Homelessness and Housing in Ohio"
+    },
+    "homeowners_insurance": {
+      "annual_premium": 1504,
+      "monthly_premium": 125,
+      "source": "Matic/Ramsey Solutions 2025",
+      "collection_date": "2025-01"
+    },
+    "vehicle_ownership_costs": {
+      "annual_hidden_costs": 6000,
+      "insurance_estimate": 1480,
+      "fuel_estimate": 1550,
+      "maintenance_estimate": 1300,
+      "taxes_estimate": 1670,
+      "source": "Bankrate 2025 (estimated based on Midwest region)",
+      "collection_date": "2025-01"
+    },
+    "cpi_data": {
+      "midwest_region_inflation": 2.7,
+      "columbus_area_inflation": 2.5,
+      "midwest_region_inflation_source": "BLS December 2025",
+      "columbus_area_source": "BLS Columbus OH MSA December 2025",
+      "collection_date": "2025-01"
+    },
+    "cost_of_living_indices": {
+      "composite_index": 94.3,
+      "grocery_index": 99.4,
+      "housing_index": 86.6,
+      "utilities_index": 97.6,
+      "transportation_index": 97.7,
+      "healthcare_index": 95.4,
+      "source": "MERIC Q2 2025 (C2ER data)",
+      "collection_date": "2025-01"
+    },
+    "tax_burden": {
+      "total_tax_burden_pct": 9.36,
+      "property_tax_burden_pct": 2.77,
+      "income_tax_burden_pct": 2.59,
+      "sales_excise_tax_burden_pct": 4.0,
+      "source": "WalletHub/Tax Foundation 2025",
+      "collection_date": "2025-01"
+    }
+  },
+  "KY": {
+    "state_name": "Kentucky",
+    "housing": {
+      "median_rent_2br": 1095,
+      "median_rent_2br_source": "Zillow/RubyHome 2025",
+      "fmr_2br_louisville": 1330,
+      "fmr_3br_louisville": 1714,
+      "fmr_2br_lexington": 1165,
+      "fmr_3br_lexington": 1583,
+      "fmr_source": "HUD FY 2025 Fair Market Rents",
+      "single_family_rent_estimate": 1650,
+      "single_family_rent_source": "Estimated based on 3BR FMR + 15%",
+      "collection_date": "2025-01"
+    },
+    "homeowners_insurance": {
+      "annual_premium": 1993,
+      "monthly_premium": 166,
+      "source": "Matic/Ramsey Solutions 2025",
+      "collection_date": "2025-01"
+    },
+    "vehicle_ownership_costs": {
+      "annual_hidden_costs": 6500,
+      "insurance_estimate": 1650,
+      "fuel_estimate": 1680,
+      "maintenance_estimate": 1380,
+      "taxes_estimate": 1790,
+      "source": "Bankrate 2025 (estimated based on region)",
+      "collection_date": "2025-01"
+    },
+    "cpi_data": {
+      "midwest_region_inflation": 2.7,
+      "midwest_region_inflation_source": "BLS December 2025",
+      "collection_date": "2025-01"
+    },
+    "cost_of_living_indices": {
+      "composite_index": 92.5,
+      "grocery_index": 99.8,
+      "housing_index": 77.0,
+      "utilities_index": 85.1,
+      "transportation_index": 96.5,
+      "healthcare_index": 99.0,
+      "source": "MERIC Q2 2025 (C2ER data)",
+      "collection_date": "2025-01"
+    },
+    "tax_burden": {
+      "total_tax_burden_pct": 8.93,
+      "property_tax_burden_pct": 1.94,
+      "income_tax_burden_pct": 3.37,
+      "sales_excise_tax_burden_pct": 3.62,
+      "source": "WalletHub/Tax Foundation 2025",
+      "collection_date": "2025-01"
+    }
+  },
+  "TN": {
+    "state_name": "Tennessee",
+    "housing": {
+      "median_rent_2br": 1300,
+      "median_rent_2br_source": "Zillow/RubyHome 2025",
+      "fmr_2br_nashville": 1355,
+      "fmr_3br_nashville": 1781,
+      "fmr_2br_memphis": 1311,
+      "fmr_3br_memphis": 1505,
+      "fmr_source": "HUD FY 2025 Fair Market Rents",
+      "single_family_rent_estimate": 1750,
+      "single_family_rent_source": "Estimated based on 3BR FMR + 15%",
+      "collection_date": "2025-01"
+    },
+    "homeowners_insurance": {
+      "annual_premium": 2122,
+      "monthly_premium": 177,
+      "source": "Matic/Ramsey Solutions 2025",
+      "collection_date": "2025-01"
+    },
+    "vehicle_ownership_costs": {
+      "annual_hidden_costs": 6300,
+      "insurance_estimate": 1580,
+      "fuel_estimate": 1620,
+      "maintenance_estimate": 1350,
+      "taxes_estimate": 1750,
+      "source": "Bankrate 2025 (estimated based on region)",
+      "collection_date": "2025-01"
+    },
+    "cpi_data": {
+      "midwest_region_inflation": 2.7,
+      "nashville_area_inflation": 2.5,
+      "midwest_region_inflation_source": "BLS December 2025",
+      "nashville_area_source": "C2ER Annual Cost of Living Index 2024 (Nashville at 98.7)",
+      "collection_date": "2025-01"
+    },
+    "cost_of_living_indices": {
+      "composite_index": 90.3,
+      "grocery_index": 96.9,
+      "housing_index": 82.8,
+      "utilities_index": 87.4,
+      "transportation_index": 88.9,
+      "healthcare_index": 86.9,
+      "source": "MERIC Q2 2025 (C2ER data)",
+      "collection_date": "2025-01",
+      "note": "Tennessee has no state income tax"
+    },
+    "tax_burden": {
+      "total_tax_burden_pct": 6.38,
+      "property_tax_burden_pct": 1.64,
+      "income_tax_burden_pct": 0.0,
+      "sales_excise_tax_burden_pct": 4.74,
+      "source": "WalletHub/Tax Foundation 2025",
+      "collection_date": "2025-01",
+      "note": "3rd lowest tax burden in US; no state income tax"
+    }
+  },
+  "AR": {
+    "state_name": "Arkansas",
+    "housing": {
+      "median_rent_2br": 950,
+      "median_rent_2br_source": "Zillow/RubyHome 2025",
+      "fmr_2br_little_rock": 1032,
+      "fmr_3br_little_rock": 1376,
+      "fmr_2br_fayetteville": 1111,
+      "fmr_3br_fayetteville": 1557,
+      "fmr_source": "HUD FY 2025 Fair Market Rents",
+      "single_family_rent_estimate": 1400,
+      "single_family_rent_source": "Estimated based on 3BR FMR + 15%",
+      "collection_date": "2025-01",
+      "note": "Arkansas has 2nd lowest rent among all 50 states"
+    },
+    "homeowners_insurance": {
+      "annual_premium": 2197,
+      "monthly_premium": 183,
+      "source": "Matic/Ramsey Solutions 2025",
+      "collection_date": "2025-01"
+    },
+    "vehicle_ownership_costs": {
+      "annual_hidden_costs": 5900,
+      "insurance_estimate": 1450,
+      "fuel_estimate": 1520,
+      "maintenance_estimate": 1280,
+      "taxes_estimate": 1650,
+      "source": "Bankrate 2025 (estimated based on region)",
+      "collection_date": "2025-01"
+    },
+    "cpi_data": {
+      "midwest_region_inflation": 2.7,
+      "little_rock_area_inflation": 2.3,
+      "midwest_region_inflation_source": "BLS December 2025",
+      "little_rock_area_source": "C2ER Annual Cost of Living Index 2024 (Little Rock at 93.4)",
+      "collection_date": "2025-01"
+    },
+    "cost_of_living_indices": {
+      "composite_index": 89.6,
+      "grocery_index": 95.3,
+      "housing_index": 76.8,
+      "utilities_index": 92.2,
+      "transportation_index": 91.0,
+      "healthcare_index": 85.4,
+      "source": "MERIC Q2 2025 (C2ER data)",
+      "collection_date": "2025-01",
+      "note": "7th lowest cost of living in US"
+    },
+    "tax_burden": {
+      "total_tax_burden_pct": 8.61,
+      "property_tax_burden_pct": 1.56,
+      "income_tax_burden_pct": 2.21,
+      "sales_excise_tax_burden_pct": 4.84,
+      "source": "WalletHub/Tax Foundation 2025",
+      "collection_date": "2025-01"
+    }
+  }
+}

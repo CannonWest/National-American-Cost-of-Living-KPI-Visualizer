@@ -1,0 +1,702 @@
+{
+  "metadata": {
+    "collection_date": "2025-01-21",
+    "collector": "Agent Alpha-4 (Southeast Regional Data Collector)",
+    "states_covered": [
+      "LA",
+      "MS",
+      "AL",
+      "GA",
+      "FL",
+      "SC",
+      "NC",
+      "VA",
+      "WV",
+      "MD"
+    ],
+    "data_period": "2024-2025",
+    "notes": "Cost of living indices relative to US average=100. Vehicle costs from AAA 2025 study."
+  },
+  "LA": {
+    "state_name": "Louisiana",
+    "housing": {
+      "median_gross_rent_2024": 1064,
+      "fmr_2br_2025": 1174,
+      "fmr_3br_2025": 1336,
+      "single_family_median_rent_2024": 1538,
+      "sources": [
+        "ipropertymanagement.com",
+        "HUD FMR 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "homeowners_insurance": {
+      "average_annual_premium_2025": 4135,
+      "monthly_premium": 345,
+      "sources": [
+        "Ramsey Solutions 2025",
+        "MoneyGeek 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "vehicle_ownership_costs": {
+      "annual_total_2025": 11577,
+      "monthly_average": 965,
+      "breakdown": {
+        "depreciation": 4334,
+        "finance_charges": 1131,
+        "fuel": 1950,
+        "insurance": 1500,
+        "maintenance_repairs_tires": 1656,
+        "license_registration_taxes": 813
+      },
+      "sources": [
+        "AAA Your Driving Costs 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "cpi_u": {
+      "national_index_2025": 324.054,
+      "new_orleans_metro_2024": "Not available - using national proxy",
+      "sources": [
+        "BLS CPI-U December 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "cost_of_living_indices": {
+      "overall_index": 92.0,
+      "grocery_index": 95.1,
+      "housing_index": 84.7,
+      "utilities_index": 85.3,
+      "transportation_index": 97.2,
+      "healthcare_index": 97.9,
+      "sources": [
+        "MERIC Q2 2024",
+        "BlogZebra 2024"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "tax_burden": {
+      "state_local_tax_pct_of_income_2022": 8.94,
+      "rank": 21,
+      "sources": [
+        "Tax Foundation FY 2022",
+        "WalletHub 2025"
+      ],
+      "collection_date": "2025-01-21"
+    }
+  },
+  "MS": {
+    "state_name": "Mississippi",
+    "housing": {
+      "median_gross_rent_2024": 990,
+      "fmr_2br_2025": 1078,
+      "fmr_3br_2025": 1227,
+      "single_family_median_rent_2024": 1499,
+      "sources": [
+        "ipropertymanagement.com",
+        "HUD FMR 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "homeowners_insurance": {
+      "average_annual_premium_2025": 3339,
+      "monthly_premium": 278,
+      "sources": [
+        "Ramsey Solutions 2025",
+        "Insurance.com 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "vehicle_ownership_costs": {
+      "annual_total_2025": 11577,
+      "monthly_average": 965,
+      "note": "Using national average - state-specific data not available",
+      "sources": [
+        "AAA Your Driving Costs 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "cpi_u": {
+      "national_index_2025": 324.054,
+      "sources": [
+        "BLS CPI-U December 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "cost_of_living_indices": {
+      "overall_index": 87.3,
+      "grocery_index": 96.3,
+      "housing_index": 72.8,
+      "utilities_index": 88.9,
+      "transportation_index": 89.2,
+      "healthcare_index": 96.8,
+      "sources": [
+        "MERIC Q2 2024",
+        "Forbes 2024"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "tax_burden": {
+      "state_local_tax_pct_of_income_2022": 9.06,
+      "rank": 19,
+      "sources": [
+        "Tax Foundation FY 2022",
+        "WalletHub 2025"
+      ],
+      "collection_date": "2025-01-21"
+    }
+  },
+  "AL": {
+    "state_name": "Alabama",
+    "housing": {
+      "median_gross_rent_2024": 1077,
+      "fmr_2br_2025": 1103,
+      "fmr_3br_2025": 1255,
+      "single_family_median_rent_2024": 1400,
+      "sources": [
+        "ipropertymanagement.com",
+        "HUD FMR 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "homeowners_insurance": {
+      "average_annual_premium_2025": 2989,
+      "monthly_premium": 249,
+      "sources": [
+        "Ramsey Solutions 2025",
+        "Bankrate 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "vehicle_ownership_costs": {
+      "annual_total_2025": 11577,
+      "monthly_average": 965,
+      "note": "Using national average - state-specific data not available",
+      "sources": [
+        "AAA Your Driving Costs 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "cpi_u": {
+      "national_index_2025": 324.054,
+      "birmingham_metro_note": "No specific metro data available",
+      "sources": [
+        "BLS CPI-U December 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "cost_of_living_indices": {
+      "overall_index": 88.6,
+      "grocery_index": 96.4,
+      "housing_index": 70.4,
+      "utilities_index": 103.6,
+      "transportation_index": 92.0,
+      "healthcare_index": 86.9,
+      "sources": [
+        "MERIC Q2 2024",
+        "BlogZebra 2024"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "tax_burden": {
+      "state_local_tax_pct_of_income_2022": 8.8,
+      "rank": 25,
+      "sources": [
+        "Tax Foundation FY 2022"
+      ],
+      "collection_date": "2025-01-21"
+    }
+  },
+  "GA": {
+    "state_name": "Georgia",
+    "housing": {
+      "median_gross_rent_2024": 1506,
+      "fmr_2br_2025": 1349,
+      "fmr_3br_2025": 1535,
+      "single_family_median_rent_2024": 1750,
+      "sources": [
+        "ipropertymanagement.com",
+        "HUD FMR 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "homeowners_insurance": {
+      "average_annual_premium_2025": 1994,
+      "monthly_premium": 166,
+      "sources": [
+        "Ramsey Solutions 2025",
+        "NerdWallet 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "vehicle_ownership_costs": {
+      "annual_total_2025": 11577,
+      "monthly_average": 965,
+      "note": "Using national average - state-specific data not available",
+      "sources": [
+        "AAA Your Driving Costs 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "cpi_u": {
+      "national_index_2025": 324.054,
+      "atlanta_metro_2024": "No specific metro data available",
+      "sources": [
+        "BLS CPI-U December 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "cost_of_living_indices": {
+      "overall_index": 92.5,
+      "grocery_index": 97.9,
+      "housing_index": 79.7,
+      "utilities_index": 101.0,
+      "transportation_index": 99.8,
+      "healthcare_index": 98.8,
+      "sources": [
+        "MERIC Q2 2024",
+        "BlogZebra 2024"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "tax_burden": {
+      "state_local_tax_pct_of_income_2022": 8.9,
+      "rank": 24,
+      "sources": [
+        "Tax Foundation FY 2022"
+      ],
+      "collection_date": "2025-01-21"
+    }
+  },
+  "FL": {
+    "state_name": "Florida",
+    "housing": {
+      "median_gross_rent_2024": 1812,
+      "fmr_2br_2025": 1582,
+      "fmr_3br_2025": 1801,
+      "single_family_median_rent_2024": 2319,
+      "sources": [
+        "ipropertymanagement.com",
+        "Rentometer Q2 2024",
+        "HUD FMR 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "homeowners_insurance": {
+      "average_annual_premium_2025": 5488,
+      "monthly_premium": 457,
+      "note": "Highest in the nation due to hurricane risk",
+      "sources": [
+        "Ramsey Solutions 2025",
+        "MoneyGeek 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "vehicle_ownership_costs": {
+      "annual_total_2025": 11577,
+      "monthly_average": 965,
+      "note": "Using national average - state-specific data not available",
+      "sources": [
+        "AAA Your Driving Costs 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "cpi_u": {
+      "national_index_2025": 324.054,
+      "miami_metro_note": "No specific metro data available",
+      "sources": [
+        "BLS CPI-U December 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "cost_of_living_indices": {
+      "overall_index": 102.3,
+      "grocery_index": 100.1,
+      "housing_index": 110.5,
+      "utilities_index": 96.7,
+      "transportation_index": 99.8,
+      "healthcare_index": 96.3,
+      "sources": [
+        "MERIC Q2 2024",
+        "BlogZebra 2024"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "tax_burden": {
+      "state_local_tax_pct_of_income_2022": 9.2,
+      "rank": 20,
+      "note": "No state income tax",
+      "sources": [
+        "Tax Foundation FY 2022"
+      ],
+      "collection_date": "2025-01-21"
+    }
+  },
+  "SC": {
+    "state_name": "South Carolina",
+    "housing": {
+      "median_gross_rent_2024": 1272,
+      "fmr_2br_2025": 1339,
+      "fmr_3br_2025": 1525,
+      "single_family_median_rent_2024": 1858,
+      "sources": [
+        "ipropertymanagement.com",
+        "HUD FMR 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "homeowners_insurance": {
+      "average_annual_premium_2025": 2374,
+      "monthly_premium": 198,
+      "sources": [
+        "Ramsey Solutions 2025",
+        "Insurance.com 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "vehicle_ownership_costs": {
+      "annual_total_2025": 11577,
+      "monthly_average": 965,
+      "note": "Using national average - state-specific data not available",
+      "sources": [
+        "AAA Your Driving Costs 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "cpi_u": {
+      "national_index_2025": 324.054,
+      "sources": [
+        "BLS CPI-U December 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "cost_of_living_indices": {
+      "overall_index": 94.7,
+      "grocery_index": 99.2,
+      "housing_index": 85.3,
+      "utilities_index": 97.7,
+      "transportation_index": 95.5,
+      "healthcare_index": 93.1,
+      "sources": [
+        "MERIC Q2 2024",
+        "BlogZebra 2024"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "tax_burden": {
+      "state_local_tax_pct_of_income_2022": 8.9,
+      "rank": 9,
+      "sources": [
+        "Tax Foundation FY 2022"
+      ],
+      "collection_date": "2025-01-21"
+    }
+  },
+  "NC": {
+    "state_name": "North Carolina",
+    "housing": {
+      "median_gross_rent_2024": 1338,
+      "fmr_2br_2025": 1360,
+      "fmr_3br_2025": 1549,
+      "single_family_median_rent_2024": 1600,
+      "sources": [
+        "ipropertymanagement.com",
+        "HUD FMR 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "homeowners_insurance": {
+      "average_annual_premium_2025": 2055,
+      "monthly_premium": 171,
+      "sources": [
+        "Ramsey Solutions 2025",
+        "Insurance.com 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "vehicle_ownership_costs": {
+      "annual_total_2025": 11577,
+      "monthly_average": 965,
+      "note": "Using national average - state-specific data not available",
+      "sources": [
+        "AAA Your Driving Costs 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "cpi_u": {
+      "national_index_2025": 324.054,
+      "charlotte_metro_note": "No specific metro data available",
+      "raleigh_metro_note": "No specific metro data available",
+      "sources": [
+        "BLS CPI-U December 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "cost_of_living_indices": {
+      "overall_index": 97.8,
+      "grocery_index": 99.2,
+      "housing_index": 93.7,
+      "utilities_index": 96.0,
+      "transportation_index": 92.9,
+      "healthcare_index": 105.1,
+      "sources": [
+        "MERIC Q2 2024",
+        "BlogZebra 2024"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "tax_burden": {
+      "state_local_tax_pct_of_income_2022": 9.2,
+      "rank": 22,
+      "sources": [
+        "Tax Foundation FY 2022"
+      ],
+      "collection_date": "2025-01-21"
+    }
+  },
+  "VA": {
+    "state_name": "Virginia",
+    "housing": {
+      "median_gross_rent_2024": 1646,
+      "fmr_2br_2025": 1743,
+      "fmr_3br_2025": 1985,
+      "single_family_median_rent_2024": 1950,
+      "sources": [
+        "ipropertymanagement.com",
+        "HUD FMR 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "homeowners_insurance": {
+      "average_annual_premium_2025": 1664,
+      "monthly_premium": 139,
+      "sources": [
+        "Ramsey Solutions 2025",
+        "Insurance.com 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "vehicle_ownership_costs": {
+      "annual_total_2025": 11577,
+      "monthly_average": 965,
+      "note": "Using national average - state-specific data not available",
+      "sources": [
+        "AAA Your Driving Costs 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "cpi_u": {
+      "national_index_2025": 324.054,
+      "richmond_metro_note": "No specific metro data available",
+      "virginia_beach_metro_note": "No specific metro data available",
+      "sources": [
+        "BLS CPI-U December 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "cost_of_living_indices": {
+      "overall_index": 100.8,
+      "grocery_index": 99.2,
+      "housing_index": 104.1,
+      "utilities_index": 99.1,
+      "transportation_index": 95.0,
+      "healthcare_index": 107.2,
+      "sources": [
+        "MERIC Q2 2024",
+        "BlogZebra 2024"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "tax_burden": {
+      "state_local_tax_pct_of_income_2022": 12.5,
+      "rank": 43,
+      "sources": [
+        "Tax Foundation FY 2022"
+      ],
+      "collection_date": "2025-01-21"
+    }
+  },
+  "WV": {
+    "state_name": "West Virginia",
+    "housing": {
+      "median_gross_rent_2024": 883,
+      "fmr_2br_2025": 981,
+      "fmr_3br_2025": 1117,
+      "single_family_median_rent_2024": 1150,
+      "sources": [
+        "ipropertymanagement.com",
+        "HUD FMR 2025",
+        "HUD WV HOME Rent Limits 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "homeowners_insurance": {
+      "average_annual_premium_2025": 1009,
+      "monthly_premium": 84,
+      "note": "One of the lowest in the nation",
+      "sources": [
+        "Ramsey Solutions 2025",
+        "Insurance.com 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "vehicle_ownership_costs": {
+      "annual_total_2025": 11577,
+      "monthly_average": 965,
+      "note": "Using national average - state-specific data not available",
+      "sources": [
+        "AAA Your Driving Costs 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "cpi_u": {
+      "national_index_2025": 324.054,
+      "sources": [
+        "BLS CPI-U December 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "cost_of_living_indices": {
+      "overall_index": 88.3,
+      "grocery_index": 97.7,
+      "housing_index": 70.9,
+      "utilities_index": 94.5,
+      "transportation_index": 97.8,
+      "healthcare_index": 97.0,
+      "sources": [
+        "MERIC Q2 2024",
+        "BlogZebra 2024",
+        "Insure.com 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "tax_burden": {
+      "state_local_tax_pct_of_income_2022": 9.8,
+      "rank": 22,
+      "sources": [
+        "Tax Foundation FY 2022"
+      ],
+      "collection_date": "2025-01-21"
+    }
+  },
+  "MD": {
+    "state_name": "Maryland",
+    "housing": {
+      "median_gross_rent_2024": 1721,
+      "fmr_2br_2025": 2039,
+      "fmr_3br_2025": 2323,
+      "single_family_median_rent_2024": 1900,
+      "sources": [
+        "ipropertymanagement.com",
+        "HUD FMR 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "homeowners_insurance": {
+      "average_annual_premium_2025": 1671,
+      "monthly_premium": 139,
+      "sources": [
+        "Ramsey Solutions 2025",
+        "Insurance.com 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "vehicle_ownership_costs": {
+      "annual_total_2025": 11577,
+      "monthly_average": 965,
+      "note": "Using national average - state-specific data not available",
+      "sources": [
+        "AAA Your Driving Costs 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "cpi_u": {
+      "national_index_2025": 324.054,
+      "baltimore_metro_note": "No specific metro data available",
+      "sources": [
+        "BLS CPI-U December 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "cost_of_living_indices": {
+      "overall_index": 115.3,
+      "grocery_index": 108.5,
+      "housing_index": 152.2,
+      "utilities_index": 109.2,
+      "transportation_index": 100.2,
+      "healthcare_index": 96.2,
+      "sources": [
+        "MERIC Q2 2024",
+        "Insure.com 2025"
+      ],
+      "collection_date": "2025-01-21"
+    },
+    "tax_burden": {
+      "state_local_tax_pct_of_income_2022": 11.5,
+      "rank": 39,
+      "sources": [
+        "Tax Foundation FY 2022"
+      ],
+      "collection_date": "2025-01-21"
+    }
+  },
+  "summary_rankings": {
+    "housing_median_rent_ranking_2024": {
+      "highest_to_lowest": [
+        "FL ($1,812)",
+        "MD ($1,721)",
+        "VA ($1,646)",
+        "GA ($1,506)",
+        "NC ($1,338)",
+        "SC ($1,272)",
+        "AL ($1,077)",
+        "LA ($1,064)",
+        "MS ($990)",
+        "WV ($883)"
+      ]
+    },
+    "homeowners_insurance_ranking_2025": {
+      "highest_to_lowest": [
+        "FL ($5,488)",
+        "LA ($4,135)",
+        "MS ($3,339)",
+        "AL ($2,989)",
+        "SC ($2,374)",
+        "NC ($2,055)",
+        "GA ($1,994)",
+        "MD ($1,671)",
+        "VA ($1,664)",
+        "WV ($1,009)"
+      ]
+    },
+    "cost_of_living_ranking_2024": {
+      "highest_to_lowest": [
+        "MD (115.3)",
+        "FL (102.3)",
+        "VA (100.8)",
+        "NC (97.8)",
+        "SC (94.7)",
+        "GA (92.5)",
+        "LA (92.0)",
+        "AL (88.6)",
+        "WV (88.3)",
+        "MS (87.3)"
+      ]
+    },
+    "tax_burden_ranking_2022": {
+      "highest_to_lowest": [
+        "VA (12.5%)",
+        "MD (11.5%)",
+        "WV (9.8%)",
+        "LA (8.94%)",
+        "MS (9.06%)",
+        "AL (8.8%)",
+        "GA (8.9%)",
+        "FL (9.2%)",
+        "SC (8.9%)",
+        "NC (9.2%)"
+      ]
+    }
+  }
+}

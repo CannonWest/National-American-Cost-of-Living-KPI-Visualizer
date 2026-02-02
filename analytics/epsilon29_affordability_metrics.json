@@ -1,0 +1,2363 @@
+{
+  "metadata": {
+    "report_title": "Wage-Adjusted Affordability Metrics by State",
+    "data_source": "Census ACS (Median Household Income), C2ER Cost of Living Index",
+    "national_median_income": 75000,
+    "national_col_index": 100,
+    "calculation_date": "2024",
+    "total_states_analyzed": 50
+  },
+  "methodology": {
+    "real_affordability_index": "(Median Household Income / Cost of Living Index) normalized to 100 = national average. Higher values indicate better affordability relative to income.",
+    "housing_pct_of_income": "Annual housing costs as percentage of median household income",
+    "col_pct_of_income": "Total annual cost of living as percentage of median household income",
+    "disposable_income": "Income remaining after housing and essential costs",
+    "affordability_score": "Composite score (0-100) combining housing burden, COL burden, and real affordability"
+  },
+  "state_affordability_metrics": [
+    {
+      "state": "Minnesota",
+      "median_household_income": 85000,
+      "cost_of_living_index": 97.2,
+      "housing_cost_index": 98.6,
+      "essential_costs_index": 97.5,
+      "housing_pct_of_income": 17.4,
+      "col_pct_of_income": 51.46,
+      "real_affordability_index": 116.6,
+      "disposable_income_after_essentials": 36085.0,
+      "purchasing_power": 102.88,
+      "affordability_score": 63.39,
+      "annual_housing_cost": 14790.0,
+      "annual_total_col": 43740.0,
+      "income_vs_national": 113.33333333333333,
+      "col_vs_national": 97.2
+    },
+    {
+      "state": "Virginia",
+      "median_household_income": 87000,
+      "cost_of_living_index": 102.5,
+      "housing_cost_index": 108.4,
+      "essential_costs_index": 99.5,
+      "housing_pct_of_income": 18.69,
+      "col_pct_of_income": 53.02,
+      "real_affordability_index": 113.17,
+      "disposable_income_after_essentials": 35915.0,
+      "purchasing_power": 97.56,
+      "affordability_score": 61.88,
+      "annual_housing_cost": 16260.0,
+      "annual_total_col": 46125.0,
+      "income_vs_national": 115.99999999999999,
+      "col_vs_national": 102.5
+    },
+    {
+      "state": "Utah",
+      "median_household_income": 85000,
+      "cost_of_living_index": 101.5,
+      "housing_cost_index": 108.6,
+      "essential_costs_index": 97.8,
+      "housing_pct_of_income": 19.16,
+      "col_pct_of_income": 53.74,
+      "real_affordability_index": 111.66,
+      "disposable_income_after_essentials": 34480.0,
+      "purchasing_power": 98.52,
+      "affordability_score": 61.23,
+      "annual_housing_cost": 16290.0,
+      "annual_total_col": 45675.0,
+      "income_vs_national": 113.33333333333333,
+      "col_vs_national": 101.5
+    },
+    {
+      "state": "Illinois",
+      "median_household_income": 78000,
+      "cost_of_living_index": 94.3,
+      "housing_cost_index": 91.2,
+      "essential_costs_index": 96.5,
+      "housing_pct_of_income": 17.54,
+      "col_pct_of_income": 54.4,
+      "real_affordability_index": 110.29,
+      "disposable_income_after_essentials": 30545.0,
+      "purchasing_power": 106.04,
+      "affordability_score": 61.36,
+      "annual_housing_cost": 13680.0,
+      "annual_total_col": 42435.0,
+      "income_vs_national": 104.0,
+      "col_vs_national": 94.3
+    },
+    {
+      "state": "Colorado",
+      "median_household_income": 87000,
+      "cost_of_living_index": 105.4,
+      "housing_cost_index": 120.4,
+      "essential_costs_index": 99.8,
+      "housing_pct_of_income": 20.76,
+      "col_pct_of_income": 54.52,
+      "real_affordability_index": 110.06,
+      "disposable_income_after_essentials": 34010.0,
+      "purchasing_power": 94.88,
+      "affordability_score": 60.16,
+      "annual_housing_cost": 18060.0,
+      "annual_total_col": 47430.0,
+      "income_vs_national": 115.99999999999999,
+      "col_vs_national": 105.4
+    },
+    {
+      "state": "Nebraska",
+      "median_household_income": 74000,
+      "cost_of_living_index": 90.1,
+      "housing_cost_index": 82.4,
+      "essential_costs_index": 94.2,
+      "housing_pct_of_income": 16.7,
+      "col_pct_of_income": 54.79,
+      "real_affordability_index": 109.51,
+      "disposable_income_after_essentials": 28670.0,
+      "purchasing_power": 110.99,
+      "affordability_score": 61.4,
+      "annual_housing_cost": 12360.0,
+      "annual_total_col": 40545.0,
+      "income_vs_national": 98.66666666666667,
+      "col_vs_national": 90.1
+    },
+    {
+      "state": "Maryland",
+      "median_household_income": 98000,
+      "cost_of_living_index": 119.5,
+      "housing_cost_index": 132.4,
+      "essential_costs_index": 112.8,
+      "housing_pct_of_income": 20.27,
+      "col_pct_of_income": 54.87,
+      "real_affordability_index": 109.34,
+      "disposable_income_after_essentials": 38660.0,
+      "purchasing_power": 83.68,
+      "affordability_score": 60.1,
+      "annual_housing_cost": 19860.0,
+      "annual_total_col": 53775.0,
+      "income_vs_national": 130.66666666666666,
+      "col_vs_national": 119.5
+    },
+    {
+      "state": "Kansas",
+      "median_household_income": 72000,
+      "cost_of_living_index": 87.9,
+      "housing_cost_index": 77.1,
+      "essential_costs_index": 93.5,
+      "housing_pct_of_income": 16.06,
+      "col_pct_of_income": 54.94,
+      "real_affordability_index": 109.22,
+      "disposable_income_after_essentials": 27710.0,
+      "purchasing_power": 113.77,
+      "affordability_score": 61.53,
+      "annual_housing_cost": 11565.0,
+      "annual_total_col": 39555.0,
+      "income_vs_national": 96.0,
+      "col_vs_national": 87.9
+    },
+    {
+      "state": "North Dakota",
+      "median_household_income": 73000,
+      "cost_of_living_index": 90.3,
+      "housing_cost_index": 81.5,
+      "essential_costs_index": 94.5,
+      "housing_pct_of_income": 16.75,
+      "col_pct_of_income": 55.66,
+      "real_affordability_index": 107.79,
+      "disposable_income_after_essentials": 27700.0,
+      "purchasing_power": 110.74,
+      "affordability_score": 60.82,
+      "annual_housing_cost": 12225.0,
+      "annual_total_col": 40635.0,
+      "income_vs_national": 97.33333333333334,
+      "col_vs_national": 90.3
+    },
+    {
+      "state": "Washington",
+      "median_household_income": 90000,
+      "cost_of_living_index": 111.6,
+      "housing_cost_index": 132.8,
+      "essential_costs_index": 102.8,
+      "housing_pct_of_income": 22.13,
+      "col_pct_of_income": 55.8,
+      "real_affordability_index": 107.53,
+      "disposable_income_after_essentials": 34100.0,
+      "purchasing_power": 89.61,
+      "affordability_score": 58.85,
+      "annual_housing_cost": 19920.0,
+      "annual_total_col": 50220.0,
+      "income_vs_national": 120.0,
+      "col_vs_national": 111.6
+    },
+    {
+      "state": "Iowa",
+      "median_household_income": 72000,
+      "cost_of_living_index": 89.7,
+      "housing_cost_index": 76.3,
+      "essential_costs_index": 95.2,
+      "housing_pct_of_income": 15.9,
+      "col_pct_of_income": 56.06,
+      "real_affordability_index": 107.02,
+      "disposable_income_after_essentials": 27235.0,
+      "purchasing_power": 111.48,
+      "affordability_score": 60.87,
+      "annual_housing_cost": 11445.0,
+      "annual_total_col": 40365.0,
+      "income_vs_national": 96.0,
+      "col_vs_national": 89.7
+    },
+    {
+      "state": "New Jersey",
+      "median_household_income": 92000,
+      "cost_of_living_index": 115.2,
+      "housing_cost_index": 132.6,
+      "essential_costs_index": 108.8,
+      "housing_pct_of_income": 21.62,
+      "col_pct_of_income": 56.35,
+      "real_affordability_index": 106.48,
+      "disposable_income_after_essentials": 34030.0,
+      "purchasing_power": 86.81,
+      "affordability_score": 58.68,
+      "annual_housing_cost": 19890.0,
+      "annual_total_col": 51840.0,
+      "income_vs_national": 122.66666666666666,
+      "col_vs_national": 115.2
+    },
+    {
+      "state": "Texas",
+      "median_household_income": 73000,
+      "cost_of_living_index": 92.5,
+      "housing_cost_index": 88.9,
+      "essential_costs_index": 95.2,
+      "housing_pct_of_income": 18.27,
+      "col_pct_of_income": 57.02,
+      "real_affordability_index": 105.23,
+      "disposable_income_after_essentials": 26345.0,
+      "purchasing_power": 108.11,
+      "affordability_score": 59.43,
+      "annual_housing_cost": 13335.0,
+      "annual_total_col": 41625.0,
+      "income_vs_national": 97.33333333333334,
+      "col_vs_national": 92.5
+    },
+    {
+      "state": "New Hampshire",
+      "median_household_income": 90000,
+      "cost_of_living_index": 115.0,
+      "housing_cost_index": 125.8,
+      "essential_costs_index": 108.5,
+      "housing_pct_of_income": 20.97,
+      "col_pct_of_income": 57.5,
+      "real_affordability_index": 104.35,
+      "disposable_income_after_essentials": 33155.0,
+      "purchasing_power": 86.96,
+      "affordability_score": 58.19,
+      "annual_housing_cost": 18870.0,
+      "annual_total_col": 51750.0,
+      "income_vs_national": 120.0,
+      "col_vs_national": 115.0
+    },
+    {
+      "state": "South Dakota",
+      "median_household_income": 69000,
+      "cost_of_living_index": 88.3,
+      "housing_cost_index": 79.3,
+      "essential_costs_index": 93.5,
+      "housing_pct_of_income": 17.24,
+      "col_pct_of_income": 57.59,
+      "real_affordability_index": 104.19,
+      "disposable_income_after_essentials": 24380.0,
+      "purchasing_power": 113.25,
+      "affordability_score": 59.44,
+      "annual_housing_cost": 11895.0,
+      "annual_total_col": 39735.0,
+      "income_vs_national": 92.0,
+      "col_vs_national": 88.3
+    },
+    {
+      "state": "Georgia",
+      "median_household_income": 71000,
+      "cost_of_living_index": 91.3,
+      "housing_cost_index": 86.4,
+      "essential_costs_index": 94.2,
+      "housing_pct_of_income": 18.25,
+      "col_pct_of_income": 57.87,
+      "real_affordability_index": 103.69,
+      "disposable_income_after_essentials": 25070.0,
+      "purchasing_power": 109.53,
+      "affordability_score": 58.91,
+      "annual_housing_cost": 12960.0,
+      "annual_total_col": 41085.0,
+      "income_vs_national": 94.66666666666667,
+      "col_vs_national": 91.3
+    },
+    {
+      "state": "Wyoming",
+      "median_household_income": 72000,
+      "cost_of_living_index": 92.8,
+      "housing_cost_index": 85.2,
+      "essential_costs_index": 96.8,
+      "housing_pct_of_income": 17.75,
+      "col_pct_of_income": 58.0,
+      "real_affordability_index": 103.45,
+      "disposable_income_after_essentials": 25340.0,
+      "purchasing_power": 107.76,
+      "affordability_score": 59.0,
+      "annual_housing_cost": 12780.0,
+      "annual_total_col": 41760.0,
+      "income_vs_national": 96.0,
+      "col_vs_national": 92.8
+    },
+    {
+      "state": "Wisconsin",
+      "median_household_income": 72000,
+      "cost_of_living_index": 93.4,
+      "housing_cost_index": 84.6,
+      "essential_costs_index": 96.5,
+      "housing_pct_of_income": 17.62,
+      "col_pct_of_income": 58.38,
+      "real_affordability_index": 102.78,
+      "disposable_income_after_essentials": 25535.0,
+      "purchasing_power": 107.07,
+      "affordability_score": 58.82,
+      "annual_housing_cost": 12690.0,
+      "annual_total_col": 42030.0,
+      "income_vs_national": 96.0,
+      "col_vs_national": 93.4
+    },
+    {
+      "state": "Delaware",
+      "median_household_income": 78000,
+      "cost_of_living_index": 102.3,
+      "housing_cost_index": 103.5,
+      "essential_costs_index": 102.0,
+      "housing_pct_of_income": 19.9,
+      "col_pct_of_income": 59.02,
+      "real_affordability_index": 101.66,
+      "disposable_income_after_essentials": 26775.0,
+      "purchasing_power": 97.75,
+      "affordability_score": 57.63,
+      "annual_housing_cost": 15525.0,
+      "annual_total_col": 46035.0,
+      "income_vs_national": 104.0,
+      "col_vs_national": 102.3
+    },
+    {
+      "state": "Connecticut",
+      "median_household_income": 88000,
+      "cost_of_living_index": 116.8,
+      "housing_cost_index": 118.2,
+      "essential_costs_index": 116.2,
+      "housing_pct_of_income": 20.15,
+      "col_pct_of_income": 59.73,
+      "real_affordability_index": 100.46,
+      "disposable_income_after_essentials": 29600.0,
+      "purchasing_power": 85.62,
+      "affordability_score": 57.11,
+      "annual_housing_cost": 17730.0,
+      "annual_total_col": 52560.0,
+      "income_vs_national": 117.33333333333333,
+      "col_vs_national": 116.8
+    },
+    {
+      "state": "Indiana",
+      "median_household_income": 67000,
+      "cost_of_living_index": 90.4,
+      "housing_cost_index": 79.5,
+      "essential_costs_index": 94.8,
+      "housing_pct_of_income": 17.8,
+      "col_pct_of_income": 60.72,
+      "real_affordability_index": 98.82,
+      "disposable_income_after_essentials": 21895.0,
+      "purchasing_power": 110.62,
+      "affordability_score": 57.34,
+      "annual_housing_cost": 11925.0,
+      "annual_total_col": 40680.0,
+      "income_vs_national": 89.33333333333333,
+      "col_vs_national": 90.4
+    },
+    {
+      "state": "Pennsylvania",
+      "median_household_income": 73000,
+      "cost_of_living_index": 99.0,
+      "housing_cost_index": 95.8,
+      "essential_costs_index": 100.5,
+      "housing_pct_of_income": 19.68,
+      "col_pct_of_income": 61.03,
+      "real_affordability_index": 98.32,
+      "disposable_income_after_essentials": 23455.0,
+      "purchasing_power": 101.01,
+      "affordability_score": 56.5,
+      "annual_housing_cost": 14370.0,
+      "annual_total_col": 44550.0,
+      "income_vs_national": 97.33333333333334,
+      "col_vs_national": 99.0
+    },
+    {
+      "state": "Missouri",
+      "median_household_income": 65000,
+      "cost_of_living_index": 88.4,
+      "housing_cost_index": 81.3,
+      "essential_costs_index": 92.8,
+      "housing_pct_of_income": 18.76,
+      "col_pct_of_income": 61.2,
+      "real_affordability_index": 98.04,
+      "disposable_income_after_essentials": 20325.0,
+      "purchasing_power": 113.12,
+      "affordability_score": 56.72,
+      "annual_housing_cost": 12195.0,
+      "annual_total_col": 39780.0,
+      "income_vs_national": 86.66666666666667,
+      "col_vs_national": 88.4
+    },
+    {
+      "state": "Massachusetts",
+      "median_household_income": 96000,
+      "cost_of_living_index": 131.6,
+      "housing_cost_index": 153.2,
+      "essential_costs_index": 120.5,
+      "housing_pct_of_income": 23.94,
+      "col_pct_of_income": 61.69,
+      "real_affordability_index": 97.26,
+      "disposable_income_after_essentials": 30845.0,
+      "purchasing_power": 75.99,
+      "affordability_score": 54.62,
+      "annual_housing_cost": 22980.0,
+      "annual_total_col": 59220.0,
+      "income_vs_national": 128.0,
+      "col_vs_national": 131.6
+    },
+    {
+      "state": "Oklahoma",
+      "median_household_income": 62000,
+      "cost_of_living_index": 85.7,
+      "housing_cost_index": 74.6,
+      "essential_costs_index": 91.8,
+      "housing_pct_of_income": 18.05,
+      "col_pct_of_income": 62.2,
+      "real_affordability_index": 96.46,
+      "disposable_income_after_essentials": 18680.0,
+      "purchasing_power": 116.69,
+      "affordability_score": 56.38,
+      "annual_housing_cost": 11190.0,
+      "annual_total_col": 38565.0,
+      "income_vs_national": 82.66666666666667,
+      "col_vs_national": 85.7
+    },
+    {
+      "state": "Ohio",
+      "median_household_income": 66000,
+      "cost_of_living_index": 91.3,
+      "housing_cost_index": 80.2,
+      "essential_costs_index": 96.2,
+      "housing_pct_of_income": 18.23,
+      "col_pct_of_income": 62.25,
+      "real_affordability_index": 96.39,
+      "disposable_income_after_essentials": 20300.0,
+      "purchasing_power": 109.53,
+      "affordability_score": 56.29,
+      "annual_housing_cost": 12030.0,
+      "annual_total_col": 41085.0,
+      "income_vs_national": 88.0,
+      "col_vs_national": 91.3
+    },
+    {
+      "state": "Michigan",
+      "median_household_income": 66000,
+      "cost_of_living_index": 91.9,
+      "housing_cost_index": 83.7,
+      "essential_costs_index": 95.2,
+      "housing_pct_of_income": 19.02,
+      "col_pct_of_income": 62.66,
+      "real_affordability_index": 95.76,
+      "disposable_income_after_essentials": 20125.0,
+      "purchasing_power": 108.81,
+      "affordability_score": 55.77,
+      "annual_housing_cost": 12555.0,
+      "annual_total_col": 41355.0,
+      "income_vs_national": 88.0,
+      "col_vs_national": 91.9
+    },
+    {
+      "state": "Idaho",
+      "median_household_income": 70000,
+      "cost_of_living_index": 97.7,
+      "housing_cost_index": 102.5,
+      "essential_costs_index": 95.8,
+      "housing_pct_of_income": 21.96,
+      "col_pct_of_income": 62.81,
+      "real_affordability_index": 95.53,
+      "disposable_income_after_essentials": 21095.0,
+      "purchasing_power": 102.35,
+      "affordability_score": 54.66,
+      "annual_housing_cost": 15375.0,
+      "annual_total_col": 43965.0,
+      "income_vs_national": 93.33333333333333,
+      "col_vs_national": 97.7
+    },
+    {
+      "state": "North Carolina",
+      "median_household_income": 68000,
+      "cost_of_living_index": 95.7,
+      "housing_cost_index": 89.7,
+      "essential_costs_index": 97.8,
+      "housing_pct_of_income": 19.79,
+      "col_pct_of_income": 63.33,
+      "real_affordability_index": 94.74,
+      "disposable_income_after_essentials": 20315.0,
+      "purchasing_power": 104.49,
+      "affordability_score": 55.12,
+      "annual_housing_cost": 13455.0,
+      "annual_total_col": 43065.0,
+      "income_vs_national": 90.66666666666666,
+      "col_vs_national": 95.7
+    },
+    {
+      "state": "Tennessee",
+      "median_household_income": 64000,
+      "cost_of_living_index": 90.4,
+      "housing_cost_index": 87.5,
+      "essential_costs_index": 92.5,
+      "housing_pct_of_income": 20.51,
+      "col_pct_of_income": 63.56,
+      "real_affordability_index": 94.4,
+      "disposable_income_after_essentials": 18500.0,
+      "purchasing_power": 110.62,
+      "affordability_score": 54.73,
+      "annual_housing_cost": 13125.0,
+      "annual_total_col": 40680.0,
+      "income_vs_national": 85.33333333333334,
+      "col_vs_national": 90.4
+    },
+    {
+      "state": "Nevada",
+      "median_household_income": 71000,
+      "cost_of_living_index": 101.3,
+      "housing_cost_index": 105.2,
+      "essential_costs_index": 99.5,
+      "housing_pct_of_income": 22.23,
+      "col_pct_of_income": 64.2,
+      "real_affordability_index": 93.45,
+      "disposable_income_after_essentials": 20395.0,
+      "purchasing_power": 98.72,
+      "affordability_score": 53.77,
+      "annual_housing_cost": 15780.0,
+      "annual_total_col": 45585.0,
+      "income_vs_national": 94.66666666666667,
+      "col_vs_national": 101.3
+    },
+    {
+      "state": "Arizona",
+      "median_household_income": 72000,
+      "cost_of_living_index": 103.5,
+      "housing_cost_index": 108.3,
+      "essential_costs_index": 100.8,
+      "housing_pct_of_income": 22.56,
+      "col_pct_of_income": 64.69,
+      "real_affordability_index": 92.75,
+      "disposable_income_after_essentials": 20475.0,
+      "purchasing_power": 96.62,
+      "affordability_score": 53.38,
+      "annual_housing_cost": 16245.0,
+      "annual_total_col": 46575.0,
+      "income_vs_national": 96.0,
+      "col_vs_national": 103.5
+    },
+    {
+      "state": "Florida",
+      "median_household_income": 69000,
+      "cost_of_living_index": 100.7,
+      "housing_cost_index": 106.8,
+      "essential_costs_index": 98.5,
+      "housing_pct_of_income": 23.22,
+      "col_pct_of_income": 65.67,
+      "real_affordability_index": 91.36,
+      "disposable_income_after_essentials": 18505.0,
+      "purchasing_power": 99.3,
+      "affordability_score": 52.59,
+      "annual_housing_cost": 16020.0,
+      "annual_total_col": 45315.0,
+      "income_vs_national": 92.0,
+      "col_vs_national": 100.7
+    },
+    {
+      "state": "Rhode Island",
+      "median_household_income": 75000,
+      "cost_of_living_index": 110.5,
+      "housing_cost_index": 112.4,
+      "essential_costs_index": 109.2,
+      "housing_pct_of_income": 22.48,
+      "col_pct_of_income": 66.3,
+      "real_affordability_index": 90.5,
+      "disposable_income_after_essentials": 19920.0,
+      "purchasing_power": 90.5,
+      "affordability_score": 52.5,
+      "annual_housing_cost": 16860.0,
+      "annual_total_col": 49725.0,
+      "income_vs_national": 100.0,
+      "col_vs_national": 110.5
+    },
+    {
+      "state": "Alabama",
+      "median_household_income": 59500,
+      "cost_of_living_index": 88.2,
+      "housing_cost_index": 75.2,
+      "essential_costs_index": 92.5,
+      "housing_pct_of_income": 18.96,
+      "col_pct_of_income": 66.71,
+      "real_affordability_index": 89.95,
+      "disposable_income_after_essentials": 15845.0,
+      "purchasing_power": 113.38,
+      "affordability_score": 53.51,
+      "annual_housing_cost": 11280.0,
+      "annual_total_col": 39690.0,
+      "income_vs_national": 79.33333333333333,
+      "col_vs_national": 88.2
+    },
+    {
+      "state": "South Carolina",
+      "median_household_income": 63000,
+      "cost_of_living_index": 95.3,
+      "housing_cost_index": 88.2,
+      "essential_costs_index": 97.2,
+      "housing_pct_of_income": 21.0,
+      "col_pct_of_income": 68.07,
+      "real_affordability_index": 88.14,
+      "disposable_income_after_essentials": 15750.0,
+      "purchasing_power": 104.93,
+      "affordability_score": 52.05,
+      "annual_housing_cost": 13230.0,
+      "annual_total_col": 42885.0,
+      "income_vs_national": 84.0,
+      "col_vs_national": 95.3
+    },
+    {
+      "state": "Oregon",
+      "median_household_income": 76000,
+      "cost_of_living_index": 115.1,
+      "housing_cost_index": 132.5,
+      "essential_costs_index": 106.5,
+      "housing_pct_of_income": 26.15,
+      "col_pct_of_income": 68.15,
+      "real_affordability_index": 88.04,
+      "disposable_income_after_essentials": 18850.0,
+      "purchasing_power": 86.88,
+      "affordability_score": 50.2,
+      "annual_housing_cost": 19875.0,
+      "annual_total_col": 51795.0,
+      "income_vs_national": 101.33333333333334,
+      "col_vs_national": 115.1
+    },
+    {
+      "state": "Vermont",
+      "median_household_income": 74000,
+      "cost_of_living_index": 112.8,
+      "housing_cost_index": 118.3,
+      "essential_costs_index": 108.8,
+      "housing_pct_of_income": 23.98,
+      "col_pct_of_income": 68.59,
+      "real_affordability_index": 87.47,
+      "disposable_income_after_essentials": 18175.0,
+      "purchasing_power": 88.65,
+      "affordability_score": 50.72,
+      "annual_housing_cost": 17745.0,
+      "annual_total_col": 50760.0,
+      "income_vs_national": 98.66666666666667,
+      "col_vs_national": 112.8
+    },
+    {
+      "state": "New York",
+      "median_household_income": 81000,
+      "cost_of_living_index": 125.1,
+      "housing_cost_index": 148.3,
+      "essential_costs_index": 115.2,
+      "housing_pct_of_income": 27.46,
+      "col_pct_of_income": 69.5,
+      "real_affordability_index": 86.33,
+      "disposable_income_after_essentials": 18435.0,
+      "purchasing_power": 79.94,
+      "affordability_score": 49.01,
+      "annual_housing_cost": 22245.0,
+      "annual_total_col": 56295.0,
+      "income_vs_national": 108.0,
+      "col_vs_national": 125.1
+    },
+    {
+      "state": "California",
+      "median_household_income": 91000,
+      "cost_of_living_index": 142.2,
+      "housing_cost_index": 192.7,
+      "essential_costs_index": 118.5,
+      "housing_pct_of_income": 31.76,
+      "col_pct_of_income": 70.32,
+      "real_affordability_index": 85.33,
+      "disposable_income_after_essentials": 20620.0,
+      "purchasing_power": 70.32,
+      "affordability_score": 47.07,
+      "annual_housing_cost": 28905.0,
+      "annual_total_col": 63990.0,
+      "income_vs_national": 121.33333333333334,
+      "col_vs_national": 142.2
+    },
+    {
+      "state": "Arkansas",
+      "median_household_income": 56000,
+      "cost_of_living_index": 87.8,
+      "housing_cost_index": 73.8,
+      "essential_costs_index": 91.2,
+      "housing_pct_of_income": 19.77,
+      "col_pct_of_income": 70.55,
+      "real_affordability_index": 85.04,
+      "disposable_income_after_essentials": 13010.0,
+      "purchasing_power": 113.9,
+      "affordability_score": 51.14,
+      "annual_housing_cost": 11070.0,
+      "annual_total_col": 39510.0,
+      "income_vs_national": 74.66666666666667,
+      "col_vs_national": 87.8
+    },
+    {
+      "state": "Kentucky",
+      "median_household_income": 58000,
+      "cost_of_living_index": 92.1,
+      "housing_cost_index": 78.2,
+      "essential_costs_index": 94.5,
+      "housing_pct_of_income": 20.22,
+      "col_pct_of_income": 71.46,
+      "real_affordability_index": 83.97,
+      "disposable_income_after_essentials": 13195.0,
+      "purchasing_power": 108.58,
+      "affordability_score": 50.51,
+      "annual_housing_cost": 11730.0,
+      "annual_total_col": 41445.0,
+      "income_vs_national": 77.33333333333333,
+      "col_vs_national": 92.1
+    },
+    {
+      "state": "Alaska",
+      "median_household_income": 80000,
+      "cost_of_living_index": 127.1,
+      "housing_cost_index": 125.5,
+      "essential_costs_index": 128.0,
+      "housing_pct_of_income": 23.53,
+      "col_pct_of_income": 71.49,
+      "real_affordability_index": 83.92,
+      "disposable_income_after_essentials": 16375.0,
+      "purchasing_power": 78.68,
+      "affordability_score": 49.33,
+      "annual_housing_cost": 18825.0,
+      "annual_total_col": 57195.0,
+      "income_vs_national": 106.66666666666667,
+      "col_vs_national": 127.1
+    },
+    {
+      "state": "Montana",
+      "median_household_income": 65000,
+      "cost_of_living_index": 103.4,
+      "housing_cost_index": 115.8,
+      "essential_costs_index": 97.5,
+      "housing_pct_of_income": 26.72,
+      "col_pct_of_income": 71.58,
+      "real_affordability_index": 83.82,
+      "disposable_income_after_essentials": 13505.0,
+      "purchasing_power": 96.71,
+      "affordability_score": 48.16,
+      "annual_housing_cost": 17370.0,
+      "annual_total_col": 46530.0,
+      "income_vs_national": 86.66666666666667,
+      "col_vs_national": 103.4
+    },
+    {
+      "state": "Louisiana",
+      "median_household_income": 57000,
+      "cost_of_living_index": 92.0,
+      "housing_cost_index": 82.5,
+      "essential_costs_index": 95.8,
+      "housing_pct_of_income": 21.71,
+      "col_pct_of_income": 72.63,
+      "real_affordability_index": 82.61,
+      "disposable_income_after_essentials": 11095.0,
+      "purchasing_power": 108.7,
+      "affordability_score": 49.37,
+      "annual_housing_cost": 12375.0,
+      "annual_total_col": 41400.0,
+      "income_vs_national": 76.0,
+      "col_vs_national": 92.0
+    },
+    {
+      "state": "New Mexico",
+      "median_household_income": 56000,
+      "cost_of_living_index": 91.0,
+      "housing_cost_index": 82.1,
+      "essential_costs_index": 94.5,
+      "housing_pct_of_income": 21.99,
+      "col_pct_of_income": 73.12,
+      "real_affordability_index": 82.05,
+      "disposable_income_after_essentials": 10610.0,
+      "purchasing_power": 109.89,
+      "affordability_score": 49.02,
+      "annual_housing_cost": 12315.0,
+      "annual_total_col": 40950.0,
+      "income_vs_national": 74.66666666666667,
+      "col_vs_national": 91.0
+    },
+    {
+      "state": "Maine",
+      "median_household_income": 68000,
+      "cost_of_living_index": 111.5,
+      "housing_cost_index": 115.6,
+      "essential_costs_index": 109.5,
+      "housing_pct_of_income": 25.5,
+      "col_pct_of_income": 73.79,
+      "real_affordability_index": 81.32,
+      "disposable_income_after_essentials": 12335.0,
+      "purchasing_power": 89.69,
+      "affordability_score": 47.45,
+      "annual_housing_cost": 17340.0,
+      "annual_total_col": 50175.0,
+      "income_vs_national": 90.66666666666666,
+      "col_vs_national": 111.5
+    },
+    {
+      "state": "Mississippi",
+      "median_household_income": 52000,
+      "cost_of_living_index": 85.3,
+      "housing_cost_index": 71.4,
+      "essential_costs_index": 90.8,
+      "housing_pct_of_income": 20.6,
+      "col_pct_of_income": 73.82,
+      "real_affordability_index": 81.28,
+      "disposable_income_after_essentials": 9510.0,
+      "purchasing_power": 117.23,
+      "affordability_score": 49.15,
+      "annual_housing_cost": 10710.0,
+      "annual_total_col": 38385.0,
+      "income_vs_national": 69.33333333333334,
+      "col_vs_national": 85.3
+    },
+    {
+      "state": "West Virginia",
+      "median_household_income": 52000,
+      "cost_of_living_index": 88.5,
+      "housing_cost_index": 72.5,
+      "essential_costs_index": 92.2,
+      "housing_pct_of_income": 20.91,
+      "col_pct_of_income": 76.59,
+      "real_affordability_index": 78.34,
+      "disposable_income_after_essentials": 8855.0,
+      "purchasing_power": 112.99,
+      "affordability_score": 47.63,
+      "annual_housing_cost": 10875.0,
+      "annual_total_col": 39825.0,
+      "income_vs_national": 69.33333333333334,
+      "col_vs_national": 88.5
+    },
+    {
+      "state": "Hawaii",
+      "median_household_income": 92000,
+      "cost_of_living_index": 179.0,
+      "housing_cost_index": 214.0,
+      "essential_costs_index": 158.0,
+      "housing_pct_of_income": 34.89,
+      "col_pct_of_income": 87.55,
+      "real_affordability_index": 68.53,
+      "disposable_income_after_essentials": 4600.0,
+      "purchasing_power": 55.87,
+      "affordability_score": 37.42,
+      "annual_housing_cost": 32100.0,
+      "annual_total_col": 80550.0,
+      "income_vs_national": 122.66666666666666,
+      "col_vs_national": 179.0
+    }
+  ],
+  "rankings": {
+    "most_affordable_top10": [
+      {
+        "state": "Minnesota",
+        "real_affordability_index": 116.6,
+        "median_household_income": 85000,
+        "cost_of_living_index": 97.2,
+        "housing_pct_of_income": 17.4,
+        "disposable_income_after_essentials": 36085.0
+      },
+      {
+        "state": "Virginia",
+        "real_affordability_index": 113.17,
+        "median_household_income": 87000,
+        "cost_of_living_index": 102.5,
+        "housing_pct_of_income": 18.69,
+        "disposable_income_after_essentials": 35915.0
+      },
+      {
+        "state": "Utah",
+        "real_affordability_index": 111.66,
+        "median_household_income": 85000,
+        "cost_of_living_index": 101.5,
+        "housing_pct_of_income": 19.16,
+        "disposable_income_after_essentials": 34480.0
+      },
+      {
+        "state": "Illinois",
+        "real_affordability_index": 110.29,
+        "median_household_income": 78000,
+        "cost_of_living_index": 94.3,
+        "housing_pct_of_income": 17.54,
+        "disposable_income_after_essentials": 30545.0
+      },
+      {
+        "state": "Colorado",
+        "real_affordability_index": 110.06,
+        "median_household_income": 87000,
+        "cost_of_living_index": 105.4,
+        "housing_pct_of_income": 20.76,
+        "disposable_income_after_essentials": 34010.0
+      },
+      {
+        "state": "Nebraska",
+        "real_affordability_index": 109.51,
+        "median_household_income": 74000,
+        "cost_of_living_index": 90.1,
+        "housing_pct_of_income": 16.7,
+        "disposable_income_after_essentials": 28670.0
+      },
+      {
+        "state": "Maryland",
+        "real_affordability_index": 109.34,
+        "median_household_income": 98000,
+        "cost_of_living_index": 119.5,
+        "housing_pct_of_income": 20.27,
+        "disposable_income_after_essentials": 38660.0
+      },
+      {
+        "state": "Kansas",
+        "real_affordability_index": 109.22,
+        "median_household_income": 72000,
+        "cost_of_living_index": 87.9,
+        "housing_pct_of_income": 16.06,
+        "disposable_income_after_essentials": 27710.0
+      },
+      {
+        "state": "North Dakota",
+        "real_affordability_index": 107.79,
+        "median_household_income": 73000,
+        "cost_of_living_index": 90.3,
+        "housing_pct_of_income": 16.75,
+        "disposable_income_after_essentials": 27700.0
+      },
+      {
+        "state": "Washington",
+        "real_affordability_index": 107.53,
+        "median_household_income": 90000,
+        "cost_of_living_index": 111.6,
+        "housing_pct_of_income": 22.13,
+        "disposable_income_after_essentials": 34100.0
+      }
+    ],
+    "least_affordable_top10": [
+      {
+        "state": "Hawaii",
+        "real_affordability_index": 68.53,
+        "median_household_income": 92000,
+        "cost_of_living_index": 179.0,
+        "housing_pct_of_income": 34.89,
+        "disposable_income_after_essentials": 4600.0
+      },
+      {
+        "state": "West Virginia",
+        "real_affordability_index": 78.34,
+        "median_household_income": 52000,
+        "cost_of_living_index": 88.5,
+        "housing_pct_of_income": 20.91,
+        "disposable_income_after_essentials": 8855.0
+      },
+      {
+        "state": "Mississippi",
+        "real_affordability_index": 81.28,
+        "median_household_income": 52000,
+        "cost_of_living_index": 85.3,
+        "housing_pct_of_income": 20.6,
+        "disposable_income_after_essentials": 9510.0
+      },
+      {
+        "state": "Maine",
+        "real_affordability_index": 81.32,
+        "median_household_income": 68000,
+        "cost_of_living_index": 111.5,
+        "housing_pct_of_income": 25.5,
+        "disposable_income_after_essentials": 12335.0
+      },
+      {
+        "state": "New Mexico",
+        "real_affordability_index": 82.05,
+        "median_household_income": 56000,
+        "cost_of_living_index": 91.0,
+        "housing_pct_of_income": 21.99,
+        "disposable_income_after_essentials": 10610.0
+      },
+      {
+        "state": "Louisiana",
+        "real_affordability_index": 82.61,
+        "median_household_income": 57000,
+        "cost_of_living_index": 92.0,
+        "housing_pct_of_income": 21.71,
+        "disposable_income_after_essentials": 11095.0
+      },
+      {
+        "state": "Montana",
+        "real_affordability_index": 83.82,
+        "median_household_income": 65000,
+        "cost_of_living_index": 103.4,
+        "housing_pct_of_income": 26.72,
+        "disposable_income_after_essentials": 13505.0
+      },
+      {
+        "state": "Alaska",
+        "real_affordability_index": 83.92,
+        "median_household_income": 80000,
+        "cost_of_living_index": 127.1,
+        "housing_pct_of_income": 23.53,
+        "disposable_income_after_essentials": 16375.0
+      },
+      {
+        "state": "Kentucky",
+        "real_affordability_index": 83.97,
+        "median_household_income": 58000,
+        "cost_of_living_index": 92.1,
+        "housing_pct_of_income": 20.22,
+        "disposable_income_after_essentials": 13195.0
+      },
+      {
+        "state": "Arkansas",
+        "real_affordability_index": 85.04,
+        "median_household_income": 56000,
+        "cost_of_living_index": 87.8,
+        "housing_pct_of_income": 19.77,
+        "disposable_income_after_essentials": 13010.0
+      }
+    ],
+    "best_value_states": [
+      {
+        "state": "Minnesota",
+        "median_household_income": 85000,
+        "cost_of_living_index": 97.2,
+        "real_affordability_index": 116.6,
+        "affordability_score": 63.39
+      },
+      {
+        "state": "Virginia",
+        "median_household_income": 87000,
+        "cost_of_living_index": 102.5,
+        "real_affordability_index": 113.17,
+        "affordability_score": 61.88
+      },
+      {
+        "state": "Utah",
+        "median_household_income": 85000,
+        "cost_of_living_index": 101.5,
+        "real_affordability_index": 111.66,
+        "affordability_score": 61.23
+      }
+    ],
+    "hidden_expensive_states": [
+      {
+        "state": "Maine",
+        "median_household_income": 68000,
+        "cost_of_living_index": 111.5,
+        "real_affordability_index": 81.32,
+        "housing_pct_of_income": 25.5
+      },
+      {
+        "state": "Montana",
+        "median_household_income": 65000,
+        "cost_of_living_index": 103.4,
+        "real_affordability_index": 83.82,
+        "housing_pct_of_income": 26.72
+      },
+      {
+        "state": "Florida",
+        "median_household_income": 69000,
+        "cost_of_living_index": 100.7,
+        "real_affordability_index": 91.36,
+        "housing_pct_of_income": 23.22
+      },
+      {
+        "state": "Nevada",
+        "median_household_income": 71000,
+        "cost_of_living_index": 101.3,
+        "real_affordability_index": 93.45,
+        "housing_pct_of_income": 22.23
+      }
+    ]
+  },
+  "housing_burden_analysis": {
+    "severely_burdened_over_30pct": {
+      "count": 2,
+      "states": [
+        {
+          "state": "California",
+          "housing_pct_of_income": 31.76,
+          "median_household_income": 91000
+        },
+        {
+          "state": "Hawaii",
+          "housing_pct_of_income": 34.89,
+          "median_household_income": 92000
+        }
+      ]
+    },
+    "moderately_burdened_25_30pct": {
+      "count": 4,
+      "states": [
+        {
+          "state": "Maine",
+          "housing_pct_of_income": 25.5,
+          "median_household_income": 68000
+        },
+        {
+          "state": "Montana",
+          "housing_pct_of_income": 26.72,
+          "median_household_income": 65000
+        },
+        {
+          "state": "New York",
+          "housing_pct_of_income": 27.46,
+          "median_household_income": 81000
+        },
+        {
+          "state": "Oregon",
+          "housing_pct_of_income": 26.15,
+          "median_household_income": 76000
+        }
+      ]
+    },
+    "affordable_under_25pct": {
+      "count": 44,
+      "states": [
+        {
+          "state": "Alabama",
+          "housing_pct_of_income": 18.96,
+          "median_household_income": 59500
+        },
+        {
+          "state": "Alaska",
+          "housing_pct_of_income": 23.53,
+          "median_household_income": 80000
+        },
+        {
+          "state": "Arizona",
+          "housing_pct_of_income": 22.56,
+          "median_household_income": 72000
+        },
+        {
+          "state": "Arkansas",
+          "housing_pct_of_income": 19.77,
+          "median_household_income": 56000
+        },
+        {
+          "state": "Colorado",
+          "housing_pct_of_income": 20.76,
+          "median_household_income": 87000
+        },
+        {
+          "state": "Connecticut",
+          "housing_pct_of_income": 20.15,
+          "median_household_income": 88000
+        },
+        {
+          "state": "Delaware",
+          "housing_pct_of_income": 19.9,
+          "median_household_income": 78000
+        },
+        {
+          "state": "Florida",
+          "housing_pct_of_income": 23.22,
+          "median_household_income": 69000
+        },
+        {
+          "state": "Georgia",
+          "housing_pct_of_income": 18.25,
+          "median_household_income": 71000
+        },
+        {
+          "state": "Idaho",
+          "housing_pct_of_income": 21.96,
+          "median_household_income": 70000
+        },
+        {
+          "state": "Illinois",
+          "housing_pct_of_income": 17.54,
+          "median_household_income": 78000
+        },
+        {
+          "state": "Indiana",
+          "housing_pct_of_income": 17.8,
+          "median_household_income": 67000
+        },
+        {
+          "state": "Iowa",
+          "housing_pct_of_income": 15.9,
+          "median_household_income": 72000
+        },
+        {
+          "state": "Kansas",
+          "housing_pct_of_income": 16.06,
+          "median_household_income": 72000
+        },
+        {
+          "state": "Kentucky",
+          "housing_pct_of_income": 20.22,
+          "median_household_income": 58000
+        },
+        {
+          "state": "Louisiana",
+          "housing_pct_of_income": 21.71,
+          "median_household_income": 57000
+        },
+        {
+          "state": "Maryland",
+          "housing_pct_of_income": 20.27,
+          "median_household_income": 98000
+        },
+        {
+          "state": "Massachusetts",
+          "housing_pct_of_income": 23.94,
+          "median_household_income": 96000
+        },
+        {
+          "state": "Michigan",
+          "housing_pct_of_income": 19.02,
+          "median_household_income": 66000
+        },
+        {
+          "state": "Minnesota",
+          "housing_pct_of_income": 17.4,
+          "median_household_income": 85000
+        },
+        {
+          "state": "Mississippi",
+          "housing_pct_of_income": 20.6,
+          "median_household_income": 52000
+        },
+        {
+          "state": "Missouri",
+          "housing_pct_of_income": 18.76,
+          "median_household_income": 65000
+        },
+        {
+          "state": "Nebraska",
+          "housing_pct_of_income": 16.7,
+          "median_household_income": 74000
+        },
+        {
+          "state": "Nevada",
+          "housing_pct_of_income": 22.23,
+          "median_household_income": 71000
+        },
+        {
+          "state": "New Hampshire",
+          "housing_pct_of_income": 20.97,
+          "median_household_income": 90000
+        },
+        {
+          "state": "New Jersey",
+          "housing_pct_of_income": 21.62,
+          "median_household_income": 92000
+        },
+        {
+          "state": "New Mexico",
+          "housing_pct_of_income": 21.99,
+          "median_household_income": 56000
+        },
+        {
+          "state": "North Carolina",
+          "housing_pct_of_income": 19.79,
+          "median_household_income": 68000
+        },
+        {
+          "state": "North Dakota",
+          "housing_pct_of_income": 16.75,
+          "median_household_income": 73000
+        },
+        {
+          "state": "Ohio",
+          "housing_pct_of_income": 18.23,
+          "median_household_income": 66000
+        },
+        {
+          "state": "Oklahoma",
+          "housing_pct_of_income": 18.05,
+          "median_household_income": 62000
+        },
+        {
+          "state": "Pennsylvania",
+          "housing_pct_of_income": 19.68,
+          "median_household_income": 73000
+        },
+        {
+          "state": "Rhode Island",
+          "housing_pct_of_income": 22.48,
+          "median_household_income": 75000
+        },
+        {
+          "state": "South Carolina",
+          "housing_pct_of_income": 21.0,
+          "median_household_income": 63000
+        },
+        {
+          "state": "South Dakota",
+          "housing_pct_of_income": 17.24,
+          "median_household_income": 69000
+        },
+        {
+          "state": "Tennessee",
+          "housing_pct_of_income": 20.51,
+          "median_household_income": 64000
+        },
+        {
+          "state": "Texas",
+          "housing_pct_of_income": 18.27,
+          "median_household_income": 73000
+        },
+        {
+          "state": "Utah",
+          "housing_pct_of_income": 19.16,
+          "median_household_income": 85000
+        },
+        {
+          "state": "Vermont",
+          "housing_pct_of_income": 23.98,
+          "median_household_income": 74000
+        },
+        {
+          "state": "Virginia",
+          "housing_pct_of_income": 18.69,
+          "median_household_income": 87000
+        },
+        {
+          "state": "Washington",
+          "housing_pct_of_income": 22.13,
+          "median_household_income": 90000
+        },
+        {
+          "state": "West Virginia",
+          "housing_pct_of_income": 20.91,
+          "median_household_income": 52000
+        },
+        {
+          "state": "Wisconsin",
+          "housing_pct_of_income": 17.62,
+          "median_household_income": 72000
+        },
+        {
+          "state": "Wyoming",
+          "housing_pct_of_income": 17.75,
+          "median_household_income": 72000
+        }
+      ]
+    }
+  },
+  "wage_adjusted_insights": {
+    "appear_cheap_but_not_affordable": [
+      {
+        "state": "West Virginia",
+        "cost_of_living_index": 88.5,
+        "median_household_income": 52000,
+        "real_affordability_index": 78.34
+      },
+      {
+        "state": "Mississippi",
+        "cost_of_living_index": 85.3,
+        "median_household_income": 52000,
+        "real_affordability_index": 81.28
+      },
+      {
+        "state": "New Mexico",
+        "cost_of_living_index": 91.0,
+        "median_household_income": 56000,
+        "real_affordability_index": 82.05
+      },
+      {
+        "state": "Louisiana",
+        "cost_of_living_index": 92.0,
+        "median_household_income": 57000,
+        "real_affordability_index": 82.61
+      },
+      {
+        "state": "Kentucky",
+        "cost_of_living_index": 92.1,
+        "median_household_income": 58000,
+        "real_affordability_index": 83.97
+      },
+      {
+        "state": "Arkansas",
+        "cost_of_living_index": 87.8,
+        "median_household_income": 56000,
+        "real_affordability_index": 85.04
+      },
+      {
+        "state": "Alabama",
+        "cost_of_living_index": 88.2,
+        "median_household_income": 59500,
+        "real_affordability_index": 89.95
+      },
+      {
+        "state": "Tennessee",
+        "cost_of_living_index": 90.4,
+        "median_household_income": 64000,
+        "real_affordability_index": 94.4
+      }
+    ],
+    "appear_expensive_but_affordable": [
+      {
+        "state": "Colorado",
+        "cost_of_living_index": 105.4,
+        "median_household_income": 87000,
+        "real_affordability_index": 110.06
+      },
+      {
+        "state": "Maryland",
+        "cost_of_living_index": 119.5,
+        "median_household_income": 98000,
+        "real_affordability_index": 109.34
+      },
+      {
+        "state": "Washington",
+        "cost_of_living_index": 111.6,
+        "median_household_income": 90000,
+        "real_affordability_index": 107.53
+      },
+      {
+        "state": "New Jersey",
+        "cost_of_living_index": 115.2,
+        "median_household_income": 92000,
+        "real_affordability_index": 106.48
+      },
+      {
+        "state": "New Hampshire",
+        "cost_of_living_index": 115.0,
+        "median_household_income": 90000,
+        "real_affordability_index": 104.35
+      },
+      {
+        "state": "Connecticut",
+        "cost_of_living_index": 116.8,
+        "median_household_income": 88000,
+        "real_affordability_index": 100.46
+      }
+    ]
+  },
+  "visualization_specs": {
+    "scatter_income_vs_col": {
+      "type": "scatter_plot",
+      "title": "Median Household Income vs Cost of Living Index",
+      "x_axis": {
+        "variable": "cost_of_living_index",
+        "label": "Cost of Living Index (100 = National Average)",
+        "range": [
+          80,
+          185
+        ]
+      },
+      "y_axis": {
+        "variable": "median_household_income",
+        "label": "Median Household Income ($)",
+        "range": [
+          50000,
+          100000
+        ]
+      },
+      "data_points": [
+        {
+          "state": "Alabama",
+          "median_household_income": 59500,
+          "cost_of_living_index": 88.2,
+          "real_affordability_index": 89.95
+        },
+        {
+          "state": "Alaska",
+          "median_household_income": 80000,
+          "cost_of_living_index": 127.1,
+          "real_affordability_index": 83.92
+        },
+        {
+          "state": "Arizona",
+          "median_household_income": 72000,
+          "cost_of_living_index": 103.5,
+          "real_affordability_index": 92.75
+        },
+        {
+          "state": "Arkansas",
+          "median_household_income": 56000,
+          "cost_of_living_index": 87.8,
+          "real_affordability_index": 85.04
+        },
+        {
+          "state": "California",
+          "median_household_income": 91000,
+          "cost_of_living_index": 142.2,
+          "real_affordability_index": 85.33
+        },
+        {
+          "state": "Colorado",
+          "median_household_income": 87000,
+          "cost_of_living_index": 105.4,
+          "real_affordability_index": 110.06
+        },
+        {
+          "state": "Connecticut",
+          "median_household_income": 88000,
+          "cost_of_living_index": 116.8,
+          "real_affordability_index": 100.46
+        },
+        {
+          "state": "Delaware",
+          "median_household_income": 78000,
+          "cost_of_living_index": 102.3,
+          "real_affordability_index": 101.66
+        },
+        {
+          "state": "Florida",
+          "median_household_income": 69000,
+          "cost_of_living_index": 100.7,
+          "real_affordability_index": 91.36
+        },
+        {
+          "state": "Georgia",
+          "median_household_income": 71000,
+          "cost_of_living_index": 91.3,
+          "real_affordability_index": 103.69
+        },
+        {
+          "state": "Hawaii",
+          "median_household_income": 92000,
+          "cost_of_living_index": 179.0,
+          "real_affordability_index": 68.53
+        },
+        {
+          "state": "Idaho",
+          "median_household_income": 70000,
+          "cost_of_living_index": 97.7,
+          "real_affordability_index": 95.53
+        },
+        {
+          "state": "Illinois",
+          "median_household_income": 78000,
+          "cost_of_living_index": 94.3,
+          "real_affordability_index": 110.29
+        },
+        {
+          "state": "Indiana",
+          "median_household_income": 67000,
+          "cost_of_living_index": 90.4,
+          "real_affordability_index": 98.82
+        },
+        {
+          "state": "Iowa",
+          "median_household_income": 72000,
+          "cost_of_living_index": 89.7,
+          "real_affordability_index": 107.02
+        },
+        {
+          "state": "Kansas",
+          "median_household_income": 72000,
+          "cost_of_living_index": 87.9,
+          "real_affordability_index": 109.22
+        },
+        {
+          "state": "Kentucky",
+          "median_household_income": 58000,
+          "cost_of_living_index": 92.1,
+          "real_affordability_index": 83.97
+        },
+        {
+          "state": "Louisiana",
+          "median_household_income": 57000,
+          "cost_of_living_index": 92.0,
+          "real_affordability_index": 82.61
+        },
+        {
+          "state": "Maine",
+          "median_household_income": 68000,
+          "cost_of_living_index": 111.5,
+          "real_affordability_index": 81.32
+        },
+        {
+          "state": "Maryland",
+          "median_household_income": 98000,
+          "cost_of_living_index": 119.5,
+          "real_affordability_index": 109.34
+        },
+        {
+          "state": "Massachusetts",
+          "median_household_income": 96000,
+          "cost_of_living_index": 131.6,
+          "real_affordability_index": 97.26
+        },
+        {
+          "state": "Michigan",
+          "median_household_income": 66000,
+          "cost_of_living_index": 91.9,
+          "real_affordability_index": 95.76
+        },
+        {
+          "state": "Minnesota",
+          "median_household_income": 85000,
+          "cost_of_living_index": 97.2,
+          "real_affordability_index": 116.6
+        },
+        {
+          "state": "Mississippi",
+          "median_household_income": 52000,
+          "cost_of_living_index": 85.3,
+          "real_affordability_index": 81.28
+        },
+        {
+          "state": "Missouri",
+          "median_household_income": 65000,
+          "cost_of_living_index": 88.4,
+          "real_affordability_index": 98.04
+        },
+        {
+          "state": "Montana",
+          "median_household_income": 65000,
+          "cost_of_living_index": 103.4,
+          "real_affordability_index": 83.82
+        },
+        {
+          "state": "Nebraska",
+          "median_household_income": 74000,
+          "cost_of_living_index": 90.1,
+          "real_affordability_index": 109.51
+        },
+        {
+          "state": "Nevada",
+          "median_household_income": 71000,
+          "cost_of_living_index": 101.3,
+          "real_affordability_index": 93.45
+        },
+        {
+          "state": "New Hampshire",
+          "median_household_income": 90000,
+          "cost_of_living_index": 115.0,
+          "real_affordability_index": 104.35
+        },
+        {
+          "state": "New Jersey",
+          "median_household_income": 92000,
+          "cost_of_living_index": 115.2,
+          "real_affordability_index": 106.48
+        },
+        {
+          "state": "New Mexico",
+          "median_household_income": 56000,
+          "cost_of_living_index": 91.0,
+          "real_affordability_index": 82.05
+        },
+        {
+          "state": "New York",
+          "median_household_income": 81000,
+          "cost_of_living_index": 125.1,
+          "real_affordability_index": 86.33
+        },
+        {
+          "state": "North Carolina",
+          "median_household_income": 68000,
+          "cost_of_living_index": 95.7,
+          "real_affordability_index": 94.74
+        },
+        {
+          "state": "North Dakota",
+          "median_household_income": 73000,
+          "cost_of_living_index": 90.3,
+          "real_affordability_index": 107.79
+        },
+        {
+          "state": "Ohio",
+          "median_household_income": 66000,
+          "cost_of_living_index": 91.3,
+          "real_affordability_index": 96.39
+        },
+        {
+          "state": "Oklahoma",
+          "median_household_income": 62000,
+          "cost_of_living_index": 85.7,
+          "real_affordability_index": 96.46
+        },
+        {
+          "state": "Oregon",
+          "median_household_income": 76000,
+          "cost_of_living_index": 115.1,
+          "real_affordability_index": 88.04
+        },
+        {
+          "state": "Pennsylvania",
+          "median_household_income": 73000,
+          "cost_of_living_index": 99.0,
+          "real_affordability_index": 98.32
+        },
+        {
+          "state": "Rhode Island",
+          "median_household_income": 75000,
+          "cost_of_living_index": 110.5,
+          "real_affordability_index": 90.5
+        },
+        {
+          "state": "South Carolina",
+          "median_household_income": 63000,
+          "cost_of_living_index": 95.3,
+          "real_affordability_index": 88.14
+        },
+        {
+          "state": "South Dakota",
+          "median_household_income": 69000,
+          "cost_of_living_index": 88.3,
+          "real_affordability_index": 104.19
+        },
+        {
+          "state": "Tennessee",
+          "median_household_income": 64000,
+          "cost_of_living_index": 90.4,
+          "real_affordability_index": 94.4
+        },
+        {
+          "state": "Texas",
+          "median_household_income": 73000,
+          "cost_of_living_index": 92.5,
+          "real_affordability_index": 105.23
+        },
+        {
+          "state": "Utah",
+          "median_household_income": 85000,
+          "cost_of_living_index": 101.5,
+          "real_affordability_index": 111.66
+        },
+        {
+          "state": "Vermont",
+          "median_household_income": 74000,
+          "cost_of_living_index": 112.8,
+          "real_affordability_index": 87.47
+        },
+        {
+          "state": "Virginia",
+          "median_household_income": 87000,
+          "cost_of_living_index": 102.5,
+          "real_affordability_index": 113.17
+        },
+        {
+          "state": "Washington",
+          "median_household_income": 90000,
+          "cost_of_living_index": 111.6,
+          "real_affordability_index": 107.53
+        },
+        {
+          "state": "West Virginia",
+          "median_household_income": 52000,
+          "cost_of_living_index": 88.5,
+          "real_affordability_index": 78.34
+        },
+        {
+          "state": "Wisconsin",
+          "median_household_income": 72000,
+          "cost_of_living_index": 93.4,
+          "real_affordability_index": 102.78
+        },
+        {
+          "state": "Wyoming",
+          "median_household_income": 72000,
+          "cost_of_living_index": 92.8,
+          "real_affordability_index": 103.45
+        }
+      ],
+      "color_coding": {
+        "variable": "real_affordability_index",
+        "scale": "diverging",
+        "low_color": "#d73027",
+        "mid_color": "#ffffbf",
+        "high_color": "#1a9850"
+      },
+      "annotations": {
+        "quadrant_lines": {
+          "vertical": 100,
+          "horizontal": 75000
+        },
+        "quadrant_labels": {
+          "top_left": "High Income, Low COL (Best Value)",
+          "top_right": "High Income, High COL",
+          "bottom_left": "Low Income, Low COL",
+          "bottom_right": "Low Income, High COL (Worst Value)"
+        }
+      },
+      "size": "real_affordability_index"
+    },
+    "affordability_heatmap": {
+      "type": "choropleth_map",
+      "title": "Real Affordability Index by State",
+      "variable": "real_affordability_index",
+      "color_scale": {
+        "type": "sequential",
+        "colors": [
+          "#d73027",
+          "#fc8d59",
+          "#fee08b",
+          "#d9ef8b",
+          "#91cf60",
+          "#1a9850"
+        ],
+        "domain": [
+          70,
+          120
+        ],
+        "labels": {
+          "70-80": "Very Unaffordable",
+          "80-90": "Unaffordable",
+          "90-100": "Below Average",
+          "100-110": "Above Average",
+          "110-120": "Affordable",
+          ">120": "Very Affordable"
+        }
+      },
+      "data": [
+        {
+          "state": "Alabama",
+          "real_affordability_index": 89.95,
+          "affordability_score": 53.51
+        },
+        {
+          "state": "Alaska",
+          "real_affordability_index": 83.92,
+          "affordability_score": 49.33
+        },
+        {
+          "state": "Arizona",
+          "real_affordability_index": 92.75,
+          "affordability_score": 53.38
+        },
+        {
+          "state": "Arkansas",
+          "real_affordability_index": 85.04,
+          "affordability_score": 51.14
+        },
+        {
+          "state": "California",
+          "real_affordability_index": 85.33,
+          "affordability_score": 47.07
+        },
+        {
+          "state": "Colorado",
+          "real_affordability_index": 110.06,
+          "affordability_score": 60.16
+        },
+        {
+          "state": "Connecticut",
+          "real_affordability_index": 100.46,
+          "affordability_score": 57.11
+        },
+        {
+          "state": "Delaware",
+          "real_affordability_index": 101.66,
+          "affordability_score": 57.63
+        },
+        {
+          "state": "Florida",
+          "real_affordability_index": 91.36,
+          "affordability_score": 52.59
+        },
+        {
+          "state": "Georgia",
+          "real_affordability_index": 103.69,
+          "affordability_score": 58.91
+        },
+        {
+          "state": "Hawaii",
+          "real_affordability_index": 68.53,
+          "affordability_score": 37.42
+        },
+        {
+          "state": "Idaho",
+          "real_affordability_index": 95.53,
+          "affordability_score": 54.66
+        },
+        {
+          "state": "Illinois",
+          "real_affordability_index": 110.29,
+          "affordability_score": 61.36
+        },
+        {
+          "state": "Indiana",
+          "real_affordability_index": 98.82,
+          "affordability_score": 57.34
+        },
+        {
+          "state": "Iowa",
+          "real_affordability_index": 107.02,
+          "affordability_score": 60.87
+        },
+        {
+          "state": "Kansas",
+          "real_affordability_index": 109.22,
+          "affordability_score": 61.53
+        },
+        {
+          "state": "Kentucky",
+          "real_affordability_index": 83.97,
+          "affordability_score": 50.51
+        },
+        {
+          "state": "Louisiana",
+          "real_affordability_index": 82.61,
+          "affordability_score": 49.37
+        },
+        {
+          "state": "Maine",
+          "real_affordability_index": 81.32,
+          "affordability_score": 47.45
+        },
+        {
+          "state": "Maryland",
+          "real_affordability_index": 109.34,
+          "affordability_score": 60.1
+        },
+        {
+          "state": "Massachusetts",
+          "real_affordability_index": 97.26,
+          "affordability_score": 54.62
+        },
+        {
+          "state": "Michigan",
+          "real_affordability_index": 95.76,
+          "affordability_score": 55.77
+        },
+        {
+          "state": "Minnesota",
+          "real_affordability_index": 116.6,
+          "affordability_score": 63.39
+        },
+        {
+          "state": "Mississippi",
+          "real_affordability_index": 81.28,
+          "affordability_score": 49.15
+        },
+        {
+          "state": "Missouri",
+          "real_affordability_index": 98.04,
+          "affordability_score": 56.72
+        },
+        {
+          "state": "Montana",
+          "real_affordability_index": 83.82,
+          "affordability_score": 48.16
+        },
+        {
+          "state": "Nebraska",
+          "real_affordability_index": 109.51,
+          "affordability_score": 61.4
+        },
+        {
+          "state": "Nevada",
+          "real_affordability_index": 93.45,
+          "affordability_score": 53.77
+        },
+        {
+          "state": "New Hampshire",
+          "real_affordability_index": 104.35,
+          "affordability_score": 58.19
+        },
+        {
+          "state": "New Jersey",
+          "real_affordability_index": 106.48,
+          "affordability_score": 58.68
+        },
+        {
+          "state": "New Mexico",
+          "real_affordability_index": 82.05,
+          "affordability_score": 49.02
+        },
+        {
+          "state": "New York",
+          "real_affordability_index": 86.33,
+          "affordability_score": 49.01
+        },
+        {
+          "state": "North Carolina",
+          "real_affordability_index": 94.74,
+          "affordability_score": 55.12
+        },
+        {
+          "state": "North Dakota",
+          "real_affordability_index": 107.79,
+          "affordability_score": 60.82
+        },
+        {
+          "state": "Ohio",
+          "real_affordability_index": 96.39,
+          "affordability_score": 56.29
+        },
+        {
+          "state": "Oklahoma",
+          "real_affordability_index": 96.46,
+          "affordability_score": 56.38
+        },
+        {
+          "state": "Oregon",
+          "real_affordability_index": 88.04,
+          "affordability_score": 50.2
+        },
+        {
+          "state": "Pennsylvania",
+          "real_affordability_index": 98.32,
+          "affordability_score": 56.5
+        },
+        {
+          "state": "Rhode Island",
+          "real_affordability_index": 90.5,
+          "affordability_score": 52.5
+        },
+        {
+          "state": "South Carolina",
+          "real_affordability_index": 88.14,
+          "affordability_score": 52.05
+        },
+        {
+          "state": "South Dakota",
+          "real_affordability_index": 104.19,
+          "affordability_score": 59.44
+        },
+        {
+          "state": "Tennessee",
+          "real_affordability_index": 94.4,
+          "affordability_score": 54.73
+        },
+        {
+          "state": "Texas",
+          "real_affordability_index": 105.23,
+          "affordability_score": 59.43
+        },
+        {
+          "state": "Utah",
+          "real_affordability_index": 111.66,
+          "affordability_score": 61.23
+        },
+        {
+          "state": "Vermont",
+          "real_affordability_index": 87.47,
+          "affordability_score": 50.72
+        },
+        {
+          "state": "Virginia",
+          "real_affordability_index": 113.17,
+          "affordability_score": 61.88
+        },
+        {
+          "state": "Washington",
+          "real_affordability_index": 107.53,
+          "affordability_score": 58.85
+        },
+        {
+          "state": "West Virginia",
+          "real_affordability_index": 78.34,
+          "affordability_score": 47.63
+        },
+        {
+          "state": "Wisconsin",
+          "real_affordability_index": 102.78,
+          "affordability_score": 58.82
+        },
+        {
+          "state": "Wyoming",
+          "real_affordability_index": 103.45,
+          "affordability_score": 59.0
+        }
+      ]
+    },
+    "top_10_most_affordable": {
+      "type": "horizontal_bar_chart",
+      "title": "Top 10 Most Affordable States (Real Affordability Index)",
+      "orientation": "horizontal",
+      "data": [
+        {
+          "state": "Minnesota",
+          "real_affordability_index": 116.6,
+          "median_household_income": 85000,
+          "cost_of_living_index": 97.2
+        },
+        {
+          "state": "Virginia",
+          "real_affordability_index": 113.17,
+          "median_household_income": 87000,
+          "cost_of_living_index": 102.5
+        },
+        {
+          "state": "Utah",
+          "real_affordability_index": 111.66,
+          "median_household_income": 85000,
+          "cost_of_living_index": 101.5
+        },
+        {
+          "state": "Illinois",
+          "real_affordability_index": 110.29,
+          "median_household_income": 78000,
+          "cost_of_living_index": 94.3
+        },
+        {
+          "state": "Colorado",
+          "real_affordability_index": 110.06,
+          "median_household_income": 87000,
+          "cost_of_living_index": 105.4
+        },
+        {
+          "state": "Nebraska",
+          "real_affordability_index": 109.51,
+          "median_household_income": 74000,
+          "cost_of_living_index": 90.1
+        },
+        {
+          "state": "Maryland",
+          "real_affordability_index": 109.34,
+          "median_household_income": 98000,
+          "cost_of_living_index": 119.5
+        },
+        {
+          "state": "Kansas",
+          "real_affordability_index": 109.22,
+          "median_household_income": 72000,
+          "cost_of_living_index": 87.9
+        },
+        {
+          "state": "North Dakota",
+          "real_affordability_index": 107.79,
+          "median_household_income": 73000,
+          "cost_of_living_index": 90.3
+        },
+        {
+          "state": "Washington",
+          "real_affordability_index": 107.53,
+          "median_household_income": 90000,
+          "cost_of_living_index": 111.6
+        }
+      ],
+      "x_axis": {
+        "variable": "real_affordability_index",
+        "label": "Real Affordability Index (100 = National Average)"
+      },
+      "y_axis": {
+        "variable": "state",
+        "label": "State"
+      },
+      "color": "#1a9850"
+    },
+    "top_10_least_affordable": {
+      "type": "horizontal_bar_chart",
+      "title": "Top 10 Least Affordable States (Real Affordability Index)",
+      "orientation": "horizontal",
+      "data": [
+        {
+          "state": "Hawaii",
+          "real_affordability_index": 68.53,
+          "median_household_income": 92000,
+          "cost_of_living_index": 179.0
+        },
+        {
+          "state": "West Virginia",
+          "real_affordability_index": 78.34,
+          "median_household_income": 52000,
+          "cost_of_living_index": 88.5
+        },
+        {
+          "state": "Mississippi",
+          "real_affordability_index": 81.28,
+          "median_household_income": 52000,
+          "cost_of_living_index": 85.3
+        },
+        {
+          "state": "Maine",
+          "real_affordability_index": 81.32,
+          "median_household_income": 68000,
+          "cost_of_living_index": 111.5
+        },
+        {
+          "state": "New Mexico",
+          "real_affordability_index": 82.05,
+          "median_household_income": 56000,
+          "cost_of_living_index": 91.0
+        },
+        {
+          "state": "Louisiana",
+          "real_affordability_index": 82.61,
+          "median_household_income": 57000,
+          "cost_of_living_index": 92.0
+        },
+        {
+          "state": "Montana",
+          "real_affordability_index": 83.82,
+          "median_household_income": 65000,
+          "cost_of_living_index": 103.4
+        },
+        {
+          "state": "Alaska",
+          "real_affordability_index": 83.92,
+          "median_household_income": 80000,
+          "cost_of_living_index": 127.1
+        },
+        {
+          "state": "Kentucky",
+          "real_affordability_index": 83.97,
+          "median_household_income": 58000,
+          "cost_of_living_index": 92.1
+        },
+        {
+          "state": "Arkansas",
+          "real_affordability_index": 85.04,
+          "median_household_income": 56000,
+          "cost_of_living_index": 87.8
+        }
+      ],
+      "x_axis": {
+        "variable": "real_affordability_index",
+        "label": "Real Affordability Index (100 = National Average)"
+      },
+      "y_axis": {
+        "variable": "state",
+        "label": "State"
+      },
+      "color": "#d73027"
+    },
+    "housing_burden_chart": {
+      "type": "stacked_bar_chart",
+      "title": "Housing Cost Burden by State",
+      "categories": [
+        "Severely Burdened (>30%)",
+        "Moderately Burdened (25-30%)",
+        "Affordable (<25%)"
+      ],
+      "data": {
+        "severely_burdened": [
+          "California",
+          "Hawaii"
+        ],
+        "moderately_burdened": [
+          "Maine",
+          "Montana",
+          "New York",
+          "Oregon"
+        ],
+        "affordable": [
+          "Alabama",
+          "Alaska",
+          "Arizona",
+          "Arkansas",
+          "Colorado",
+          "Connecticut",
+          "Delaware",
+          "Florida",
+          "Georgia",
+          "Idaho",
+          "Illinois",
+          "Indiana",
+          "Iowa",
+          "Kansas",
+          "Kentucky",
+          "Louisiana",
+          "Maryland",
+          "Massachusetts",
+          "Michigan",
+          "Minnesota",
+          "Mississippi",
+          "Missouri",
+          "Nebraska",
+          "Nevada",
+          "New Hampshire",
+          "New Jersey",
+          "New Mexico",
+          "North Carolina",
+          "North Dakota",
+          "Ohio",
+          "Oklahoma",
+          "Pennsylvania",
+          "Rhode Island",
+          "South Carolina",
+          "South Dakota",
+          "Tennessee",
+          "Texas",
+          "Utah",
+          "Vermont",
+          "Virginia",
+          "Washington",
+          "West Virginia",
+          "Wisconsin",
+          "Wyoming"
+        ]
+      },
+      "colors": [
+        "#d73027",
+        "#fc8d59",
+        "#1a9850"
+      ]
+    },
+    "disposable_income_comparison": {
+      "type": "grouped_bar_chart",
+      "title": "Top 10 States by Disposable Income After Essential Costs",
+      "data": [
+        {
+          "state": "Maryland",
+          "disposable_income_after_essentials": 38660.0,
+          "median_household_income": 98000
+        },
+        {
+          "state": "Minnesota",
+          "disposable_income_after_essentials": 36085.0,
+          "median_household_income": 85000
+        },
+        {
+          "state": "Virginia",
+          "disposable_income_after_essentials": 35915.0,
+          "median_household_income": 87000
+        },
+        {
+          "state": "Utah",
+          "disposable_income_after_essentials": 34480.0,
+          "median_household_income": 85000
+        },
+        {
+          "state": "Washington",
+          "disposable_income_after_essentials": 34100.0,
+          "median_household_income": 90000
+        },
+        {
+          "state": "New Jersey",
+          "disposable_income_after_essentials": 34030.0,
+          "median_household_income": 92000
+        },
+        {
+          "state": "Colorado",
+          "disposable_income_after_essentials": 34010.0,
+          "median_household_income": 87000
+        },
+        {
+          "state": "New Hampshire",
+          "disposable_income_after_essentials": 33155.0,
+          "median_household_income": 90000
+        },
+        {
+          "state": "Massachusetts",
+          "disposable_income_after_essentials": 30845.0,
+          "median_household_income": 96000
+        },
+        {
+          "state": "Illinois",
+          "disposable_income_after_essentials": 30545.0,
+          "median_household_income": 78000
+        }
+      ],
+      "x_axis": "state",
+      "y_axis": "disposable_income_after_essentials",
+      "secondary_y": "median_household_income"
+    }
+  },
+  "summary_statistics": {
+    "average_real_affordability_index": 96.29,
+    "median_real_affordability_index": 96.42,
+    "std_dev_real_affordability_index": 10.88,
+    "average_housing_pct_income": 20.93,
+    "average_disposable_income": 22418.7,
+    "range_rai": {
+      "min": 68.53,
+      "max": 116.6
+    }
+  }
+}

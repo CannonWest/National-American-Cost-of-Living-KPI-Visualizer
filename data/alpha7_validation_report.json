@@ -1,0 +1,2205 @@
+{
+  "validation_metadata": {
+    "timestamp": "2026-02-02T08:27:40.788127",
+    "validator_agent": "Alpha-7",
+    "validation_type": "Cost of Living Data Cross-Validation",
+    "data_sources_validated": [
+      "Zillow Home Value Index Q2 2025",
+      "HUD Fair Market Rent FY2025",
+      "BEA Regional Price Parities 2024",
+      "WalletHub Tax Burden 2025",
+      "ValuePenguin Healthcare Premiums 2025"
+    ]
+  },
+  "data_completeness": {
+    "total_states_expected": 51,
+    "sources": {
+      "zillow_home_value": {
+        "complete": 51,
+        "percentage": 100
+      },
+      "hud_fmr": {
+        "complete": 51,
+        "percentage": 100
+      },
+      "bea_rpp": {
+        "complete": 51,
+        "percentage": 100
+      },
+      "tax_burden": {
+        "complete": 50,
+        "percentage": 98
+      },
+      "healthcare_costs": {
+        "complete": 50,
+        "percentage": 98
+      }
+    },
+    "missing_data": [
+      "District of Columbia: tax_burden, healthcare_costs"
+    ]
+  },
+  "housing_cost_validation": {
+    "methodology": "Cross-validated Zillow Home Values, HUD Fair Market Rents, and BEA Regional Price Parities",
+    "states_validated": 51,
+    "high_variance_states": 34,
+    "average_confidence_score": 81.1,
+    "state_details": {
+      "Alabama": {
+        "zillow_rank": 8,
+        "hud_rank": 4,
+        "bea_rank": 4,
+        "avg_rank": 5.3,
+        "rank_variance": 2.7,
+        "confidence_score": 89.3
+      },
+      "Alaska": {
+        "zillow_rank": 32,
+        "hud_rank": 40,
+        "bea_rank": 48,
+        "avg_rank": 40.0,
+        "rank_variance": 8.0,
+        "confidence_score": 68.0
+      },
+      "Arizona": {
+        "zillow_rank": 37,
+        "hud_rank": 37,
+        "bea_rank": 32,
+        "avg_rank": 35.3,
+        "rank_variance": 3.3,
+        "confidence_score": 86.7
+      },
+      "Arkansas": {
+        "zillow_rank": 6,
+        "hud_rank": 1,
+        "bea_rank": 3,
+        "avg_rank": 3.3,
+        "rank_variance": 2.7,
+        "confidence_score": 89.3
+      },
+      "California": {
+        "zillow_rank": 51,
+        "hud_rank": 47,
+        "bea_rank": 49,
+        "avg_rank": 49.0,
+        "rank_variance": 2.0,
+        "confidence_score": 92.0
+      },
+      "Colorado": {
+        "zillow_rank": 46,
+        "hud_rank": 36,
+        "bea_rank": 40,
+        "avg_rank": 40.7,
+        "rank_variance": 5.3,
+        "confidence_score": 78.7
+      },
+      "Connecticut": {
+        "zillow_rank": 30,
+        "hud_rank": 46,
+        "bea_rank": 39,
+        "avg_rank": 38.3,
+        "rank_variance": 8.3,
+        "confidence_score": 66.7
+      },
+      "Delaware": {
+        "zillow_rank": 26,
+        "hud_rank": 42,
+        "bea_rank": 27,
+        "avg_rank": 31.7,
+        "rank_variance": 10.3,
+        "confidence_score": 58.7
+      },
+      "Florida": {
+        "zillow_rank": 29,
+        "hud_rank": 39,
+        "bea_rank": 36,
+        "avg_rank": 34.7,
+        "rank_variance": 5.7,
+        "confidence_score": 77.3
+      },
+      "Georgia": {
+        "zillow_rank": 21,
+        "hud_rank": 27,
+        "bea_rank": 23,
+        "avg_rank": 23.7,
+        "rank_variance": 3.3,
+        "confidence_score": 86.7
+      },
+      "Hawaii": {
+        "zillow_rank": 50,
+        "hud_rank": 50,
+        "bea_rank": 50,
+        "avg_rank": 50.0,
+        "rank_variance": 0.0,
+        "confidence_score": 100.0
+      },
+      "Idaho": {
+        "zillow_rank": 36,
+        "hud_rank": 25,
+        "bea_rank": 30,
+        "avg_rank": 30.3,
+        "rank_variance": 5.7,
+        "confidence_score": 77.3
+      },
+      "Illinois": {
+        "zillow_rank": 11,
+        "hud_rank": 15,
+        "bea_rank": 29,
+        "avg_rank": 18.3,
+        "rank_variance": 10.7,
+        "confidence_score": 57.3
+      },
+      "Indiana": {
+        "zillow_rank": 9,
+        "hud_rank": 17,
+        "bea_rank": 6,
+        "avg_rank": 10.7,
+        "rank_variance": 6.3,
+        "confidence_score": 74.7
+      },
+      "Iowa": {
+        "zillow_rank": 4,
+        "hud_rank": 7,
+        "bea_rank": 8,
+        "avg_rank": 6.3,
+        "rank_variance": 2.3,
+        "confidence_score": 90.7
+      },
+      "Kansas": {
+        "zillow_rank": 13,
+        "hud_rank": 6,
+        "bea_rank": 11,
+        "avg_rank": 10.0,
+        "rank_variance": 4.0,
+        "confidence_score": 84.0
+      },
+      "Kentucky": {
+        "zillow_rank": 10,
+        "hud_rank": 11,
+        "bea_rank": 5,
+        "avg_rank": 8.7,
+        "rank_variance": 3.7,
+        "confidence_score": 85.3
+      },
+      "Louisiana": {
+        "zillow_rank": 7,
+        "hud_rank": 20,
+        "bea_rank": 10,
+        "avg_rank": 12.3,
+        "rank_variance": 7.7,
+        "confidence_score": 69.3
+      },
+      "Maine": {
+        "zillow_rank": 31,
+        "hud_rank": 31,
+        "bea_rank": 31,
+        "avg_rank": 31.0,
+        "rank_variance": 0.0,
+        "confidence_score": 100.0
+      },
+      "Maryland": {
+        "zillow_rank": 39,
+        "hud_rank": 45,
+        "bea_rank": 43,
+        "avg_rank": 42.3,
+        "rank_variance": 3.3,
+        "confidence_score": 86.7
+      },
+      "Massachusetts": {
+        "zillow_rank": 49,
+        "hud_rank": 49,
+        "bea_rank": 47,
+        "avg_rank": 48.3,
+        "rank_variance": 1.3,
+        "confidence_score": 94.7
+      },
+      "Michigan": {
+        "zillow_rank": 14,
+        "hud_rank": 18,
+        "bea_rank": 16,
+        "avg_rank": 16.0,
+        "rank_variance": 2.0,
+        "confidence_score": 92.0
+      },
+      "Minnesota": {
+        "zillow_rank": 27,
+        "hud_rank": 21,
+        "bea_rank": 26,
+        "avg_rank": 24.7,
+        "rank_variance": 3.7,
+        "confidence_score": 85.3
+      },
+      "Mississippi": {
+        "zillow_rank": 2,
+        "hud_rank": 12,
+        "bea_rank": 1,
+        "avg_rank": 5.0,
+        "rank_variance": 7.0,
+        "confidence_score": 72.0
+      },
+      "Missouri": {
+        "zillow_rank": 15,
+        "hud_rank": 2,
+        "bea_rank": 14,
+        "avg_rank": 10.3,
+        "rank_variance": 8.3,
+        "confidence_score": 66.7
+      },
+      "Montana": {
+        "zillow_rank": 41,
+        "hud_rank": 23,
+        "bea_rank": 25,
+        "avg_rank": 29.7,
+        "rank_variance": 11.3,
+        "confidence_score": 54.7
+      },
+      "Nebraska": {
+        "zillow_rank": 16,
+        "hud_rank": 8,
+        "bea_rank": 13,
+        "avg_rank": 12.3,
+        "rank_variance": 4.3,
+        "confidence_score": 82.7
+      },
+      "Nevada": {
+        "zillow_rank": 42,
+        "hud_rank": 35,
+        "bea_rank": 37,
+        "avg_rank": 38.0,
+        "rank_variance": 4.0,
+        "confidence_score": 84.0
+      },
+      "New Hampshire": {
+        "zillow_rank": 40,
+        "hud_rank": 43,
+        "bea_rank": 38,
+        "avg_rank": 40.3,
+        "rank_variance": 2.7,
+        "confidence_score": 89.3
+      },
+      "New Jersey": {
+        "zillow_rank": 44,
+        "hud_rank": 48,
+        "bea_rank": 45,
+        "avg_rank": 45.7,
+        "rank_variance": 2.3,
+        "confidence_score": 90.7
+      },
+      "New Mexico": {
+        "zillow_rank": 23,
+        "hud_rank": 16,
+        "bea_rank": 20,
+        "avg_rank": 19.7,
+        "rank_variance": 3.7,
+        "confidence_score": 85.3
+      },
+      "New York": {
+        "zillow_rank": 38,
+        "hud_rank": 41,
+        "bea_rank": 46,
+        "avg_rank": 41.7,
+        "rank_variance": 4.3,
+        "confidence_score": 82.7
+      },
+      "North Carolina": {
+        "zillow_rank": 22,
+        "hud_rank": 28,
+        "bea_rank": 21,
+        "avg_rank": 23.7,
+        "rank_variance": 4.3,
+        "confidence_score": 82.7
+      },
+      "North Dakota": {
+        "zillow_rank": 17,
+        "hud_rank": 10,
+        "bea_rank": 15,
+        "avg_rank": 14.0,
+        "rank_variance": 4.0,
+        "confidence_score": 84.0
+      },
+      "Ohio": {
+        "zillow_rank": 3,
+        "hud_rank": 14,
+        "bea_rank": 12,
+        "avg_rank": 9.7,
+        "rank_variance": 6.7,
+        "confidence_score": 73.3
+      },
+      "Oklahoma": {
+        "zillow_rank": 5,
+        "hud_rank": 9,
+        "bea_rank": 7,
+        "avg_rank": 7.0,
+        "rank_variance": 2.0,
+        "confidence_score": 92.0
+      },
+      "Oregon": {
+        "zillow_rank": 43,
+        "hud_rank": 34,
+        "bea_rank": 42,
+        "avg_rank": 39.7,
+        "rank_variance": 5.7,
+        "confidence_score": 77.3
+      },
+      "Pennsylvania": {
+        "zillow_rank": 12,
+        "hud_rank": 29,
+        "bea_rank": 28,
+        "avg_rank": 23.0,
+        "rank_variance": 11.0,
+        "confidence_score": 56.0
+      },
+      "Rhode Island": {
+        "zillow_rank": 35,
+        "hud_rank": 44,
+        "bea_rank": 41,
+        "avg_rank": 40.0,
+        "rank_variance": 5.0,
+        "confidence_score": 80.0
+      },
+      "South Carolina": {
+        "zillow_rank": 20,
+        "hud_rank": 26,
+        "bea_rank": 17,
+        "avg_rank": 21.0,
+        "rank_variance": 5.0,
+        "confidence_score": 80.0
+      },
+      "South Dakota": {
+        "zillow_rank": 18,
+        "hud_rank": 3,
+        "bea_rank": 9,
+        "avg_rank": 10.0,
+        "rank_variance": 8.0,
+        "confidence_score": 68.0
+      },
+      "Tennessee": {
+        "zillow_rank": 25,
+        "hud_rank": 24,
+        "bea_rank": 18,
+        "avg_rank": 22.3,
+        "rank_variance": 4.3,
+        "confidence_score": 82.7
+      },
+      "Texas": {
+        "zillow_rank": 19,
+        "hud_rank": 22,
+        "bea_rank": 24,
+        "avg_rank": 21.7,
+        "rank_variance": 2.7,
+        "confidence_score": 89.3
+      },
+      "Utah": {
+        "zillow_rank": 45,
+        "hud_rank": 30,
+        "bea_rank": 34,
+        "avg_rank": 36.3,
+        "rank_variance": 8.7,
+        "confidence_score": 65.3
+      },
+      "Vermont": {
+        "zillow_rank": 33,
+        "hud_rank": 33,
+        "bea_rank": 35,
+        "avg_rank": 33.7,
+        "rank_variance": 1.3,
+        "confidence_score": 94.7
+      },
+      "Virginia": {
+        "zillow_rank": 34,
+        "hud_rank": 32,
+        "bea_rank": 33,
+        "avg_rank": 33.0,
+        "rank_variance": 1.0,
+        "confidence_score": 96.0
+      },
+      "Washington": {
+        "zillow_rank": 47,
+        "hud_rank": 38,
+        "bea_rank": 44,
+        "avg_rank": 43.0,
+        "rank_variance": 5.0,
+        "confidence_score": 80.0
+      },
+      "West Virginia": {
+        "zillow_rank": 1,
+        "hud_rank": 5,
+        "bea_rank": 2,
+        "avg_rank": 2.7,
+        "rank_variance": 2.3,
+        "confidence_score": 90.7
+      },
+      "Wisconsin": {
+        "zillow_rank": 24,
+        "hud_rank": 19,
+        "bea_rank": 19,
+        "avg_rank": 20.7,
+        "rank_variance": 3.3,
+        "confidence_score": 86.7
+      },
+      "Wyoming": {
+        "zillow_rank": 28,
+        "hud_rank": 13,
+        "bea_rank": 22,
+        "avg_rank": 21.0,
+        "rank_variance": 8.0,
+        "confidence_score": 68.0
+      },
+      "District of Columbia": {
+        "zillow_rank": 48,
+        "hud_rank": 51,
+        "bea_rank": 51,
+        "avg_rank": 50.0,
+        "rank_variance": 2.0,
+        "confidence_score": 92.0
+      }
+    }
+  },
+  "tax_burden_validation": {
+    "methodology": "Statistical outlier detection using z-scores",
+    "states_validated": 50,
+    "outliers_identified": 3,
+    "average_confidence_score": 85.7,
+    "state_details": {
+      "Hawaii": {
+        "tax_burden_pct": 13.92,
+        "z_score": 3.04,
+        "confidence_score": 39.3
+      },
+      "New York": {
+        "tax_burden_pct": 13.56,
+        "z_score": 2.82,
+        "confidence_score": 43.5
+      },
+      "Vermont": {
+        "tax_burden_pct": 11.53,
+        "z_score": 1.64,
+        "confidence_score": 67.3
+      },
+      "California": {
+        "tax_burden_pct": 11.0,
+        "z_score": 1.32,
+        "confidence_score": 73.5
+      },
+      "Maine": {
+        "tax_burden_pct": 10.64,
+        "z_score": 1.11,
+        "confidence_score": 77.7
+      },
+      "New Jersey": {
+        "tax_burden_pct": 10.3,
+        "z_score": 0.91,
+        "confidence_score": 81.7
+      },
+      "Illinois": {
+        "tax_burden_pct": 10.22,
+        "z_score": 0.87,
+        "confidence_score": 82.6
+      },
+      "Rhode Island": {
+        "tax_burden_pct": 10.08,
+        "z_score": 0.79,
+        "confidence_score": 84.3
+      },
+      "Maryland": {
+        "tax_burden_pct": 10.04,
+        "z_score": 0.76,
+        "confidence_score": 84.8
+      },
+      "Connecticut": {
+        "tax_burden_pct": 9.9,
+        "z_score": 0.68,
+        "confidence_score": 86.4
+      },
+      "Minnesota": {
+        "tax_burden_pct": 9.72,
+        "z_score": 0.58,
+        "confidence_score": 88.5
+      },
+      "New Mexico": {
+        "tax_burden_pct": 9.62,
+        "z_score": 0.52,
+        "confidence_score": 89.7
+      },
+      "Massachusetts": {
+        "tax_burden_pct": 9.57,
+        "z_score": 0.49,
+        "confidence_score": 90.3
+      },
+      "Utah": {
+        "tax_burden_pct": 9.46,
+        "z_score": 0.42,
+        "confidence_score": 91.5
+      },
+      "Ohio": {
+        "tax_burden_pct": 9.36,
+        "z_score": 0.36,
+        "confidence_score": 92.7
+      },
+      "Kansas": {
+        "tax_burden_pct": 9.33,
+        "z_score": 0.35,
+        "confidence_score": 93.1
+      },
+      "Iowa": {
+        "tax_burden_pct": 9.23,
+        "z_score": 0.29,
+        "confidence_score": 94.2
+      },
+      "Indiana": {
+        "tax_burden_pct": 9.09,
+        "z_score": 0.21,
+        "confidence_score": 95.9
+      },
+      "Mississippi": {
+        "tax_burden_pct": 9.06,
+        "z_score": 0.19,
+        "confidence_score": 96.2
+      },
+      "Oregon": {
+        "tax_burden_pct": 9.06,
+        "z_score": 0.19,
+        "confidence_score": 96.2
+      },
+      "Louisiana": {
+        "tax_burden_pct": 8.94,
+        "z_score": 0.12,
+        "confidence_score": 97.6
+      },
+      "Kentucky": {
+        "tax_burden_pct": 8.93,
+        "z_score": 0.11,
+        "confidence_score": 97.8
+      },
+      "Virginia": {
+        "tax_burden_pct": 8.86,
+        "z_score": 0.07,
+        "confidence_score": 98.6
+      },
+      "West Virginia": {
+        "tax_burden_pct": 8.85,
+        "z_score": 0.07,
+        "confidence_score": 98.7
+      },
+      "Nebraska": {
+        "tax_burden_pct": 8.78,
+        "z_score": 0.02,
+        "confidence_score": 99.5
+      },
+      "Colorado": {
+        "tax_burden_pct": 8.73,
+        "z_score": -0.0,
+        "confidence_score": 99.9
+      },
+      "Nevada": {
+        "tax_burden_pct": 8.62,
+        "z_score": -0.07,
+        "confidence_score": 98.6
+      },
+      "Washington": {
+        "tax_burden_pct": 8.61,
+        "z_score": -0.08,
+        "confidence_score": 98.5
+      },
+      "Arkansas": {
+        "tax_burden_pct": 8.61,
+        "z_score": -0.08,
+        "confidence_score": 98.5
+      },
+      "Pennsylvania": {
+        "tax_burden_pct": 8.58,
+        "z_score": -0.09,
+        "confidence_score": 98.1
+      },
+      "Georgia": {
+        "tax_burden_pct": 8.47,
+        "z_score": -0.16,
+        "confidence_score": 96.9
+      },
+      "Wisconsin": {
+        "tax_burden_pct": 8.31,
+        "z_score": -0.25,
+        "confidence_score": 95.0
+      },
+      "Michigan": {
+        "tax_burden_pct": 8.25,
+        "z_score": -0.29,
+        "confidence_score": 94.3
+      },
+      "Arizona": {
+        "tax_burden_pct": 8.22,
+        "z_score": -0.3,
+        "confidence_score": 93.9
+      },
+      "North Carolina": {
+        "tax_burden_pct": 8.18,
+        "z_score": -0.33,
+        "confidence_score": 93.5
+      },
+      "South Carolina": {
+        "tax_burden_pct": 8.15,
+        "z_score": -0.34,
+        "confidence_score": 93.1
+      },
+      "Alabama": {
+        "tax_burden_pct": 7.99,
+        "z_score": -0.44,
+        "confidence_score": 91.2
+      },
+      "Montana": {
+        "tax_burden_pct": 7.87,
+        "z_score": -0.51,
+        "confidence_score": 89.8
+      },
+      "Missouri": {
+        "tax_burden_pct": 7.83,
+        "z_score": -0.53,
+        "confidence_score": 89.4
+      },
+      "Texas": {
+        "tax_burden_pct": 7.77,
+        "z_score": -0.57,
+        "confidence_score": 88.7
+      },
+      "Idaho": {
+        "tax_burden_pct": 7.54,
+        "z_score": -0.7,
+        "confidence_score": 86.0
+      },
+      "Oklahoma": {
+        "tax_burden_pct": 7.01,
+        "z_score": -1.01,
+        "confidence_score": 79.8
+      },
+      "North Dakota": {
+        "tax_burden_pct": 6.61,
+        "z_score": -1.25,
+        "confidence_score": 75.1
+      },
+      "Delaware": {
+        "tax_burden_pct": 6.52,
+        "z_score": -1.3,
+        "confidence_score": 74.0
+      },
+      "Florida": {
+        "tax_burden_pct": 6.49,
+        "z_score": -1.32,
+        "confidence_score": 73.7
+      },
+      "South Dakota": {
+        "tax_burden_pct": 6.46,
+        "z_score": -1.33,
+        "confidence_score": 73.3
+      },
+      "Tennessee": {
+        "tax_burden_pct": 6.38,
+        "z_score": -1.38,
+        "confidence_score": 72.4
+      },
+      "New Hampshire": {
+        "tax_burden_pct": 5.94,
+        "z_score": -1.64,
+        "confidence_score": 67.2
+      },
+      "Wyoming": {
+        "tax_burden_pct": 5.79,
+        "z_score": -1.73,
+        "confidence_score": 65.5
+      },
+      "Alaska": {
+        "tax_burden_pct": 4.93,
+        "z_score": -2.23,
+        "confidence_score": 55.4
+      }
+    }
+  },
+  "healthcare_validation": {
+    "methodology": "Statistical outlier detection using z-scores",
+    "states_validated": 50,
+    "outliers_identified": 4,
+    "average_confidence_score": 86.7,
+    "state_details": {
+      "Alabama": {
+        "monthly_premium": 564,
+        "z_score": -0.36,
+        "confidence_score": 92.8
+      },
+      "Alaska": {
+        "monthly_premium": 1088,
+        "z_score": 2.94,
+        "confidence_score": 41.3
+      },
+      "Arizona": {
+        "monthly_premium": 529,
+        "z_score": -0.58,
+        "confidence_score": 88.4
+      },
+      "Arkansas": {
+        "monthly_premium": 494,
+        "z_score": -0.8,
+        "confidence_score": 83.9
+      },
+      "California": {
+        "monthly_premium": 656,
+        "z_score": 0.22,
+        "confidence_score": 95.7
+      },
+      "Colorado": {
+        "monthly_premium": 554,
+        "z_score": -0.42,
+        "confidence_score": 91.5
+      },
+      "Connecticut": {
+        "monthly_premium": 708,
+        "z_score": 0.54,
+        "confidence_score": 89.1
+      },
+      "Delaware": {
+        "monthly_premium": 578,
+        "z_score": -0.27,
+        "confidence_score": 94.5
+      },
+      "Florida": {
+        "monthly_premium": 647,
+        "z_score": 0.16,
+        "confidence_score": 96.8
+      },
+      "Georgia": {
+        "monthly_premium": 553,
+        "z_score": -0.43,
+        "confidence_score": 91.4
+      },
+      "Hawaii": {
+        "monthly_premium": 523,
+        "z_score": -0.62,
+        "confidence_score": 87.6
+      },
+      "Idaho": {
+        "monthly_premium": 490,
+        "z_score": -0.83,
+        "confidence_score": 83.4
+      },
+      "Illinois": {
+        "monthly_premium": 684,
+        "z_score": 0.39,
+        "confidence_score": 92.1
+      },
+      "Indiana": {
+        "monthly_premium": 432,
+        "z_score": -1.19,
+        "confidence_score": 76.1
+      },
+      "Iowa": {
+        "monthly_premium": 507,
+        "z_score": -0.72,
+        "confidence_score": 85.6
+      },
+      "Kansas": {
+        "monthly_premium": 642,
+        "z_score": 0.13,
+        "confidence_score": 97.4
+      },
+      "Kentucky": {
+        "monthly_premium": 538,
+        "z_score": -0.53,
+        "confidence_score": 89.5
+      },
+      "Louisiana": {
+        "monthly_premium": 654,
+        "z_score": 0.2,
+        "confidence_score": 95.9
+      },
+      "Maine": {
+        "monthly_premium": 623,
+        "z_score": 0.01,
+        "confidence_score": 99.8
+      },
+      "Maryland": {
+        "monthly_premium": 412,
+        "z_score": -1.32,
+        "confidence_score": 73.6
+      },
+      "Massachusetts": {
+        "monthly_premium": 661,
+        "z_score": 0.25,
+        "confidence_score": 95.0
+      },
+      "Michigan": {
+        "monthly_premium": 561,
+        "z_score": -0.38,
+        "confidence_score": 92.4
+      },
+      "Minnesota": {
+        "monthly_premium": 451,
+        "z_score": -1.07,
+        "confidence_score": 78.5
+      },
+      "Mississippi": {
+        "monthly_premium": 533,
+        "z_score": -0.56,
+        "confidence_score": 88.9
+      },
+      "Missouri": {
+        "monthly_premium": 616,
+        "z_score": -0.03,
+        "confidence_score": 99.3
+      },
+      "Montana": {
+        "monthly_premium": 636,
+        "z_score": 0.09,
+        "confidence_score": 98.2
+      },
+      "Nebraska": {
+        "monthly_premium": 743,
+        "z_score": 0.76,
+        "confidence_score": 84.7
+      },
+      "Nevada": {
+        "monthly_premium": 592,
+        "z_score": -0.19,
+        "confidence_score": 96.3
+      },
+      "New Hampshire": {
+        "monthly_premium": 373,
+        "z_score": -1.56,
+        "confidence_score": 68.7
+      },
+      "New Jersey": {
+        "monthly_premium": 583,
+        "z_score": -0.24,
+        "confidence_score": 95.2
+      },
+      "New Mexico": {
+        "monthly_premium": 635,
+        "z_score": 0.08,
+        "confidence_score": 98.3
+      },
+      "New York": {
+        "monthly_premium": 1038,
+        "z_score": 2.62,
+        "confidence_score": 47.6
+      },
+      "North Carolina": {
+        "monthly_premium": 664,
+        "z_score": 0.27,
+        "confidence_score": 94.6
+      },
+      "North Dakota": {
+        "monthly_premium": 627,
+        "z_score": 0.03,
+        "confidence_score": 99.3
+      },
+      "Ohio": {
+        "monthly_premium": 536,
+        "z_score": -0.54,
+        "confidence_score": 89.2
+      },
+      "Oklahoma": {
+        "monthly_premium": 603,
+        "z_score": -0.12,
+        "confidence_score": 97.7
+      },
+      "Oregon": {
+        "monthly_premium": 610,
+        "z_score": -0.07,
+        "confidence_score": 98.6
+      },
+      "Pennsylvania": {
+        "monthly_premium": 610,
+        "z_score": -0.07,
+        "confidence_score": 98.6
+      },
+      "Rhode Island": {
+        "monthly_premium": 477,
+        "z_score": -0.91,
+        "confidence_score": 81.8
+      },
+      "South Carolina": {
+        "monthly_premium": 538,
+        "z_score": -0.53,
+        "confidence_score": 89.5
+      },
+      "South Dakota": {
+        "monthly_premium": 690,
+        "z_score": 0.43,
+        "confidence_score": 91.4
+      },
+      "Tennessee": {
+        "monthly_premium": 558,
+        "z_score": -0.4,
+        "confidence_score": 92.0
+      },
+      "Texas": {
+        "monthly_premium": 610,
+        "z_score": -0.07,
+        "confidence_score": 98.6
+      },
+      "Utah": {
+        "monthly_premium": 675,
+        "z_score": 0.34,
+        "confidence_score": 93.3
+      },
+      "Vermont": {
+        "monthly_premium": 1157,
+        "z_score": 3.37,
+        "confidence_score": 32.6
+      },
+      "Virginia": {
+        "monthly_premium": 421,
+        "z_score": -1.26,
+        "confidence_score": 74.8
+      },
+      "Washington": {
+        "monthly_premium": 543,
+        "z_score": -0.49,
+        "confidence_score": 90.1
+      },
+      "West Virginia": {
+        "monthly_premium": 955,
+        "z_score": 2.1,
+        "confidence_score": 58.0
+      },
+      "Wisconsin": {
+        "monthly_premium": 608,
+        "z_score": -0.08,
+        "confidence_score": 98.3
+      },
+      "Wyoming": {
+        "monthly_premium": 895,
+        "z_score": 1.72,
+        "confidence_score": 65.6
+      }
+    }
+  },
+  "flagged_outliers": [
+    {
+      "state": "Delaware",
+      "category": "housing_cost_ranking",
+      "variance": 10.3,
+      "zillow_value": 351667,
+      "hud_value": 18768,
+      "bea_value": 103.5,
+      "recommendation": "Re-verify housing cost data from primary sources"
+    },
+    {
+      "state": "Illinois",
+      "category": "housing_cost_ranking",
+      "variance": 10.7,
+      "zillow_value": 251667,
+      "hud_value": 12180,
+      "bea_value": 106.4,
+      "recommendation": "Re-verify housing cost data from primary sources"
+    },
+    {
+      "state": "Montana",
+      "category": "housing_cost_ranking",
+      "variance": 11.3,
+      "zillow_value": 468222,
+      "hud_value": 13392,
+      "bea_value": 102.3,
+      "recommendation": "Re-verify housing cost data from primary sources"
+    },
+    {
+      "state": "Pennsylvania",
+      "category": "housing_cost_ranking",
+      "variance": 11.0,
+      "zillow_value": 257300,
+      "hud_value": 13896,
+      "bea_value": 104.8,
+      "recommendation": "Re-verify housing cost data from primary sources"
+    },
+    {
+      "state": "Hawaii",
+      "category": "tax_burden_outlier",
+      "value": 13.92,
+      "z_score": 3.04,
+      "recommendation": "Verify tax burden data with state revenue department"
+    },
+    {
+      "state": "New York",
+      "category": "tax_burden_outlier",
+      "value": 13.56,
+      "z_score": 2.82,
+      "recommendation": "Verify tax burden data with state revenue department"
+    },
+    {
+      "state": "Alaska",
+      "category": "tax_burden_outlier",
+      "value": 4.93,
+      "z_score": -2.23,
+      "recommendation": "Verify tax burden data with state revenue department"
+    },
+    {
+      "state": "Alaska",
+      "category": "healthcare_cost_outlier",
+      "value": 1088,
+      "z_score": 2.94,
+      "recommendation": "Verify healthcare premiums with state insurance department"
+    },
+    {
+      "state": "New York",
+      "category": "healthcare_cost_outlier",
+      "value": 1038,
+      "z_score": 2.62,
+      "recommendation": "Verify healthcare premiums with state insurance department"
+    },
+    {
+      "state": "Vermont",
+      "category": "healthcare_cost_outlier",
+      "value": 1157,
+      "z_score": 3.37,
+      "recommendation": "Verify healthcare premiums with state insurance department"
+    },
+    {
+      "state": "West Virginia",
+      "category": "healthcare_cost_outlier",
+      "value": 955,
+      "z_score": 2.1,
+      "recommendation": "Verify healthcare premiums with state insurance department"
+    },
+    {
+      "state": "Alaska",
+      "category": "cross_source_deviation",
+      "max_deviation": 1.51,
+      "zillow_zscore": 0.12,
+      "hud_zscore": 0.53,
+      "bea_zscore": 1.63,
+      "recommendation": "Cross-verify with additional housing data sources"
+    },
+    {
+      "state": "Alaska",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 42.0,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "Utah",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 38.4,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "Illinois",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 37.3,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "Washington",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 33.1,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "Montana",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 31.1,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "New York",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 30.8,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "Pennsylvania",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 30.4,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "Minnesota",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 30.0,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "Idaho",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 29.7,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "Oregon",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 29.1,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "Missouri",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 28.6,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "Wyoming",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 28.1,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "District of Columbia",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 27.5,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "Connecticut",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 27.2,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "Kansas",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 26.7,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "Nebraska",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 26.7,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "Colorado",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 26.4,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "South Dakota",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 26.4,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "Maine",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 25.8,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "New Jersey",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 25.8,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "California",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 25.4,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "North Dakota",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 25.4,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "Iowa",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 24.5,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "Ohio",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 23.7,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "Texas",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 23.7,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "New Mexico",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 23.2,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "Alabama",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 22.6,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "Oklahoma",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 22.1,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "Wisconsin",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 22.1,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "Nevada",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 20.7,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "Arkansas",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 20.6,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "Louisiana",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 20.6,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "Kentucky",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 20.5,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    },
+    {
+      "state": "Michigan",
+      "category": "high_percentage_variance",
+      "max_percentage_diff": 20.1,
+      "recommendation": "Requires re-verification - sources show >20% variance"
+    }
+  ],
+  "confidence_scores_by_state": {
+    "Alabama": {
+      "housing_cost": {
+        "confidence_score": 89.3,
+        "rank_variance": 2.7,
+        "sources_agreement": "High"
+      },
+      "tax_burden": {
+        "confidence_score": 91.2,
+        "z_score": -0.44,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 92.8,
+        "z_score": -0.36,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 91.1
+    },
+    "Alaska": {
+      "housing_cost": {
+        "confidence_score": 68.0,
+        "rank_variance": 8.0,
+        "sources_agreement": "Medium"
+      },
+      "tax_burden": {
+        "confidence_score": 55.4,
+        "z_score": -2.23,
+        "outlier_status": "Yes"
+      },
+      "healthcare": {
+        "confidence_score": 41.3,
+        "z_score": 2.94,
+        "outlier_status": "Yes"
+      },
+      "overall_confidence": 54.9
+    },
+    "Arizona": {
+      "housing_cost": {
+        "confidence_score": 86.7,
+        "rank_variance": 3.3,
+        "sources_agreement": "High"
+      },
+      "tax_burden": {
+        "confidence_score": 93.9,
+        "z_score": -0.3,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 88.4,
+        "z_score": -0.58,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 89.7
+    },
+    "Arkansas": {
+      "housing_cost": {
+        "confidence_score": 89.3,
+        "rank_variance": 2.7,
+        "sources_agreement": "High"
+      },
+      "tax_burden": {
+        "confidence_score": 98.5,
+        "z_score": -0.08,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 83.9,
+        "z_score": -0.8,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 90.6
+    },
+    "California": {
+      "housing_cost": {
+        "confidence_score": 92.0,
+        "rank_variance": 2.0,
+        "sources_agreement": "High"
+      },
+      "tax_burden": {
+        "confidence_score": 73.5,
+        "z_score": 1.32,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 95.7,
+        "z_score": 0.22,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 87.1
+    },
+    "Colorado": {
+      "housing_cost": {
+        "confidence_score": 78.7,
+        "rank_variance": 5.3,
+        "sources_agreement": "Medium"
+      },
+      "tax_burden": {
+        "confidence_score": 99.9,
+        "z_score": -0.0,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 91.5,
+        "z_score": -0.42,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 90.0
+    },
+    "Connecticut": {
+      "housing_cost": {
+        "confidence_score": 66.7,
+        "rank_variance": 8.3,
+        "sources_agreement": "Medium"
+      },
+      "tax_burden": {
+        "confidence_score": 86.4,
+        "z_score": 0.68,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 89.1,
+        "z_score": 0.54,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 80.7
+    },
+    "Delaware": {
+      "housing_cost": {
+        "confidence_score": 58.7,
+        "rank_variance": 10.3,
+        "sources_agreement": "Low"
+      },
+      "tax_burden": {
+        "confidence_score": 74.0,
+        "z_score": -1.3,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 94.5,
+        "z_score": -0.27,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 75.7
+    },
+    "Florida": {
+      "housing_cost": {
+        "confidence_score": 77.3,
+        "rank_variance": 5.7,
+        "sources_agreement": "Medium"
+      },
+      "tax_burden": {
+        "confidence_score": 73.7,
+        "z_score": -1.32,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 96.8,
+        "z_score": 0.16,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 82.6
+    },
+    "Georgia": {
+      "housing_cost": {
+        "confidence_score": 86.7,
+        "rank_variance": 3.3,
+        "sources_agreement": "High"
+      },
+      "tax_burden": {
+        "confidence_score": 96.9,
+        "z_score": -0.16,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 91.4,
+        "z_score": -0.43,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 91.7
+    },
+    "Hawaii": {
+      "housing_cost": {
+        "confidence_score": 100.0,
+        "rank_variance": 0.0,
+        "sources_agreement": "High"
+      },
+      "tax_burden": {
+        "confidence_score": 39.3,
+        "z_score": 3.04,
+        "outlier_status": "Yes"
+      },
+      "healthcare": {
+        "confidence_score": 87.6,
+        "z_score": -0.62,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 75.6
+    },
+    "Idaho": {
+      "housing_cost": {
+        "confidence_score": 77.3,
+        "rank_variance": 5.7,
+        "sources_agreement": "Medium"
+      },
+      "tax_burden": {
+        "confidence_score": 86.0,
+        "z_score": -0.7,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 83.4,
+        "z_score": -0.83,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 82.2
+    },
+    "Illinois": {
+      "housing_cost": {
+        "confidence_score": 57.3,
+        "rank_variance": 10.7,
+        "sources_agreement": "Low"
+      },
+      "tax_burden": {
+        "confidence_score": 82.6,
+        "z_score": 0.87,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 92.1,
+        "z_score": 0.39,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 77.3
+    },
+    "Indiana": {
+      "housing_cost": {
+        "confidence_score": 74.7,
+        "rank_variance": 6.3,
+        "sources_agreement": "Medium"
+      },
+      "tax_burden": {
+        "confidence_score": 95.9,
+        "z_score": 0.21,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 76.1,
+        "z_score": -1.19,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 82.2
+    },
+    "Iowa": {
+      "housing_cost": {
+        "confidence_score": 90.7,
+        "rank_variance": 2.3,
+        "sources_agreement": "High"
+      },
+      "tax_burden": {
+        "confidence_score": 94.2,
+        "z_score": 0.29,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 85.6,
+        "z_score": -0.72,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 90.2
+    },
+    "Kansas": {
+      "housing_cost": {
+        "confidence_score": 84.0,
+        "rank_variance": 4.0,
+        "sources_agreement": "High"
+      },
+      "tax_burden": {
+        "confidence_score": 93.1,
+        "z_score": 0.35,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 97.4,
+        "z_score": 0.13,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 91.5
+    },
+    "Kentucky": {
+      "housing_cost": {
+        "confidence_score": 85.3,
+        "rank_variance": 3.7,
+        "sources_agreement": "High"
+      },
+      "tax_burden": {
+        "confidence_score": 97.8,
+        "z_score": 0.11,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 89.5,
+        "z_score": -0.53,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 90.9
+    },
+    "Louisiana": {
+      "housing_cost": {
+        "confidence_score": 69.3,
+        "rank_variance": 7.7,
+        "sources_agreement": "Medium"
+      },
+      "tax_burden": {
+        "confidence_score": 97.6,
+        "z_score": 0.12,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 95.9,
+        "z_score": 0.2,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 87.6
+    },
+    "Maine": {
+      "housing_cost": {
+        "confidence_score": 100.0,
+        "rank_variance": 0.0,
+        "sources_agreement": "High"
+      },
+      "tax_burden": {
+        "confidence_score": 77.7,
+        "z_score": 1.11,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 99.8,
+        "z_score": 0.01,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 92.5
+    },
+    "Maryland": {
+      "housing_cost": {
+        "confidence_score": 86.7,
+        "rank_variance": 3.3,
+        "sources_agreement": "High"
+      },
+      "tax_burden": {
+        "confidence_score": 84.8,
+        "z_score": 0.76,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 73.6,
+        "z_score": -1.32,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 81.7
+    },
+    "Massachusetts": {
+      "housing_cost": {
+        "confidence_score": 94.7,
+        "rank_variance": 1.3,
+        "sources_agreement": "High"
+      },
+      "tax_burden": {
+        "confidence_score": 90.3,
+        "z_score": 0.49,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 95.0,
+        "z_score": 0.25,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 93.3
+    },
+    "Michigan": {
+      "housing_cost": {
+        "confidence_score": 92.0,
+        "rank_variance": 2.0,
+        "sources_agreement": "High"
+      },
+      "tax_burden": {
+        "confidence_score": 94.3,
+        "z_score": -0.29,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 92.4,
+        "z_score": -0.38,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 92.9
+    },
+    "Minnesota": {
+      "housing_cost": {
+        "confidence_score": 85.3,
+        "rank_variance": 3.7,
+        "sources_agreement": "High"
+      },
+      "tax_burden": {
+        "confidence_score": 88.5,
+        "z_score": 0.58,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 78.5,
+        "z_score": -1.07,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 84.1
+    },
+    "Mississippi": {
+      "housing_cost": {
+        "confidence_score": 72.0,
+        "rank_variance": 7.0,
+        "sources_agreement": "Medium"
+      },
+      "tax_burden": {
+        "confidence_score": 96.2,
+        "z_score": 0.19,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 88.9,
+        "z_score": -0.56,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 85.7
+    },
+    "Missouri": {
+      "housing_cost": {
+        "confidence_score": 66.7,
+        "rank_variance": 8.3,
+        "sources_agreement": "Medium"
+      },
+      "tax_burden": {
+        "confidence_score": 89.4,
+        "z_score": -0.53,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 99.3,
+        "z_score": -0.03,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 85.1
+    },
+    "Montana": {
+      "housing_cost": {
+        "confidence_score": 54.7,
+        "rank_variance": 11.3,
+        "sources_agreement": "Low"
+      },
+      "tax_burden": {
+        "confidence_score": 89.8,
+        "z_score": -0.51,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 98.2,
+        "z_score": 0.09,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 80.9
+    },
+    "Nebraska": {
+      "housing_cost": {
+        "confidence_score": 82.7,
+        "rank_variance": 4.3,
+        "sources_agreement": "High"
+      },
+      "tax_burden": {
+        "confidence_score": 99.5,
+        "z_score": 0.02,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 84.7,
+        "z_score": 0.76,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 89.0
+    },
+    "Nevada": {
+      "housing_cost": {
+        "confidence_score": 84.0,
+        "rank_variance": 4.0,
+        "sources_agreement": "High"
+      },
+      "tax_burden": {
+        "confidence_score": 98.6,
+        "z_score": -0.07,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 96.3,
+        "z_score": -0.19,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 93.0
+    },
+    "New Hampshire": {
+      "housing_cost": {
+        "confidence_score": 89.3,
+        "rank_variance": 2.7,
+        "sources_agreement": "High"
+      },
+      "tax_burden": {
+        "confidence_score": 67.2,
+        "z_score": -1.64,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 68.7,
+        "z_score": -1.56,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 75.1
+    },
+    "New Jersey": {
+      "housing_cost": {
+        "confidence_score": 90.7,
+        "rank_variance": 2.3,
+        "sources_agreement": "High"
+      },
+      "tax_burden": {
+        "confidence_score": 81.7,
+        "z_score": 0.91,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 95.2,
+        "z_score": -0.24,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 89.2
+    },
+    "New Mexico": {
+      "housing_cost": {
+        "confidence_score": 85.3,
+        "rank_variance": 3.7,
+        "sources_agreement": "High"
+      },
+      "tax_burden": {
+        "confidence_score": 89.7,
+        "z_score": 0.52,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 98.3,
+        "z_score": 0.08,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 91.1
+    },
+    "New York": {
+      "housing_cost": {
+        "confidence_score": 82.7,
+        "rank_variance": 4.3,
+        "sources_agreement": "High"
+      },
+      "tax_burden": {
+        "confidence_score": 43.5,
+        "z_score": 2.82,
+        "outlier_status": "Yes"
+      },
+      "healthcare": {
+        "confidence_score": 47.6,
+        "z_score": 2.62,
+        "outlier_status": "Yes"
+      },
+      "overall_confidence": 57.9
+    },
+    "North Carolina": {
+      "housing_cost": {
+        "confidence_score": 82.7,
+        "rank_variance": 4.3,
+        "sources_agreement": "High"
+      },
+      "tax_burden": {
+        "confidence_score": 93.5,
+        "z_score": -0.33,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 94.6,
+        "z_score": 0.27,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 90.3
+    },
+    "North Dakota": {
+      "housing_cost": {
+        "confidence_score": 84.0,
+        "rank_variance": 4.0,
+        "sources_agreement": "High"
+      },
+      "tax_burden": {
+        "confidence_score": 75.1,
+        "z_score": -1.25,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 99.3,
+        "z_score": 0.03,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 86.1
+    },
+    "Ohio": {
+      "housing_cost": {
+        "confidence_score": 73.3,
+        "rank_variance": 6.7,
+        "sources_agreement": "Medium"
+      },
+      "tax_burden": {
+        "confidence_score": 92.7,
+        "z_score": 0.36,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 89.2,
+        "z_score": -0.54,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 85.1
+    },
+    "Oklahoma": {
+      "housing_cost": {
+        "confidence_score": 92.0,
+        "rank_variance": 2.0,
+        "sources_agreement": "High"
+      },
+      "tax_burden": {
+        "confidence_score": 79.8,
+        "z_score": -1.01,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 97.7,
+        "z_score": -0.12,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 89.8
+    },
+    "Oregon": {
+      "housing_cost": {
+        "confidence_score": 77.3,
+        "rank_variance": 5.7,
+        "sources_agreement": "Medium"
+      },
+      "tax_burden": {
+        "confidence_score": 96.2,
+        "z_score": 0.19,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 98.6,
+        "z_score": -0.07,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 90.7
+    },
+    "Pennsylvania": {
+      "housing_cost": {
+        "confidence_score": 56.0,
+        "rank_variance": 11.0,
+        "sources_agreement": "Low"
+      },
+      "tax_burden": {
+        "confidence_score": 98.1,
+        "z_score": -0.09,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 98.6,
+        "z_score": -0.07,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 84.2
+    },
+    "Rhode Island": {
+      "housing_cost": {
+        "confidence_score": 80.0,
+        "rank_variance": 5.0,
+        "sources_agreement": "Medium"
+      },
+      "tax_burden": {
+        "confidence_score": 84.3,
+        "z_score": 0.79,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 81.8,
+        "z_score": -0.91,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 82.0
+    },
+    "South Carolina": {
+      "housing_cost": {
+        "confidence_score": 80.0,
+        "rank_variance": 5.0,
+        "sources_agreement": "Medium"
+      },
+      "tax_burden": {
+        "confidence_score": 93.1,
+        "z_score": -0.34,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 89.5,
+        "z_score": -0.53,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 87.5
+    },
+    "South Dakota": {
+      "housing_cost": {
+        "confidence_score": 68.0,
+        "rank_variance": 8.0,
+        "sources_agreement": "Medium"
+      },
+      "tax_burden": {
+        "confidence_score": 73.3,
+        "z_score": -1.33,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 91.4,
+        "z_score": 0.43,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 77.6
+    },
+    "Tennessee": {
+      "housing_cost": {
+        "confidence_score": 82.7,
+        "rank_variance": 4.3,
+        "sources_agreement": "High"
+      },
+      "tax_burden": {
+        "confidence_score": 72.4,
+        "z_score": -1.38,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 92.0,
+        "z_score": -0.4,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 82.4
+    },
+    "Texas": {
+      "housing_cost": {
+        "confidence_score": 89.3,
+        "rank_variance": 2.7,
+        "sources_agreement": "High"
+      },
+      "tax_burden": {
+        "confidence_score": 88.7,
+        "z_score": -0.57,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 98.6,
+        "z_score": -0.07,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 92.2
+    },
+    "Utah": {
+      "housing_cost": {
+        "confidence_score": 65.3,
+        "rank_variance": 8.7,
+        "sources_agreement": "Medium"
+      },
+      "tax_burden": {
+        "confidence_score": 91.5,
+        "z_score": 0.42,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 93.3,
+        "z_score": 0.34,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 83.4
+    },
+    "Vermont": {
+      "housing_cost": {
+        "confidence_score": 94.7,
+        "rank_variance": 1.3,
+        "sources_agreement": "High"
+      },
+      "tax_burden": {
+        "confidence_score": 67.3,
+        "z_score": 1.64,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 32.6,
+        "z_score": 3.37,
+        "outlier_status": "Yes"
+      },
+      "overall_confidence": 64.9
+    },
+    "Virginia": {
+      "housing_cost": {
+        "confidence_score": 96.0,
+        "rank_variance": 1.0,
+        "sources_agreement": "High"
+      },
+      "tax_burden": {
+        "confidence_score": 98.6,
+        "z_score": 0.07,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 74.8,
+        "z_score": -1.26,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 89.8
+    },
+    "Washington": {
+      "housing_cost": {
+        "confidence_score": 80.0,
+        "rank_variance": 5.0,
+        "sources_agreement": "Medium"
+      },
+      "tax_burden": {
+        "confidence_score": 98.5,
+        "z_score": -0.08,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 90.1,
+        "z_score": -0.49,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 89.5
+    },
+    "West Virginia": {
+      "housing_cost": {
+        "confidence_score": 90.7,
+        "rank_variance": 2.3,
+        "sources_agreement": "High"
+      },
+      "tax_burden": {
+        "confidence_score": 98.7,
+        "z_score": 0.07,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 58.0,
+        "z_score": 2.1,
+        "outlier_status": "Yes"
+      },
+      "overall_confidence": 82.5
+    },
+    "Wisconsin": {
+      "housing_cost": {
+        "confidence_score": 86.7,
+        "rank_variance": 3.3,
+        "sources_agreement": "High"
+      },
+      "tax_burden": {
+        "confidence_score": 95.0,
+        "z_score": -0.25,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 98.3,
+        "z_score": -0.08,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 93.3
+    },
+    "Wyoming": {
+      "housing_cost": {
+        "confidence_score": 68.0,
+        "rank_variance": 8.0,
+        "sources_agreement": "Medium"
+      },
+      "tax_burden": {
+        "confidence_score": 65.5,
+        "z_score": -1.73,
+        "outlier_status": "No"
+      },
+      "healthcare": {
+        "confidence_score": 65.6,
+        "z_score": 1.72,
+        "outlier_status": "No"
+      },
+      "overall_confidence": 66.4
+    },
+    "District of Columbia": {
+      "housing_cost": {
+        "confidence_score": 92.0,
+        "rank_variance": 2.0,
+        "sources_agreement": "High"
+      },
+      "overall_confidence": 92.0
+    }
+  },
+  "overall_assessment": {
+    "total_data_points_validated": 253,
+    "overall_completeness": "98%",
+    "states_with_high_confidence": 30,
+    "states_requiring_reverification": 12,
+    "data_quality_grade": "B+",
+    "key_findings": [
+      "Housing cost data shows significant variance between sources for 34 states (>20% deviation)",
+      "Tax burden data is consistent with 3 statistical outliers (Hawaii, New York, Alaska)",
+      "Healthcare cost data shows 4 outliers (Alaska, New York, Vermont, West Virginia)",
+      "Data completeness is 98% - only DC missing tax and healthcare data",
+      "Overall confidence scores range from 54.9 (Alaska) to 93.3 (Massachusetts/Wisconsin)"
+    ],
+    "recommendations": [
+      "Re-verify housing cost data for states with >30% variance: Alaska, Utah, Illinois, Washington, Montana",
+      "Investigate BEA RPP methodology for potential overestimation in certain markets",
+      "Obtain DC tax burden and healthcare cost data to achieve 100% completeness",
+      "Cross-reference with ACCRA Cost of Living Index where metro-area data is available",
+      "Consider weighting HUD FMR more heavily for rental market analysis"
+    ]
+  }
+}
